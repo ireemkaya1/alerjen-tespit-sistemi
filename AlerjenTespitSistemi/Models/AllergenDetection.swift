@@ -28,13 +28,29 @@ enum SulfiteThreshold: Sendable {
     case exceeded
 }
 
+enum AllergenMatchKind: Equatable, Sendable {
+    case exact
+    case wordBoundary
+    case fuzzy(distance: Int)
+
+    var isDeterministic: Bool {
+        switch self {
+        case .exact, .wordBoundary: true
+        case .fuzzy: false
+        }
+    }
+}
+
 struct AllergenEvidence: Identifiable, Sendable {
     let memberID: String?
     let term: String
+    let matchedText: String
+    let matchKind: AllergenMatchKind
     // UTF-16 offsets in the supplied normalized OCR text.
     let range: NSRange
     let context: String
     let classification: AllergenClassification
+    let contextClassification: AllergenClassification?
     let strength: AllergenEvidenceStrength
     let reason: String
     let sulfiteThreshold: SulfiteThreshold?
@@ -52,16 +68,23 @@ struct AllergenDetection: Identifiable, Sendable {
     var primaryClassification: AllergenClassification {
         let precedence: [AllergenClassification] = [.contains, .mayContain, .negativeClaim, .unresolved]
         return precedence.first { classification in
-            evidence.contains { $0.classification == classification }
+            evidence.contains {
+                $0.classification == classification && (classification != .negativeClaim || $0.memberID == nil)
+            }
         } ?? .unresolved
     }
 
     var hasConflictingEvidence: Bool {
-        let negativeClaims = evidence.filter { $0.classification == .negativeClaim }
+        let negativeClaims = evidence.filter {
+            ($0.contextClassification ?? $0.classification) == .negativeClaim
+        }
         return evidence.contains { positive in
-            guard positive.classification == .contains || positive.classification == .mayContain else { return false }
+            let context = positive.contextClassification ?? positive.classification
+            guard context == .contains || context == .mayContain else { return false }
             return negativeClaims.contains { negative in
-                positive.memberID == nil || negative.memberID == nil || positive.memberID == negative.memberID
+                (positive.matchKind.isDeterministic || negative.matchKind.isDeterministic) &&
+                (negative.memberID == nil || positive.memberID == negative.memberID) &&
+                (positive.memberID != "lactose" || negative.memberID == "lactose")
             }
         }
     }

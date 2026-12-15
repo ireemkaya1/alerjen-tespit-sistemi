@@ -1,0 +1,5358 @@
+{
+  "source": "context-v2-phase1-2026-12-14.json",
+  "method": "Aynı görsel/mod için OCR ve kanıt incelendi. Baskın neden, tek başına kanıtlanmış neden anlamına gelmez. OCR ve katalog kapsamı çakıştığında ek etkenler ayrıca kaydedildi.",
+  "primaryCounts": {
+    "ocr": 27,
+    "ingredientScope": 48,
+    "contextBlocker": 12,
+    "termBoundary": 12,
+    "catalog": 1
+  },
+  "contributingCounts": {
+    "ocr": 49,
+    "referenceGap": 36,
+    "termBoundary": 19,
+    "contextBlocker": 15,
+    "ingredientScope": 24,
+    "catalog": 4,
+    "sulfiteThreshold": 3
+  },
+  "phase1StatusCounts": {
+    "noEvidence": 28,
+    "unresolvedOnly": 72
+  },
+  "cases": [
+    {
+      "image": "IMG_7419.JPG",
+      "product": "Süsse Pötibör Bisküvi",
+      "mode": "original",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [],
+      "explanation": "Beklenen bileşenin Türkçe satırında okunabilir terim yok.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "product": "Süsse Pötibör Bisküvi",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [],
+      "explanation": "Beklenen bileşenin Türkçe satırında okunabilir terim yok.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "product": "Süsse Pötibör Bisküvi",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Tam buğday terimi var. İçindekiler başlığı ve parantez içindeki beyan bozuk.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "icindekilere bugday unu (cluten icemt), sesrtl (ael) frukdga purubur",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 19
+        }
+      ]
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "product": "Süsse Pötibör Bisküvi",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [],
+      "explanation": "Beklenen bileşenin Türkçe satırında okunabilir terim yok.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "product": "Süsse Pötibör Bisküvi",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [],
+      "explanation": "Beklenen bileşenin Türkçe satırında okunabilir terim yok.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7421.JPG",
+      "product": "Süsse Kakaolu Pötibör Bisküvi",
+      "mode": "original",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "OCR neredeyse boş. CSV satırındaki kısmi referans yorumları da doğrulama gerektiriyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7421.JPG",
+      "product": "Süsse Kakaolu Pötibör Bisküvi",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "OCR neredeyse boş. CSV satırındaki kısmi referans yorumları da doğrulama gerektiriyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7421.JPG",
+      "product": "Süsse Kakaolu Pötibör Bisküvi",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "OCR neredeyse boş. CSV satırındaki kısmi referans yorumları da doğrulama gerektiriyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7421.JPG",
+      "product": "Süsse Kakaolu Pötibör Bisküvi",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "OCR neredeyse boş. CSV satırındaki kısmi referans yorumları da doğrulama gerektiriyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7421.JPG",
+      "product": "Süsse Kakaolu Pötibör Bisküvi",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "OCR neredeyse boş. CSV satırındaki kısmi referans yorumları da doğrulama gerektiriyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7421.JPG",
+      "product": "Süsse Kakaolu Pötibör Bisküvi",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "OCR neredeyse boş. CSV satırındaki kısmi referans yorumları da doğrulama gerektiriyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "product": "Yaşam Kakaolu Tam Buğday Unlu Bisküvi",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary",
+        "contextBlocker",
+        "ocr"
+      ],
+      "explanation": "Peynir altı suyu bölünmüş, süt tozu daha aşağıda ve aroma bileşeniyle aynı satırda. Gri modda süt tozunda da harf hatası var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "suyu tozu isut urunu, yagsiz sut tozu, bugday kepegi, tuz, aroma vericiler (cikolata, tereyagi, vanilya),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "milk-powder",
+          "memberName": "Süt Tozu",
+          "ocrMatch": "yagsiz sut tozu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yagsiz sut tozu",
+          "utf16Length": 15,
+          "utf16Location": 412
+        },
+        {
+          "classification": "unresolved",
+          "context": "suyu tozu isut urunu, yagsiz sut tozu, bugday kepegi, tuz, aroma vericiler (cikolata, tereyagi, vanilya),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "tereyagi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "tereyagi",
+          "utf16Length": 8,
+          "utf16Location": 476
+        }
+      ]
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "product": "Yaşam Kakaolu Tam Buğday Unlu Bisküvi",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary",
+        "contextBlocker",
+        "ocr"
+      ],
+      "explanation": "Peynir altı suyu bölünmüş, süt tozu daha aşağıda ve aroma bileşeniyle aynı satırda. Gri modda süt tozunda da harf hatası var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "suyu tozu isut urunu, vagsiz sut tuzu, bugday kepegi, tuz, aroma vericiler (cikolata, tereyagi, vanilya),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 377
+        },
+        {
+          "classification": "unresolved",
+          "context": "suyu tozu isut urunu, vagsiz sut tuzu, bugday kepegi, tuz, aroma vericiler (cikolata, tereyagi, vanilya),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "tereyagi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "tereyagi",
+          "utf16Length": 8,
+          "utf16Location": 434
+        }
+      ]
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "product": "Yaşam Kakaolu Tam Buğday Unlu Bisküvi",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Tam yumurta adı var. Önceki listenin satır sonu, bölüm kapsamını bu öğeye taşımıyor.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "kanala), seker, yagi azaltiliris kakag tozu (%3,8), fruktoz surubu, arpa malti ekstrakti (gluten), yumurta,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "yumurta",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yumurta",
+          "utf16Length": 7,
+          "utf16Location": 237
+        }
+      ]
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "product": "Yaşam Kakaolu Tam Buğday Unlu Bisküvi",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary",
+        "contextBlocker",
+        "ocr"
+      ],
+      "explanation": "Peynir altı suyu bölünmüş, süt tozu daha aşağıda ve aroma bileşeniyle aynı satırda. Gri modda süt tozunda da harf hatası var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "suyu tozu isut urunu, yagsiz sut tozu, bugday kepegi, tuz, aroma vericiler (cikolata, tereyagi, vanilya),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "milk-powder",
+          "memberName": "Süt Tozu",
+          "ocrMatch": "yagsiz sut tozu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yagsiz sut tozu",
+          "utf16Length": 15,
+          "utf16Location": 411
+        },
+        {
+          "classification": "unresolved",
+          "context": "suyu tozu isut urunu, yagsiz sut tozu, bugday kepegi, tuz, aroma vericiler (cikolata, tereyagi, vanilya),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "tereyagi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "tereyagi",
+          "utf16Length": 8,
+          "utf16Location": 475
+        }
+      ]
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "product": "Yaşam Kakaolu Tam Buğday Unlu Bisküvi",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Tam yumurta adı var. Önceki listenin satır sonu, bölüm kapsamını bu öğeye taşımıyor.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "kamola), seker, yagi azaltiliis kakan tozu (%3,8), fruktoz surubu, arpa malti ekstrakti (gluten), yumurta,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "yumurta",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yumurta",
+          "utf16Length": 7,
+          "utf16Location": 277
+        }
+      ]
+    },
+    {
+      "image": "IMG_7423.JPG",
+      "product": "Ülker Sütlü Kremalı Bisküvi",
+      "mode": "original",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "contextBlocker",
+      "contributingFactors": [
+        "ingredientScope"
+      ],
+      "explanation": "Tam buğday ve yulaf terimleri var. Bitkisel yağ ifadesi önceki kapsamda diğer öğeleri de engelliyor.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "seker, bugday unu, bitkisel yaglar (palm, tam",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 51
+        },
+        {
+          "classification": "unresolved",
+          "context": "hidrojenize palm), yulaf ezmesi (%17), tam bugday unu (%11), yagsiz suttozu (%2,4), bugday",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "oats",
+          "memberName": "Yulaf",
+          "ocrMatch": "yulaf ezmesi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yulaf ezmesi",
+          "utf16Length": 12,
+          "utf16Location": 109
+        },
+        {
+          "classification": "unresolved",
+          "context": "hidrojenize palm), yulaf ezmesi (%17), tam bugday unu (%11), yagsiz suttozu (%2,4), bugday",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 133
+        },
+        {
+          "classification": "unresolved",
+          "context": "hidrojenize palm), yulaf ezmesi (%17), tam bugday unu (%11), yagsiz suttozu (%2,4), bugday",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday",
+          "utf16Length": 6,
+          "utf16Location": 174
+        },
+        {
+          "classification": "unresolved",
+          "context": "sugar, wheat flour, vegetable fats and oils",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "wheat",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "wheat",
+          "utf16Length": 5,
+          "utf16Location": 575
+        },
+        {
+          "classification": "unresolved",
+          "context": "(palm, fully hydrogenated palm), rolled oats (17%), whole wheat flour (11%), skimmed milk",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "oats",
+          "memberName": "Yulaf",
+          "ocrMatch": "oats",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "oats",
+          "utf16Length": 4,
+          "utf16Location": 652
+        },
+        {
+          "classification": "unresolved",
+          "context": "(palm, fully hydrogenated palm), rolled oats (17%), whole wheat flour (11%), skimmed milk",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "wheat",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "wheat",
+          "utf16Length": 5,
+          "utf16Location": 670
+        }
+      ]
+    },
+    {
+      "image": "IMG_7423.JPG",
+      "product": "Ülker Sütlü Kremalı Bisküvi",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "termBoundary",
+      "contributingFactors": [
+        "ingredientScope",
+        "contextBlocker"
+      ],
+      "explanation": "Süt tozu ve peynir altı suyu boşluk kaybıyla okunuyor. Aynı listede başka yağ ve aroma bileşenleri de var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "en biscuits with milk cream (28%),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 537
+        },
+        {
+          "classification": "unresolved",
+          "context": "en biscuits with milk cream (28%),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "cream",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "cream",
+          "utf16Length": 5,
+          "utf16Location": 542
+        },
+        {
+          "classification": "unresolved",
+          "context": "(palm, fully hydrogenated palm), rolled oats (17%), whole wheat flour (11%), skimmed milk",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 697
+        },
+        {
+          "classification": "unresolved",
+          "context": "starch, whey powder, salt, emulsifiers (lecithins (contain soy), sodium stearoyl-2-lactylate),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey powder",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey powder",
+          "utf16Length": 11,
+          "utf16Location": 795
+        }
+      ]
+    },
+    {
+      "image": "IMG_7423.JPG",
+      "product": "Ülker Sütlü Kremalı Bisküvi",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "contextBlocker",
+      "contributingFactors": [
+        "ingredientScope"
+      ],
+      "explanation": "Tam buğday ve yulaf terimleri var. Bitkisel yağ ifadesi önceki kapsamda diğer öğeleri de engelliyor.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "seker, bugday unu, bitkisel yaglar (palm, tam",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 57
+        },
+        {
+          "classification": "unresolved",
+          "context": "hidrojenize palm), yulaf ezmesi (%17), tam bugday unu (%11), yagsiz suttozu (%2,4), bugday",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "oats",
+          "memberName": "Yulaf",
+          "ocrMatch": "yulaf ezmesi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yulaf ezmesi",
+          "utf16Length": 12,
+          "utf16Location": 115
+        },
+        {
+          "classification": "unresolved",
+          "context": "hidrojenize palm), yulaf ezmesi (%17), tam bugday unu (%11), yagsiz suttozu (%2,4), bugday",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 139
+        },
+        {
+          "classification": "unresolved",
+          "context": "hidrojenize palm), yulaf ezmesi (%17), tam bugday unu (%11), yagsiz suttozu (%2,4), bugday",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday",
+          "utf16Length": 6,
+          "utf16Location": 180
+        },
+        {
+          "classification": "unresolved",
+          "context": "sugar, wheat flour, vegetable fats and oils",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "wheat",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "wheat",
+          "utf16Length": 5,
+          "utf16Location": 581
+        },
+        {
+          "classification": "unresolved",
+          "context": "(palm, fully hydrogenated palm), rolled oats (17%), whole wheat flour (11%), skimmed milk\npowder (2,4%), wheat bran, invert sugar syrup, raising agents (ammonium hydrogen",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "oats",
+          "memberName": "Yulaf",
+          "ocrMatch": "oats",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "oats",
+          "utf16Length": 4,
+          "utf16Location": 658
+        },
+        {
+          "classification": "unresolved",
+          "context": "(palm, fully hydrogenated palm), rolled oats (17%), whole wheat flour (11%), skimmed milk\npowder (2,4%), wheat bran, invert sugar syrup, raising agents (ammonium hydrogen",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "wheat",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "wheat",
+          "utf16Length": 5,
+          "utf16Location": 676
+        }
+      ]
+    },
+    {
+      "image": "IMG_7423.JPG",
+      "product": "Ülker Sütlü Kremalı Bisküvi",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "termBoundary",
+      "contributingFactors": [
+        "ingredientScope",
+        "contextBlocker"
+      ],
+      "explanation": "Süt tozu ve peynir altı suyu boşluk kaybıyla okunuyor. Aynı listede başka yağ ve aroma bileşenleri de var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "en biscuits with milk cream (28%),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 543
+        },
+        {
+          "classification": "unresolved",
+          "context": "en biscuits with milk cream (28%),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "cream",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "cream",
+          "utf16Length": 5,
+          "utf16Location": 548
+        },
+        {
+          "classification": "unresolved",
+          "context": "(palm, fully hydrogenated palm), rolled oats (17%), whole wheat flour (11%), skimmed milk\npowder (2,4%), wheat bran, invert sugar syrup, raising agents (ammonium hydrogen",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "milk-powder",
+          "memberName": "Süt Tozu",
+          "ocrMatch": "skimmed milk\npowder",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "skimmed milk powder",
+          "utf16Length": 19,
+          "utf16Location": 695
+        },
+        {
+          "classification": "unresolved",
+          "context": "starch, whey powder, salt, emulsifiers (lecithins (contain soy), sodium stearoyl-2-lactylate),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey powder",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey powder",
+          "utf16Length": 11,
+          "utf16Location": 883
+        }
+      ]
+    },
+    {
+      "image": "IMG_7423.JPG",
+      "product": "Ülker Sütlü Kremalı Bisküvi",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "contextBlocker",
+      "contributingFactors": [
+        "ingredientScope"
+      ],
+      "explanation": "Tam buğday ve yulaf terimleri var. Bitkisel yağ ifadesi önceki kapsamda diğer öğeleri de engelliyor.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "seker, bugday unu, bitkisel yaglar (palm, tam",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 51
+        },
+        {
+          "classification": "unresolved",
+          "context": "hidrojenize palm), yulaf ezmesi (%17), tam bugday unu (%11), yagsiz suttozu (%2,4), bugday",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "oats",
+          "memberName": "Yulaf",
+          "ocrMatch": "yulaf ezmesi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yulaf ezmesi",
+          "utf16Length": 12,
+          "utf16Location": 109
+        },
+        {
+          "classification": "unresolved",
+          "context": "hidrojenize palm), yulaf ezmesi (%17), tam bugday unu (%11), yagsiz suttozu (%2,4), bugday",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 133
+        },
+        {
+          "classification": "unresolved",
+          "context": "hidrojenize palm), yulaf ezmesi (%17), tam bugday unu (%11), yagsiz suttozu (%2,4), bugday",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday",
+          "utf16Length": 6,
+          "utf16Location": 174
+        },
+        {
+          "classification": "unresolved",
+          "context": "sugar, wheat flour, vegetable fats and oils",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "wheat",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "wheat",
+          "utf16Length": 5,
+          "utf16Location": 575
+        },
+        {
+          "classification": "unresolved",
+          "context": "(palm, fully hydrogenated palm), rolled oats (17%), whole wheat flour (11%), skimmed milk\npowder (2,4%), wheat bran, invert sugar syrup, raising agents (ammonium hydrogen",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "oats",
+          "memberName": "Yulaf",
+          "ocrMatch": "oats",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "oats",
+          "utf16Length": 4,
+          "utf16Location": 652
+        },
+        {
+          "classification": "unresolved",
+          "context": "(palm, fully hydrogenated palm), rolled oats (17%), whole wheat flour (11%), skimmed milk\npowder (2,4%), wheat bran, invert sugar syrup, raising agents (ammonium hydrogen",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "wheat",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "wheat",
+          "utf16Length": 5,
+          "utf16Location": 670
+        }
+      ]
+    },
+    {
+      "image": "IMG_7423.JPG",
+      "product": "Ülker Sütlü Kremalı Bisküvi",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "termBoundary",
+      "contributingFactors": [
+        "ingredientScope",
+        "contextBlocker"
+      ],
+      "explanation": "Süt tozu ve peynir altı suyu boşluk kaybıyla okunuyor. Aynı listede başka yağ ve aroma bileşenleri de var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "en biscuits with milk cream (28%),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 537
+        },
+        {
+          "classification": "unresolved",
+          "context": "en biscuits with milk cream (28%),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "cream",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "cream",
+          "utf16Length": 5,
+          "utf16Location": 542
+        },
+        {
+          "classification": "unresolved",
+          "context": "(palm, fully hydrogenated palm), rolled oats (17%), whole wheat flour (11%), skimmed milk\npowder (2,4%), wheat bran, invert sugar syrup, raising agents (ammonium hydrogen",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "milk-powder",
+          "memberName": "Süt Tozu",
+          "ocrMatch": "skimmed milk\npowder",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "skimmed milk powder",
+          "utf16Length": 19,
+          "utf16Location": 689
+        },
+        {
+          "classification": "unresolved",
+          "context": "starch, whey powder, salt, emulsifiers (lecithins (contain soy), sodium stearoyl-2-lactylate),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey powder",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey powder",
+          "utf16Length": 11,
+          "utf16Location": 877
+        }
+      ]
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "product": "Atıştır Çubuk Kraker",
+      "mode": "original",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary",
+        "ocr"
+      ],
+      "explanation": "Buğday unu mevcut. Başlık noktalaması veya karakterleri ve parantezdeki gluten yüklem sınırı bozuk.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "bugday unu",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 241
+        },
+        {
+          "classification": "unresolved",
+          "context": "du gluten), huile végétale(palme, toumesol, coton, colzal), poudre de lait entier, se,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "gluten",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "gluten",
+          "utf16Length": 6,
+          "utf16Location": 745
+        }
+      ]
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "product": "Atıştır Çubuk Kraker",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "catalog",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Süt tozu yalnız Fransızca listede açık okunuyor. Mevcut Türkçe/İngilizce terim kapsamı bu ifadeyi değerlendirmiyor.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "product": "Atıştır Çubuk Kraker",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "catalog"
+      ],
+      "explanation": "Puanlanabilir süt terimi bulunmadı. Fransızca bileşen metninde de OCR bozulması var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "product": "Atıştır Çubuk Kraker",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary",
+        "ocr"
+      ],
+      "explanation": "Buğday unu mevcut. Başlık noktalaması veya karakterleri ve parantezdeki gluten yüklem sınırı bozuk.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "tratistir cubuk kraker - cindekiler bugday unu",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 248
+        },
+        {
+          "classification": "unresolved",
+          "context": "du gluten), hule végétale (palme, toumesol, coton, colzal), poudre de lait entie, se,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "gluten",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "gluten",
+          "utf16Length": 6,
+          "utf16Location": 778
+        }
+      ]
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "product": "Atıştır Çubuk Kraker",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Türkçe süt tozu okunuyor, ancak önceki içerik başlığı bozuk.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "yagli sut tozu, tuz, fruktoz surubu, kabarticilar (amonyum",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "milk-powder",
+          "memberName": "Süt Tozu",
+          "ocrMatch": "sut tozu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut tozu",
+          "utf16Length": 8,
+          "utf16Location": 330
+        }
+      ]
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "product": "Gof Gof Sütlü Çikolata Kaplamalı Gofret",
+      "mode": "original",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Bileşen adı okunuyor. Başlık karakter hatalı ya da liste ortasından başlıyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "cof gof sutlu cikolata (%36) kaplamali kakaolu kremali (%42) gofret -ulcindekiler: seker, bugday unu (gluten), bitkisel yag (palm, lam",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 90
+        },
+        {
+          "classification": "unresolved",
+          "context": "cof gof sutlu cikolata (%36) kaplamali kakaolu kremali (%42) gofret -ulcindekiler: seker, bugday unu (gluten), bitkisel yag (palm, lam",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "gluten",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "gluten",
+          "utf16Length": 6,
+          "utf16Location": 102
+        }
+      ]
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "product": "Gof Gof Sütlü Çikolata Kaplamalı Gofret",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "termBoundary",
+      "contributingFactors": [
+        "ingredientScope",
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Süt tozu boşluksuz. Ayrıca içindekiler başlığı hatalı veya gri modda görünmüyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "hidrojenize palm, palm cekirdegi), kakao yagi, misir nisastasi, tam yagli suttozu, yagi azältilmis kakao tozu (%5), peyniralti suyu tozu (sut urunu), kakao",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 273
+        }
+      ]
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "product": "Gof Gof Sütlü Çikolata Kaplamalı Gofret",
+      "mode": "original",
+      "reference": {
+        "label": "Fındık",
+        "groupID": "tree-nuts",
+        "memberID": "hazelnut",
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Bileşen adı okunuyor. Başlık karakter hatalı ya da liste ortasından başlıyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "itkei, yagsiz suttozu, findik puresi, emulgatorler (aycicek lesitin, poligliserol polirisinoleat), yumurta aki tozu, iuz, kabarticilar (amonyum hidrojen karbonat,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "findik",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "findik",
+          "utf16Length": 6,
+          "utf16Location": 314
+        }
+      ]
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "product": "Gof Gof Sütlü Çikolata Kaplamalı Gofret",
+      "mode": "original",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Bileşen adı okunuyor. Başlık karakter hatalı ya da liste ortasından başlıyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "itkei, yagsiz suttozu, findik puresi, emulgatorler (aycicek lesitin, poligliserol polirisinoleat), yumurta aki tozu, iuz, kabarticilar (amonyum hidrojen karbonat,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "egg-white",
+          "memberName": "Yumurta Akı",
+          "ocrMatch": "yumurta aki",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yumurta aki",
+          "utf16Length": 11,
+          "utf16Location": 390
+        }
+      ]
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "product": "Gof Gof Sütlü Çikolata Kaplamalı Gofret",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "Gri moddaki OCR liste ortasında başlıyor. Buğday satırı yok.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "product": "Gof Gof Sütlü Çikolata Kaplamalı Gofret",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "termBoundary",
+      "contributingFactors": [
+        "ingredientScope",
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Süt tozu boşluksuz. Ayrıca içindekiler başlığı hatalı veya gri modda görünmüyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "product": "Gof Gof Sütlü Çikolata Kaplamalı Gofret",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Fındık",
+        "groupID": "tree-nuts",
+        "memberID": "hazelnut",
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Bileşen adı okunuyor. Başlık karakter hatalı ya da liste ortasından başlıyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "i, yagsiz suttozu, findik puresi, emulgatorler (aycicek lesitini, poligliserol polirisinoleat), yumurta aki tozu, tuz, kabarticilar (amonyum hidrojen karbonat,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "findik",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "findik",
+          "utf16Length": 6,
+          "utf16Location": 19
+        }
+      ]
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "product": "Gof Gof Sütlü Çikolata Kaplamalı Gofret",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Bileşen adı okunuyor. Başlık karakter hatalı ya da liste ortasından başlıyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "i, yagsiz suttozu, findik puresi, emulgatorler (aycicek lesitini, poligliserol polirisinoleat), yumurta aki tozu, tuz, kabarticilar (amonyum hidrojen karbonat,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "egg-white",
+          "memberName": "Yumurta Akı",
+          "ocrMatch": "yumurta aki",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yumurta aki",
+          "utf16Length": 11,
+          "utf16Location": 96
+        }
+      ]
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "product": "Gof Gof Sütlü Çikolata Kaplamalı Gofret",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Bileşen adı okunuyor. Başlık karakter hatalı ya da liste ortasından başlıyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "seker, bugday unu (gluten), bitkisel yag (palm, lam",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 90
+        },
+        {
+          "classification": "unresolved",
+          "context": "seker, bugday unu (gluten), bitkisel yag (palm, lam",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "gluten",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "gluten",
+          "utf16Length": 6,
+          "utf16Location": 102
+        }
+      ]
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "product": "Gof Gof Sütlü Çikolata Kaplamalı Gofret",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "termBoundary",
+      "contributingFactors": [
+        "ingredientScope",
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Süt tozu boşluksuz. Ayrıca içindekiler başlığı hatalı veya gri modda görünmüyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "hidrojenize palm, palm cekirdegi), kakao yagi, misir nisastasi, tam yagli suttozu, yagi azaltilmis käkao tozu (%5), peyniralti suyu tozu (sut urunu), kakao",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 273
+        }
+      ]
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "product": "Gof Gof Sütlü Çikolata Kaplamalı Gofret",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Fındık",
+        "groupID": "tree-nuts",
+        "memberID": "hazelnut",
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Bileşen adı okunuyor. Başlık karakter hatalı ya da liste ortasından başlıyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "itesi, yagsiz suttozu, findik puresi, emulgatorler (aycicek lesitini, poligliserol polirisinoleat), yumurta aki tozu, tuz, kabarticilar (amonyum hidrojen karbonat,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "findik",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "findik",
+          "utf16Length": 6,
+          "utf16Location": 314
+        }
+      ]
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "product": "Gof Gof Sütlü Çikolata Kaplamalı Gofret",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Bileşen adı okunuyor. Başlık karakter hatalı ya da liste ortasından başlıyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "itesi, yagsiz suttozu, findik puresi, emulgatorler (aycicek lesitini, poligliserol polirisinoleat), yumurta aki tozu, tuz, kabarticilar (amonyum hidrojen karbonat,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "egg-white",
+          "memberName": "Yumurta Akı",
+          "ocrMatch": "yumurta aki",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yumurta aki",
+          "utf16Length": 11,
+          "utf16Location": 391
+        }
+      ]
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "product": "Kakaolu Kek",
+      "mode": "original",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "Beklenen Türkçe bileşen kullanılabilir biçimde okunmamış. CSV kaydı kısmi.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "product": "Kakaolu Kek",
+      "mode": "original",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Exact bileşen var, fakat ait olduğu listenin başlığı OCR ile kaybolmuş veya bozulmuş.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "ay unu, yumurta, seker, su, bitkisel yag (palm), invert seker surubu, yagi azaltilmis kakao tozu (%4,6), nem verici (glisere) -m",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "yumurta",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yumurta",
+          "utf16Length": 7,
+          "utf16Location": 26
+        }
+      ]
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "product": "Kakaolu Kek",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Exact bileşen var, fakat ait olduğu listenin başlığı OCR ile kaybolmuş veya bozulmuş.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "reice, veyetable fats (palm) tivert sugar syrup, fat reduced cocoa powder (1,6%), humectant (gycerml), starch, whey powder,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey powder",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey powder",
+          "utf16Length": 11,
+          "utf16Location": 326
+        }
+      ]
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "product": "Kakaolu Kek",
+      "mode": "original",
+      "reference": {
+        "label": "Soya",
+        "groupID": "soybeans",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "Beklenen Türkçe bileşen kullanılabilir biçimde okunmamış. CSV kaydı kısmi.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "product": "Kakaolu Kek",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "Beklenen Türkçe bileşen kullanılabilir biçimde okunmamış. CSV kaydı kısmi.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "product": "Kakaolu Kek",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "Beklenen Türkçe bileşen kullanılabilir biçimde okunmamış. CSV kaydı kısmi.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "product": "Kakaolu Kek",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "Beklenen Türkçe bileşen kullanılabilir biçimde okunmamış. CSV kaydı kısmi.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "product": "Kakaolu Kek",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Soya",
+        "groupID": "soybeans",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "Beklenen Türkçe bileşen kullanılabilir biçimde okunmamış. CSV kaydı kısmi.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "product": "Kakaolu Kek",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "Beklenen Türkçe bileşen kullanılabilir biçimde okunmamış. CSV kaydı kısmi.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "product": "Kakaolu Kek",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "Beklenen Türkçe bileşen kullanılabilir biçimde okunmamış. CSV kaydı kısmi.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "product": "Kakaolu Kek",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr",
+        "referenceGap"
+      ],
+      "explanation": "Exact bileşen var, fakat ait olduğu listenin başlığı OCR ile kaybolmuş veya bozulmuş.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "sugai, water, vegetable fats (palm, invert sugar syrup, fat reduced cocoa powder (4,6%), humectan (glyxerl), starch, whey powder,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey powder",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey powder",
+          "utf16Length": 11,
+          "utf16Location": 507
+        }
+      ]
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "product": "Kakaolu Kek",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Soya",
+        "groupID": "soybeans",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "referenceGap"
+      ],
+      "explanation": "Beklenen Türkçe bileşen kullanılabilir biçimde okunmamış. CSV kaydı kısmi.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "product": "Fındıklı Sütlü Çikolata",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "contextBlocker",
+        "termBoundary",
+        "ocr"
+      ],
+      "explanation": "İçerik listesi satırlara bölünmüş. Pozitif alerjen listesinde ürün eki, bazı modlarda başlık/yüklem karakter hatası var.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "(sut urunu), tam yagli sut tozu, sut yagi, emulgator (aycicek lesitini)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 112
+        },
+        {
+          "classification": "unresolved",
+          "context": "(sut urunu), tam yagli sut tozu, sut yagi, emulgator (aycicek lesitini)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "milk-powder",
+          "memberName": "Süt Tozu",
+          "ocrMatch": "sut tozu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut tozu",
+          "utf16Length": 8,
+          "utf16Location": 134
+        },
+        {
+          "classification": "unresolved",
+          "context": "findik ve sut urunu icerir",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 263
+        },
+        {
+          "classification": "unresolved",
+          "context": "en-milk chocolate with hazelnut",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 383
+        },
+        {
+          "classification": "unresolved",
+          "context": "gredients: milk chocolate [sugar, cacao butter, cacao mass, whey powder (milk product), wh",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 423
+        },
+        {
+          "classification": "unresolved",
+          "context": "gredients: milk chocolate [sugar, cacao butter, cacao mass, whey powder (milk product), wh",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "butter",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "butter",
+          "utf16Length": 6,
+          "utf16Location": 452
+        },
+        {
+          "classification": "unresolved",
+          "context": "gredients: milk chocolate [sugar, cacao butter, cacao mass, whey powder (milk product), wh",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey powder",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey powder",
+          "utf16Length": 11,
+          "utf16Location": 472
+        },
+        {
+          "classification": "unresolved",
+          "context": "ilk powder, milk fat, emulsifier (sunflower lecithin)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 515
+        },
+        {
+          "classification": "unresolved",
+          "context": "allergen info: it contains milk products and hazelnut",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 629
+        }
+      ]
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "product": "Fındıklı Sütlü Çikolata",
+      "mode": "original",
+      "reference": {
+        "label": "Fındık",
+        "groupID": "tree-nuts",
+        "memberID": "hazelnut",
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "contextBlocker",
+        "termBoundary",
+        "ocr"
+      ],
+      "explanation": "İçerik listesi satırlara bölünmüş. Pozitif alerjen listesinde ürün eki, bazı modlarda başlık/yüklem karakter hatası var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "kuru maddesi en az %36), findik (%15)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "findik",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "findik",
+          "utf16Length": 6,
+          "utf16Location": 222
+        },
+        {
+          "classification": "unresolved",
+          "context": "findik ve sut urunu icerir",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "findik",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "findik",
+          "utf16Length": 6,
+          "utf16Location": 253
+        },
+        {
+          "classification": "unresolved",
+          "context": "en-milk chocolate with hazelnut",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "hazelnut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hazelnut",
+          "utf16Length": 8,
+          "utf16Location": 403
+        },
+        {
+          "classification": "unresolved",
+          "context": "], hazelnut (15",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "hazelnut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hazelnut",
+          "utf16Length": 8,
+          "utf16Location": 589
+        },
+        {
+          "classification": "unresolved",
+          "context": "allergen info: it contains milk products and hazelnut",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "hazelnut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hazelnut",
+          "utf16Length": 8,
+          "utf16Location": 647
+        }
+      ]
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "product": "Fındıklı Sütlü Çikolata",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "contextBlocker",
+        "termBoundary",
+        "ocr"
+      ],
+      "explanation": "İçerik listesi satırlara bölünmüş. Pozitif alerjen listesinde ürün eki, bazı modlarda başlık/yüklem karakter hatası var.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "turunu), tam yagli sut tozu, sut yagi, emulgator (aycicek lesitini)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "milk-powder",
+          "memberName": "Süt Tozu",
+          "ocrMatch": "sut tozu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut tozu",
+          "utf16Length": 8,
+          "utf16Location": 130
+        },
+        {
+          "classification": "unresolved",
+          "context": "turunu), tam yagli sut tozu, sut yagi, emulgator (aycicek lesitini)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 140
+        },
+        {
+          "classification": "unresolved",
+          "context": "alerien bilaisi: findik ve sut urunu ice",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 255
+        },
+        {
+          "classification": "unresolved",
+          "context": "en-milk chocolate with hazelnut",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 371
+        },
+        {
+          "classification": "unresolved",
+          "context": "ngredients: milk chocolate (sugar, cacao butter, cacoo mass, whey powder (milk product), whole",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 412
+        },
+        {
+          "classification": "unresolved",
+          "context": "ngredients: milk chocolate (sugar, cacao butter, cacoo mass, whey powder (milk product), whole",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "butter",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "butter",
+          "utf16Length": 6,
+          "utf16Location": 441
+        },
+        {
+          "classification": "unresolved",
+          "context": "ngredients: milk chocolate (sugar, cacao butter, cacoo mass, whey powder (milk product), whole",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey powder",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey powder",
+          "utf16Length": 11,
+          "utf16Location": 461
+        },
+        {
+          "classification": "unresolved",
+          "context": "ilk powder, milk fat, emulsifier (sunflower lecithin)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 507
+        },
+        {
+          "classification": "unresolved",
+          "context": "allergen info: it contains milk products and hazelnut",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 622
+        }
+      ]
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "product": "Fındıklı Sütlü Çikolata",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Fındık",
+        "groupID": "tree-nuts",
+        "memberID": "hazelnut",
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "contextBlocker",
+        "termBoundary",
+        "ocr"
+      ],
+      "explanation": "İçerik listesi satırlara bölünmüş. Pozitif alerjen listesinde ürün eki, bazı modlarda başlık/yüklem karakter hatası var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "ru maddesi en az %36), findik (%15)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "findik",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "findik",
+          "utf16Length": 6,
+          "utf16Location": 214
+        },
+        {
+          "classification": "unresolved",
+          "context": "alerien bilaisi: findik ve sut urunu ice",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "findik",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "findik",
+          "utf16Length": 6,
+          "utf16Location": 245
+        },
+        {
+          "classification": "unresolved",
+          "context": "en-milk chocolate with hazelnut",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "hazelnut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hazelnut",
+          "utf16Length": 8,
+          "utf16Location": 391
+        },
+        {
+          "classification": "unresolved",
+          "context": "], hazelnut (15%",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "hazelnut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hazelnut",
+          "utf16Length": 8,
+          "utf16Location": 581
+        },
+        {
+          "classification": "unresolved",
+          "context": "allergen info: it contains milk products and hazelnut",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "hazelnut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hazelnut",
+          "utf16Length": 8,
+          "utf16Location": 640
+        }
+      ]
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "product": "Fındıklı Sütlü Çikolata",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "contextBlocker",
+        "termBoundary",
+        "ocr"
+      ],
+      "explanation": "İçerik listesi satırlara bölünmüş. Pozitif alerjen listesinde ürün eki, bazı modlarda başlık/yüklem karakter hatası var.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "sut urunu), tam yagli sut tozu, sut yagi, emulgator (aycicek lesitini)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 111
+        },
+        {
+          "classification": "unresolved",
+          "context": "sut urunu), tam yagli sut tozu, sut yagi, emulgator (aycicek lesitini)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "milk-powder",
+          "memberName": "Süt Tozu",
+          "ocrMatch": "sut tozu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut tozu",
+          "utf16Length": 8,
+          "utf16Location": 133
+        },
+        {
+          "classification": "unresolved",
+          "context": "findik ve sut urunu icerii",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 261
+        },
+        {
+          "classification": "unresolved",
+          "context": "en-milk chocolate with hazelnut",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 380
+        },
+        {
+          "classification": "unresolved",
+          "context": "gredients: milk chocolate sugar, cacao butter, cacao mass, whey powder (milk product), who",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 420
+        },
+        {
+          "classification": "unresolved",
+          "context": "gredients: milk chocolate sugar, cacao butter, cacao mass, whey powder (milk product), who",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "butter",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "butter",
+          "utf16Length": 6,
+          "utf16Location": 448
+        },
+        {
+          "classification": "unresolved",
+          "context": "gredients: milk chocolate sugar, cacao butter, cacao mass, whey powder (milk product), who",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey powder",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey powder",
+          "utf16Length": 11,
+          "utf16Location": 468
+        },
+        {
+          "classification": "unresolved",
+          "context": "ilk powder, milk fat, emulsifier (sunflower lecithin)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 512
+        },
+        {
+          "classification": "unresolved",
+          "context": "allergen info: it contains milk products and hazelnut",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 626
+        }
+      ]
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "product": "Fındıklı Sütlü Çikolata",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Fındık",
+        "groupID": "tree-nuts",
+        "memberID": "hazelnut",
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "contextBlocker",
+        "termBoundary",
+        "ocr"
+      ],
+      "explanation": "İçerik listesi satırlara bölünmüş. Pozitif alerjen listesinde ürün eki, bazı modlarda başlık/yüklem karakter hatası var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "kuru maddesi en az %36), findik (%15)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "findik",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "findik",
+          "utf16Length": 6,
+          "utf16Location": 220
+        },
+        {
+          "classification": "unresolved",
+          "context": "findik ve sut urunu icerii",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "findik",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "findik",
+          "utf16Length": 6,
+          "utf16Location": 251
+        },
+        {
+          "classification": "unresolved",
+          "context": "en-milk chocolate with hazelnut",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "hazelnut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hazelnut",
+          "utf16Length": 8,
+          "utf16Location": 400
+        },
+        {
+          "classification": "unresolved",
+          "context": "36%], hazelnut (159",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "hazelnut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hazelnut",
+          "utf16Length": 8,
+          "utf16Location": 585
+        },
+        {
+          "classification": "unresolved",
+          "context": "allergen info: it contains milk products and hazelnut",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "hazelnut",
+          "memberName": "Fındık",
+          "ocrMatch": "hazelnut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hazelnut",
+          "utf16Length": 8,
+          "utf16Location": 644
+        }
+      ]
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "product": "Proteinocean Tuzlu Karamelli Protein Bar",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Exact bileşen adayları var. Türkçe/İngilizce içerik başlığı veya açık beyan karakter hatalı.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "tatlandinici: maltitol, whey protelni konsantresi (sut) (%28), yer fistigi ezmes",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey",
+          "utf16Length": 4,
+          "utf16Location": 382
+        },
+        {
+          "classification": "unresolved",
+          "context": "tatlandinici: maltitol, whey protelni konsantresi (sut) (%28), yer fistigi ezmes",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 409
+        },
+        {
+          "classification": "unresolved",
+          "context": "hidrolize kolajen, sut proteini konsantresi (%6), aroma verici,hidistan cevizl yagi himalaya",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 458
+        },
+        {
+          "classification": "unresolved",
+          "context": "ingredlents: sweetener: maltitol, whey protein concentrate (miud) (%28), peanut butter,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey",
+          "utf16Length": 4,
+          "utf16Location": 675
+        },
+        {
+          "classification": "unresolved",
+          "context": "hydrolyzed collagen, milk protein concentrate (%6), flavor, coconut oil, himalayan salt",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 750
+        },
+        {
+          "classification": "unresolved",
+          "context": "alerjen uyans: stt urunu (laktoz) ve yer hstigi icerir",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "lactose",
+          "memberName": "Laktoz",
+          "ocrMatch": "laktoz",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "laktoz",
+          "utf16Length": 6,
+          "utf16Location": 844
+        }
+      ]
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "product": "Proteinocean Tuzlu Karamelli Protein Bar",
+      "mode": "original",
+      "reference": {
+        "label": "Yer fıstığı",
+        "groupID": "peanuts",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Exact bileşen adayları var. Türkçe/İngilizce içerik başlığı veya açık beyan karakter hatalı.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "tatlandinici: maltitol, whey protelni konsantresi (sut) (%28), yer fistigi ezmes",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "yer fistigi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yer fistigi",
+          "utf16Length": 11,
+          "utf16Location": 421
+        },
+        {
+          "classification": "unresolved",
+          "context": "ingredlents: sweetener: maltitol, whey protein concentrate (miud) (%28), peanut butter,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "peanut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "peanut",
+          "utf16Length": 6,
+          "utf16Location": 714
+        }
+      ]
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "product": "Proteinocean Tuzlu Karamelli Protein Bar",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Exact bileşen adayları var. Türkçe/İngilizce içerik başlığı veya açık beyan karakter hatalı.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "tatlandinici: maltitol, whey proteini konsantresi (stt) (%28), yer fistigi ezmes)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey",
+          "utf16Length": 4,
+          "utf16Location": 382
+        },
+        {
+          "classification": "unresolved",
+          "context": "hidrolize kolajen, sut proteini konsantresi (%6), aroma verici,hindistan cevizl yagi himalaya",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 459
+        },
+        {
+          "classification": "unresolved",
+          "context": "ingredlents: sweetener: maltitol, whey protein concentrate (mlld) (%28), peanut butter,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey",
+          "utf16Length": 4,
+          "utf16Location": 677
+        },
+        {
+          "classification": "unresolved",
+          "context": "hydrolyzed collagen, milk protein concentrate (%6), flavor, coconut oil, himalayan salt",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 752
+        }
+      ]
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "product": "Proteinocean Tuzlu Karamelli Protein Bar",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Yer fıstığı",
+        "groupID": "peanuts",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Exact bileşen adayları var. Türkçe/İngilizce içerik başlığı veya açık beyan karakter hatalı.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "tatlandinici: maltitol, whey proteini konsantresi (stt) (%28), yer fistigi ezmes)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "yer fistigi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yer fistigi",
+          "utf16Length": 11,
+          "utf16Location": 421
+        },
+        {
+          "classification": "unresolved",
+          "context": "ingredlents: sweetener: maltitol, whey protein concentrate (mlld) (%28), peanut butter,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "peanut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "peanut",
+          "utf16Length": 6,
+          "utf16Location": 716
+        }
+      ]
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "product": "Proteinocean Tuzlu Karamelli Protein Bar",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Exact bileşen adayları var. Türkçe/İngilizce içerik başlığı veya açık beyan karakter hatalı.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "tatlandinici: maltitol, whey proteini konsantresi (stt) (%28), yer fistigi ezmes)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey",
+          "utf16Length": 4,
+          "utf16Location": 397
+        },
+        {
+          "classification": "unresolved",
+          "context": "hidrolize kolajen, sut proteini konsantresi (%6), aroma verici,hindistan cevizl yagi himalaya",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 474
+        },
+        {
+          "classification": "unresolved",
+          "context": "sweetener: maltitou, whey proteln concentrate (4iuk) (%28), peanut butter,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey",
+          "utf16Length": 4,
+          "utf16Location": 692
+        },
+        {
+          "classification": "unresolved",
+          "context": "hydrolyzed collagen, milk protein concentrate (%6), flavor, coconut oil, himalayan satt",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "milk",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "milk",
+          "utf16Length": 4,
+          "utf16Location": 767
+        }
+      ]
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "product": "Proteinocean Tuzlu Karamelli Protein Bar",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Yer fıstığı",
+        "groupID": "peanuts",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Exact bileşen adayları var. Türkçe/İngilizce içerik başlığı veya açık beyan karakter hatalı.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "tatlandinici: maltitol, whey proteini konsantresi (stt) (%28), yer fistigi ezmes)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "yer fistigi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yer fistigi",
+          "utf16Length": 11,
+          "utf16Location": 436
+        },
+        {
+          "classification": "unresolved",
+          "context": "sweetener: maltitou, whey proteln concentrate (4iuk) (%28), peanut butter,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "peanut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "peanut",
+          "utf16Length": 6,
+          "utf16Location": 731
+        }
+      ]
+    },
+    {
+      "image": "IMG_7435.JPG",
+      "product": "Kaanlar Az Yağlı Taze Lor Peyniri",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Exact bileşen adayları var. Türkçe/İngilizce içerik başlığı veya açık beyan karakter hatalı.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "curd cheese /1o0",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "cheese",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "cheese",
+          "utf16Length": 6,
+          "utf16Location": 30
+        },
+        {
+          "classification": "unresolved",
+          "context": "igregients: whey salt, stabilizer (calcium chloride)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey",
+          "utf16Length": 4,
+          "utf16Location": 97
+        },
+        {
+          "classification": "unresolved",
+          "context": "sekerler/lactose (g)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "lactose",
+          "memberName": "Laktoz",
+          "ocrMatch": "lactose",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "lactose",
+          "utf16Length": 7,
+          "utf16Location": 683
+        }
+      ]
+    },
+    {
+      "image": "IMG_7435.JPG",
+      "product": "Kaanlar Az Yağlı Taze Lor Peyniri",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Exact bileşen adayları var. Türkçe/İngilizce içerik başlığı veya açık beyan karakter hatalı.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "curd cheese /",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "cheese",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "cheese",
+          "utf16Length": 6,
+          "utf16Location": 31
+        },
+        {
+          "classification": "unresolved",
+          "context": "igredients: whey, salt, stabilizer",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "whey",
+          "memberName": "Peynir Altı Suyu",
+          "ocrMatch": "whey",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "whey",
+          "utf16Length": 4,
+          "utf16Location": 101
+        },
+        {
+          "classification": "unresolved",
+          "context": "sekerler/lactose (g)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "lactose",
+          "memberName": "Laktoz",
+          "ocrMatch": "lactose",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "lactose",
+          "utf16Length": 7,
+          "utf16Location": 670
+        }
+      ]
+    },
+    {
+      "image": "IMG_7435.JPG",
+      "product": "Kaanlar Az Yağlı Taze Lor Peyniri",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Exact bileşen adayları var. Türkçe/İngilizce içerik başlığı veya açık beyan karakter hatalı.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "az yaglitaze lor peynir",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "peynir",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "peynir",
+          "utf16Length": 6,
+          "utf16Location": 17
+        },
+        {
+          "classification": "unresolved",
+          "context": "curd cheese",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "cheese",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "cheese",
+          "utf16Length": 6,
+          "utf16Location": 29
+        },
+        {
+          "classification": "unresolved",
+          "context": "sekerler/lactose (g)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "lactose",
+          "memberName": "Laktoz",
+          "ocrMatch": "lactose",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "lactose",
+          "utf16Length": 7,
+          "utf16Location": 693
+        }
+      ]
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "product": "Daphne Çikolatalı Puding",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "İçindekiler başlığını izleyen nokta ve yeni satır, açık inek sütü bileşenini kapsam dışında bırakıyor.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "pastorize inek sutu (%b0), seker, modifiye",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "inek sutu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "inek sutu",
+          "utf16Length": 9,
+          "utf16Location": 379
+        }
+      ]
+    },
+    {
+      "image": "IMG_7437.JPG",
+      "product": "Dost Kurabiye Aromalı Muzlu Sütlü İçecek",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary"
+      ],
+      "explanation": "İnek sütü bir sonraki satıra taşmış. Süt tozu yapışık. Kullanılarak üretilmiştir kalıbı ayrı bir beyan yapısı.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "inek sutu (%85), seker, muz",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "inek sutu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "inek sutu",
+          "utf16Length": 9,
+          "utf16Location": 99
+        },
+        {
+          "classification": "unresolved",
+          "context": "sut kremasi, yagi azaltilmis",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 158
+        },
+        {
+          "classification": "unresolved",
+          "context": "sut kullanilarak uretilmistir",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 421
+        }
+      ]
+    },
+    {
+      "image": "IMG_7437.JPG",
+      "product": "Dost Kurabiye Aromalı Muzlu Sütlü İçecek",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary"
+      ],
+      "explanation": "İnek sütü bir sonraki satıra taşmış. Süt tozu yapışık. Kullanılarak üretilmiştir kalıbı ayrı bir beyan yapısı.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "inek sutu (%85), seker, muz",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "inek sutu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "inek sutu",
+          "utf16Length": 9,
+          "utf16Location": 99
+        },
+        {
+          "classification": "unresolved",
+          "context": "sut kremasi, yagi azaltilmis",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 158
+        },
+        {
+          "classification": "unresolved",
+          "context": "sut kullanilarak uretilmistir",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 421
+        }
+      ]
+    },
+    {
+      "image": "IMG_7437.JPG",
+      "product": "Dost Kurabiye Aromalı Muzlu Sütlü İçecek",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary"
+      ],
+      "explanation": "İnek sütü bir sonraki satıra taşmış. Süt tozu yapışık. Kullanılarak üretilmiştir kalıbı ayrı bir beyan yapısı.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "inek sutu (%85), seker, muz",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "inek sutu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "inek sutu",
+          "utf16Length": 9,
+          "utf16Location": 98
+        },
+        {
+          "classification": "unresolved",
+          "context": "sut kremasi, yagi azaltilmis",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 157
+        },
+        {
+          "classification": "unresolved",
+          "context": "sut kullanilarak uretilmistir",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 419
+        }
+      ]
+    },
+    {
+      "image": "IMG_7441.JPG",
+      "product": "Ayçiçek Yağlı Ton Balığı Konservesi",
+      "mode": "original",
+      "reference": {
+        "label": "Balık",
+        "groupID": "fish",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "contextBlocker",
+      "contributingFactors": [],
+      "explanation": "Tam ton balığı bileşeni, virgülle ayrılan bitkisel yağ nedeniyle kapsam dışında kalıyor.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "pismis ton baligi • tur: 1",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "named-fish",
+          "memberName": "Yaygın Balık Adları",
+          "ocrMatch": "ton baligi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "ton baligi",
+          "utf16Length": 10,
+          "utf16Location": 66
+        },
+        {
+          "classification": "unresolved",
+          "context": "aycicek yagli ton baligi konservesi",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "named-fish",
+          "memberName": "Yaygın Balık Adları",
+          "ocrMatch": "ton baligi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "ton baligi",
+          "utf16Length": 10,
+          "utf16Location": 633
+        },
+        {
+          "classification": "unresolved",
+          "context": "ton baligi, bitkisel yag (aycicek), su, tuz",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "named-fish",
+          "memberName": "Yaygın Balık Adları",
+          "ocrMatch": "ton baligi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "ton baligi",
+          "utf16Length": 10,
+          "utf16Location": 668
+        }
+      ]
+    },
+    {
+      "image": "IMG_7441.JPG",
+      "product": "Ayçiçek Yağlı Ton Balığı Konservesi",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Balık",
+        "groupID": "fish",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "contextBlocker",
+      "contributingFactors": [],
+      "explanation": "Tam ton balığı bileşeni, virgülle ayrılan bitkisel yağ nedeniyle kapsam dışında kalıyor.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "pismis ton baligi • tur: 1",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "named-fish",
+          "memberName": "Yaygın Balık Adları",
+          "ocrMatch": "ton baligi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "ton baligi",
+          "utf16Length": 10,
+          "utf16Location": 66
+        },
+        {
+          "classification": "unresolved",
+          "context": "aycicek yagli ton baligi konservesi",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "named-fish",
+          "memberName": "Yaygın Balık Adları",
+          "ocrMatch": "ton baligi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "ton baligi",
+          "utf16Length": 10,
+          "utf16Location": 609
+        },
+        {
+          "classification": "unresolved",
+          "context": "ton baligi, bitkisel yag (aycicek), su, tuz",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "named-fish",
+          "memberName": "Yaygın Balık Adları",
+          "ocrMatch": "ton baligi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "ton baligi",
+          "utf16Length": 10,
+          "utf16Location": 644
+        }
+      ]
+    },
+    {
+      "image": "IMG_7441.JPG",
+      "product": "Ayçiçek Yağlı Ton Balığı Konservesi",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Balık",
+        "groupID": "fish",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "contextBlocker",
+      "contributingFactors": [],
+      "explanation": "Tam ton balığı bileşeni, virgülle ayrılan bitkisel yağ nedeniyle kapsam dışında kalıyor.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "pismis ton baligi • tur: 1",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "named-fish",
+          "memberName": "Yaygın Balık Adları",
+          "ocrMatch": "ton baligi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "ton baligi",
+          "utf16Length": 10,
+          "utf16Location": 66
+        },
+        {
+          "classification": "unresolved",
+          "context": "aycicek yagli ton baligi konservesi",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "named-fish",
+          "memberName": "Yaygın Balık Adları",
+          "ocrMatch": "ton baligi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "ton baligi",
+          "utf16Length": 10,
+          "utf16Location": 624
+        },
+        {
+          "classification": "unresolved",
+          "context": "ton baligi, bitkisel yag (aycicek), su, tuz",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "named-fish",
+          "memberName": "Yaygın Balık Adları",
+          "ocrMatch": "ton baligi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "ton baligi",
+          "utf16Length": 10,
+          "utf16Location": 659
+        }
+      ]
+    },
+    {
+      "image": "IMG_7444.JPG",
+      "product": "Yumurtalı Erişte",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "termBoundary",
+      "contributingFactors": [
+        "ocr",
+        "ingredientScope",
+        "referenceGap"
+      ],
+      "explanation": "Süt ürünü ile yüklem bitişik. Tereyağı OCR ile bozuk ve süt açıklaması ayrı satırda.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "(oi ) *areyagi (sut urunu) (%0,8), tuz, aroma verici",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 67
+        },
+        {
+          "classification": "unresolved",
+          "context": "gluten, yumurta ve sut urunuicerir",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 152
+        }
+      ]
+    },
+    {
+      "image": "IMG_7444.JPG",
+      "product": "Yumurtalı Erişte",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "termBoundary",
+      "contributingFactors": [
+        "ocr",
+        "ingredientScope",
+        "referenceGap"
+      ],
+      "explanation": "Süt ürünü ile yüklem bitişik. Tereyağı OCR ile bozuk ve süt açıklaması ayrı satırda.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "(oi ) *areyagi (sut urunu) (%0,8), tuz, aroma verici",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 68
+        },
+        {
+          "classification": "unresolved",
+          "context": "gluten, yumurta ve sut urunuicerir",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 151
+        }
+      ]
+    },
+    {
+      "image": "IMG_7444.JPG",
+      "product": "Yumurtalı Erişte",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "termBoundary",
+      "contributingFactors": [
+        "ocr",
+        "ingredientScope",
+        "referenceGap"
+      ],
+      "explanation": "Süt ürünü ile yüklem bitişik. Tereyağı OCR ile bozuk ve süt açıklaması ayrı satırda.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "(oi )) *areyagi (sut urunu) (60,8), tuz, aroma verici",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 69
+        },
+        {
+          "classification": "unresolved",
+          "context": "gluten, yumurta ve sut urunuicerir",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 150
+        }
+      ]
+    },
+    {
+      "image": "IMG_7447.JPG",
+      "product": "Heinz Mayonez",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "ingredientScope"
+      ],
+      "explanation": "Süt adı veya yüklemi bozuk. En az bir modda aday, aroma bileşeninin parantezinde.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7447.JPG",
+      "product": "Heinz Mayonez",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "ingredientScope"
+      ],
+      "explanation": "Süt adı veya yüklemi bozuk. En az bir modda aday, aroma bileşeninin parantezinde.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7447.JPG",
+      "product": "Heinz Mayonez",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary",
+        "ocr"
+      ],
+      "explanation": "Yumurta/hardal okunuyor. Hardal tozu satıra bölünmüş ve sonraki parantezde OCR bozuk.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "su, ayjicek yagi, modifiye nisastalar, sirke, sseker, pastorize yumurta sars, tuz, hardal\ntozu, kvam artna (ksantan gam), koruyucu (sodyum benzoat, potasyum sorbat), roma vericiler",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "yumurta",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yumurta",
+          "utf16Length": 7,
+          "utf16Location": 104
+        }
+      ]
+    },
+    {
+      "image": "IMG_7447.JPG",
+      "product": "Heinz Mayonez",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Hardal",
+        "groupID": "mustard",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary",
+        "ocr"
+      ],
+      "explanation": "Yumurta/hardal okunuyor. Hardal tozu satıra bölünmüş ve sonraki parantezde OCR bozuk.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "su, ayjicek yagi, modifiye nisastalar, sirke, sseker, pastorize yumurta sars, tuz, hardal\ntozu, kvam artna (ksantan gam), koruyucu (sodyum benzoat, potasyum sorbat), roma vericiler",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "hardal\ntozu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hardal tozu",
+          "utf16Length": 11,
+          "utf16Location": 123
+        }
+      ]
+    },
+    {
+      "image": "IMG_7447.JPG",
+      "product": "Heinz Mayonez",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "ingredientScope"
+      ],
+      "explanation": "Süt adı veya yüklemi bozuk. En az bir modda aday, aroma bileşeninin parantezinde.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "(sut iceri) asitik duzenleyici (sitrik asit, laktik asit), baharat kaisimi, antioksidan (tokoferolce",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 222
+        }
+      ]
+    },
+    {
+      "image": "IMG_7448.JPG",
+      "product": "Chipotle Sos",
+      "mode": "original",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary",
+        "contextBlocker"
+      ],
+      "explanation": "Kırılan nişasta satırından sonra yumurta sarısı başka bir satır bölünmesinde. Başta bitkisel yağ ayrı bileşen.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "nisastasi, biber salcasi, sirke, seker, tuz, pastorize yumurta\nsarisi, baharat karisimi (sogan tozu, sarimsak tozu,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "egg-yolk",
+          "memberName": "Yumurta Sarısı",
+          "ocrMatch": "yumurta\nsarisi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yumurta sarisi",
+          "utf16Length": 14,
+          "utf16Location": 124
+        }
+      ]
+    },
+    {
+      "image": "IMG_7448.JPG",
+      "product": "Chipotle Sos",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "termBoundary",
+      "contributingFactors": [
+        "ingredientScope"
+      ],
+      "explanation": "Süt tozu üç modda bitişik.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7448.JPG",
+      "product": "Chipotle Sos",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary",
+        "contextBlocker"
+      ],
+      "explanation": "Kırılan nişasta satırından sonra yumurta sarısı başka bir satır bölünmesinde. Başta bitkisel yağ ayrı bileşen.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "nisastasi, biber salcasi, sirke, seker, tuz, pastorize yumurta\nsarisi, baharat karisimi (sogan tozu, sarimsak tozu,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "egg-yolk",
+          "memberName": "Yumurta Sarısı",
+          "ocrMatch": "yumurta\nsarisi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yumurta sarisi",
+          "utf16Length": 14,
+          "utf16Location": 128
+        }
+      ]
+    },
+    {
+      "image": "IMG_7448.JPG",
+      "product": "Chipotle Sos",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "termBoundary",
+      "contributingFactors": [
+        "ingredientScope"
+      ],
+      "explanation": "Süt tozu üç modda bitişik.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7448.JPG",
+      "product": "Chipotle Sos",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "termBoundary",
+        "contextBlocker"
+      ],
+      "explanation": "Kırılan nişasta satırından sonra yumurta sarısı başka bir satır bölünmesinde. Başta bitkisel yağ ayrı bileşen.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "nisastasi, biber salcasi, sirke, seker, tuz, pastorize yumurta\nsarisi, baharat karisimi (sogan tozu, sarimsak tozu",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "egg-yolk",
+          "memberName": "Yumurta Sarısı",
+          "ocrMatch": "yumurta\nsarisi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yumurta sarisi",
+          "utf16Length": 14,
+          "utf16Location": 125
+        }
+      ]
+    },
+    {
+      "image": "IMG_7448.JPG",
+      "product": "Chipotle Sos",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "noEvidence",
+        "actualClassifications": []
+      },
+      "primaryCause": "termBoundary",
+      "contributingFactors": [
+        "ingredientScope"
+      ],
+      "explanation": "Süt tozu üç modda bitişik.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": []
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "product": "Hazır Tavuk Çorbası",
+      "mode": "original",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [],
+      "explanation": "İçindekiler başlığında iki nokta öncesinde toz karışım parantezi var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "(toz karisim): bugday unu (gluten), nisasta, iyotlu",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 253
+        },
+        {
+          "classification": "unresolved",
+          "context": "(toz karisim): bugday unu (gluten), nisasta, iyotlu",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "gluten",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "gluten",
+          "utf16Length": 6,
+          "utf16Location": 265
+        }
+      ]
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "product": "Hazır Tavuk Çorbası",
+      "mode": "original",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "contextBlocker",
+      "contributingFactors": [
+        "ingredientScope",
+        "catalog"
+      ],
+      "explanation": "İç içe yağ tozu içindeki süt proteini bitkisel yağla aynı kanıt kapsamındaydı. Krema tozu ayrıca süt ürünü olarak etiketlenmiş.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "tuz, yag tozu (bitkisel yag (palm), glukoz surubu, sut proteini),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 341
+        },
+        {
+          "classification": "unresolved",
+          "context": "sogan, kurutulmus ogutulmus pirasa, krema tozu (sut urunu)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "krema",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "krema",
+          "utf16Length": 5,
+          "utf16Location": 507
+        },
+        {
+          "classification": "unresolved",
+          "context": "sogan, kurutulmus ogutulmus pirasa, krema tozu (sut urunu)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 519
+        }
+      ]
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "product": "Hazır Tavuk Çorbası",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [],
+      "explanation": "İçindekiler başlığında iki nokta öncesinde toz karışım parantezi var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "(toz karisim): bugday unu (gluten), nisasta, iyotu",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 251
+        },
+        {
+          "classification": "unresolved",
+          "context": "(toz karisim): bugday unu (gluten), nisasta, iyotu",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "gluten",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "gluten",
+          "utf16Length": 6,
+          "utf16Location": 263
+        }
+      ]
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "product": "Hazır Tavuk Çorbası",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "contextBlocker",
+      "contributingFactors": [
+        "ingredientScope",
+        "catalog"
+      ],
+      "explanation": "İç içe yağ tozu içindeki süt proteini bitkisel yağla aynı kanıt kapsamındaydı. Krema tozu ayrıca süt ürünü olarak etiketlenmiş.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "tuz, yag tozu (bitkisel yag (palm), glukoz surubu, sut proteini),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 338
+        },
+        {
+          "classification": "unresolved",
+          "context": "sogan, kurutulmus ogutulmus pirasa, krema tozu (sut urunu)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "krema",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "krema",
+          "utf16Length": 5,
+          "utf16Location": 504
+        },
+        {
+          "classification": "unresolved",
+          "context": "sogan, kurutulmus ogutulmus pirasa, krema tozu (sut urunu)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 516
+        }
+      ]
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "product": "Hazır Tavuk Çorbası",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Gluten",
+        "groupID": "gluten-cereals",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [],
+      "explanation": "İçindekiler başlığında iki nokta öncesinde toz karışım parantezi var.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "(toz karisim): bugday unu (gluten), nisasta, iyołu",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "wheat",
+          "memberName": "Buğday",
+          "ocrMatch": "bugday unu",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "bugday unu",
+          "utf16Length": 10,
+          "utf16Location": 253
+        },
+        {
+          "classification": "unresolved",
+          "context": "(toz karisim): bugday unu (gluten), nisasta, iyołu",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "gluten",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "gluten",
+          "utf16Length": 6,
+          "utf16Location": 265
+        }
+      ]
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "product": "Hazır Tavuk Çorbası",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Süt",
+        "groupID": "milk",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "contextBlocker",
+      "contributingFactors": [
+        "ingredientScope",
+        "catalog"
+      ],
+      "explanation": "İç içe yağ tozu içindeki süt proteini bitkisel yağla aynı kanıt kapsamındaydı. Krema tozu ayrıca süt ürünü olarak etiketlenmiş.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "tuz, yag tozu (bitkisel yag (palm), glukoz surubu, sut proteini),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 340
+        },
+        {
+          "classification": "unresolved",
+          "context": "sogan, kurutulmus ogutulmus pirasa, krema tozu (sut urunu)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "dairy-products",
+          "memberName": "Süt Ürünleri",
+          "ocrMatch": "krema",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "krema",
+          "utf16Length": 5,
+          "utf16Location": 506
+        },
+        {
+          "classification": "unresolved",
+          "context": "sogan, kurutulmus ogutulmus pirasa, krema tozu (sut urunu)",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "sut",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "sut",
+          "utf16Length": 3,
+          "utf16Location": 518
+        }
+      ]
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "product": "Ranch Sos",
+      "mode": "original",
+      "reference": {
+        "label": "Yumurta",
+        "groupID": "eggs",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ingredientScope",
+      "contributingFactors": [
+        "ocr"
+      ],
+      "explanation": "Yumurta sarısı açık. İçindekiler başlığının ilk karakteri OCR ile eksik.",
+      "referenceReplayTriage": "alsoMissedOnManualText",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "seke, tuz, pastorize yumurta sarisi, sirke, krema tozu (sut urunu),",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": "egg-yolk",
+          "memberName": "Yumurta Sarısı",
+          "ocrMatch": "yumurta sarisi",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "yumurta sarisi",
+          "utf16Length": 14,
+          "utf16Location": 102
+        }
+      ]
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "product": "Ranch Sos",
+      "mode": "original",
+      "reference": {
+        "label": "Hardal",
+        "groupID": "mustard",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "contextBlocker",
+      "contributingFactors": [
+        "ingredientScope",
+        "ocr"
+      ],
+      "explanation": "Hardal aroma verici listesinin içinde. İç içe sülfit/süt beyanı ve bazı modlarda bozuk başlık var.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "(ranch (sut ve sulfit icerir), hardal), koruyucu (potasyum sorbat,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "hardal",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hardal",
+          "utf16Length": 6,
+          "utf16Location": 390
+        }
+      ]
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "product": "Ranch Sos",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Hardal",
+        "groupID": "mustard",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "contextBlocker",
+      "contributingFactors": [
+        "ingredientScope",
+        "ocr"
+      ],
+      "explanation": "Hardal aroma verici listesinin içinde. İç içe sülfit/süt beyanı ve bazı modlarda bozuk başlık var.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "(ranch (sut ve sulfit icerir), hardal), koruyucu (potasyum sorbat,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "hardal",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hardal",
+          "utf16Length": 6,
+          "utf16Location": 391
+        }
+      ]
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "product": "Ranch Sos",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Hardal",
+        "groupID": "mustard",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "contextBlocker",
+      "contributingFactors": [
+        "ingredientScope",
+        "ocr"
+      ],
+      "explanation": "Hardal aroma verici listesinin içinde. İç içe sülfit/süt beyanı ve bazı modlarda bozuk başlık var.",
+      "referenceReplayTriage": "ocrOrLayoutSensitive",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "(ranch (sut ve sulfit icerir), hardal), koruyucu (potasyum sorbat,",
+          "contextClassification": null,
+          "distance": 0,
+          "matchKind": "exact",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "hardal",
+          "reason": "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.",
+          "strength": "mention",
+          "sulfiteThreshold": null,
+          "term": "hardal",
+          "utf16Length": 6,
+          "utf16Location": 391
+        }
+      ]
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "product": "Glutensiz Bademli ve Kayısılı Biscotti",
+      "mode": "original",
+      "reference": {
+        "label": "Kükürt dioksit ve sülfitler",
+        "groupID": "sulfur-dioxide-sulfites",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "sulfiteThreshold",
+        "referenceGap"
+      ],
+      "explanation": "Kükürt dioksit karakter hatalı. Yaklaşık aday eşik doğrulaması sağlamıyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "yumurta, badem ve kukurt doksit icerir",
+          "contextClassification": "contains",
+          "distance": 1,
+          "matchKind": "fuzzy",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "kukurt doksit",
+          "reason": "OCR ifadesi alerjen terimine benziyor. Yaklaşık eşleşme kesin kanıt değildir.",
+          "strength": "mention",
+          "sulfiteThreshold": "unresolved",
+          "term": "kukurt dioksit",
+          "utf16Length": 13,
+          "utf16Location": 479
+        }
+      ]
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "product": "Glutensiz Bademli ve Kayısılı Biscotti",
+      "mode": "grayscale",
+      "reference": {
+        "label": "Kükürt dioksit ve sülfitler",
+        "groupID": "sulfur-dioxide-sulfites",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "sulfiteThreshold",
+        "referenceGap"
+      ],
+      "explanation": "Kükürt dioksit karakter hatalı. Yaklaşık aday eşik doğrulaması sağlamıyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "yumurta, badem ve kukurt doksit icerir, iz miktarda sdsam, fetikive findik",
+          "contextClassification": "contains",
+          "distance": 1,
+          "matchKind": "fuzzy",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "kukurt doksit",
+          "reason": "OCR ifadesi alerjen terimine benziyor. Yaklaşık eşleşme kesin kanıt değildir.",
+          "strength": "mention",
+          "sulfiteThreshold": "unresolved",
+          "term": "kukurt dioksit",
+          "utf16Length": 13,
+          "utf16Location": 510
+        }
+      ]
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "product": "Glutensiz Bademli ve Kayısılı Biscotti",
+      "mode": "enhanced",
+      "reference": {
+        "label": "Kükürt dioksit ve sülfitler",
+        "groupID": "sulfur-dioxide-sulfites",
+        "memberID": null,
+        "classification": "contains",
+        "source": "Allergens",
+        "status": "unresolvedOnly",
+        "actualClassifications": [
+          "unresolved"
+        ]
+      },
+      "primaryCause": "ocr",
+      "contributingFactors": [
+        "sulfiteThreshold",
+        "referenceGap"
+      ],
+      "explanation": "Kükürt dioksit karakter hatalı. Yaklaşık aday eşik doğrulaması sağlamıyor.",
+      "referenceReplayTriage": "algorithmOrIncompleteReference",
+      "phase1Evidence": [
+        {
+          "classification": "unresolved",
+          "context": "yumurta, badem ve kukurt doksit icerir",
+          "contextClassification": "contains",
+          "distance": 1,
+          "matchKind": "fuzzy",
+          "memberID": null,
+          "memberName": null,
+          "ocrMatch": "kukurt doksit",
+          "reason": "OCR ifadesi alerjen terimine benziyor. Yaklaşık eşleşme kesin kanıt değildir.",
+          "strength": "mention",
+          "sulfiteThreshold": "unresolved",
+          "term": "kukurt dioksit",
+          "utf16Length": 13,
+          "utf16Location": 503
+        }
+      ]
+    }
+  ]
+}

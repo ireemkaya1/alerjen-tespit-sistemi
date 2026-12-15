@@ -1,0 +1,5459 @@
+{
+  "structuredRunID": "3D3519C7-A5E6-46DB-83D7-BF4882255E95",
+  "phase4RunID": "5F7B2A9E-2EEE-4FA6-86DF-48258548E879",
+  "legacyReplayRunID": "326B75EC-58B3-4933-B5B7-CAADC2C0EF53",
+  "parityDifferences": {
+    "rawOCR": [],
+    "normalizedOCR": [],
+    "detections": [],
+    "comparison": [],
+    "expected": [],
+    "imageMetadata": [],
+    "status": []
+  },
+  "legacyReplayDifferences": {
+    "rawOCR": [],
+    "normalizedOCR": [],
+    "detections": []
+  },
+  "baselineMetrics": {
+    "expected": 585,
+    "captured": 510,
+    "matchedContext": 333,
+    "unresolvedOnly": 177,
+    "noEvidence": 75,
+    "contextMisses": 252,
+    "unscorable": 3,
+    "termCaptureRate": 0.871795,
+    "correctContextRate": 0.569231,
+    "correctContextGivenCapture": 0.652941,
+    "unresolvedRate": 0.302564,
+    "noEvidenceRate": 0.128205,
+    "contextMissRate": 0.430769,
+    "unexpectedCandidates": 5,
+    "unexpectedUnresolvedCandidates": 5,
+    "referencePositive": {
+      "tp": 327,
+      "fp": 0,
+      "fn": 252,
+      "precision": 1.0,
+      "recall": 0.564767,
+      "f1": 0.721854
+    },
+    "referenceAllClaims": {
+      "tp": 333,
+      "fp": 0,
+      "fn": 252,
+      "precision": 1.0,
+      "recall": 0.569231,
+      "f1": 0.72549
+    }
+  },
+  "structuredMetrics": {
+    "expected": 585,
+    "captured": 510,
+    "matchedContext": 333,
+    "unresolvedOnly": 177,
+    "noEvidence": 75,
+    "contextMisses": 252,
+    "unscorable": 3,
+    "termCaptureRate": 0.871795,
+    "correctContextRate": 0.569231,
+    "correctContextGivenCapture": 0.652941,
+    "unresolvedRate": 0.302564,
+    "noEvidenceRate": 0.128205,
+    "contextMissRate": 0.430769,
+    "unexpectedCandidates": 5,
+    "unexpectedUnresolvedCandidates": 5,
+    "referencePositive": {
+      "tp": 327,
+      "fp": 0,
+      "fn": 252,
+      "precision": 1.0,
+      "recall": 0.564767,
+      "f1": 0.721854
+    },
+    "referenceAllClaims": {
+      "tp": 333,
+      "fp": 0,
+      "fn": 252,
+      "precision": 1.0,
+      "recall": 0.569231,
+      "f1": 0.72549
+    }
+  },
+  "observations": {
+    "observations": 3122,
+    "observationsWith0Alternatives": 3122,
+    "noUniqueReferenceWindow": 2754
+  },
+  "confidence": {
+    "referenceExactWords": {
+      "count": 250,
+      "min": 0.3,
+      "median": 0.5,
+      "p90": 0.5,
+      "max": 1,
+      "histogram": {
+        "0.3": 5,
+        "0.5": 231,
+        "1": 14
+      }
+    },
+    "original/referenceExactWords": {
+      "count": 85,
+      "min": 0.3,
+      "median": 0.5,
+      "p90": 0.5,
+      "max": 1,
+      "histogram": {
+        "0.3": 3,
+        "0.5": 76,
+        "1": 6
+      }
+    },
+    "grayscale/referenceExactWords": {
+      "count": 82,
+      "min": 0.3,
+      "median": 0.5,
+      "p90": 0.5,
+      "max": 1,
+      "histogram": {
+        "0.3": 2,
+        "0.5": 75,
+        "1": 5
+      }
+    },
+    "enhanced/referenceExactWords": {
+      "count": 83,
+      "min": 0.5,
+      "median": 0.5,
+      "p90": 0.5,
+      "max": 1,
+      "histogram": {
+        "0.5": 80,
+        "1": 3
+      }
+    },
+    "referenceDifferentWords": {
+      "count": 118,
+      "min": 0.3,
+      "median": 0.5,
+      "p90": 0.5,
+      "max": 1,
+      "histogram": {
+        "0.3": 9,
+        "0.5": 108,
+        "1": 1
+      }
+    },
+    "enhanced/referenceDifferentWords": {
+      "count": 40,
+      "min": 0.3,
+      "median": 0.5,
+      "p90": 0.5,
+      "max": 0.5,
+      "histogram": {
+        "0.3": 2,
+        "0.5": 38
+      }
+    },
+    "original/referenceDifferentWords": {
+      "count": 40,
+      "min": 0.3,
+      "median": 0.5,
+      "p90": 0.5,
+      "max": 0.5,
+      "histogram": {
+        "0.3": 5,
+        "0.5": 35
+      }
+    },
+    "grayscale/referenceDifferentWords": {
+      "count": 38,
+      "min": 0.3,
+      "median": 0.5,
+      "p90": 0.5,
+      "max": 1,
+      "histogram": {
+        "0.3": 2,
+        "0.5": 35,
+        "1": 1
+      }
+    }
+  },
+  "timingsSeconds": {
+    "original": {
+      "structured/visionDurationSeconds": {
+        "count": 30,
+        "min": 0.759522625,
+        "median": 1.0339862499999999,
+        "p90": 1.911854,
+        "max": 7.51020225
+      },
+      "legacyReplay/visionDurationSeconds": {
+        "count": 30,
+        "min": 0.6804295,
+        "median": 0.8724018335,
+        "p90": 1.156356209,
+        "max": 1.291186042
+      },
+      "delta/visionDurationSeconds": {
+        "count": 30,
+        "min": -0.2682127919999999,
+        "median": 0.18954570750000005,
+        "p90": 0.817282125,
+        "max": 6.472916458
+      },
+      "structured/totalDurationSeconds": {
+        "count": 30,
+        "min": 0.83624175,
+        "median": 1.120982854,
+        "p90": 2.216876041,
+        "max": 7.6018085
+      },
+      "legacyReplay/totalDurationSeconds": {
+        "count": 30,
+        "min": 0.763229125,
+        "median": 0.949615875,
+        "p90": 1.242392125,
+        "max": 1.384955542
+      },
+      "delta/totalDurationSeconds": {
+        "count": 30,
+        "min": -0.27683750000000007,
+        "median": 0.20633118699999997,
+        "p90": 1.028921124,
+        "max": 6.482902999999999
+      }
+    },
+    "grayscale": {
+      "structured/visionDurationSeconds": {
+        "count": 30,
+        "min": 0.688007333,
+        "median": 0.9642035415,
+        "p90": 1.7147029169999999,
+        "max": 3.511536667
+      },
+      "legacyReplay/visionDurationSeconds": {
+        "count": 30,
+        "min": 0.686593833,
+        "median": 0.8352507505,
+        "p90": 1.025817917,
+        "max": 1.233119167
+      },
+      "delta/visionDurationSeconds": {
+        "count": 30,
+        "min": -0.199326208,
+        "median": 0.12194910399999992,
+        "p90": 0.9498279169999999,
+        "max": 2.6171600010000002
+      },
+      "structured/totalDurationSeconds": {
+        "count": 30,
+        "min": 0.8479835,
+        "median": 1.0957925625,
+        "p90": 1.884312,
+        "max": 3.815223958
+      },
+      "legacyReplay/totalDurationSeconds": {
+        "count": 30,
+        "min": 0.789944666,
+        "median": 0.95117325,
+        "p90": 1.153104292,
+        "max": 1.352743583
+      },
+      "delta/totalDurationSeconds": {
+        "count": 30,
+        "min": -0.1988145830000001,
+        "median": 0.11791562449999998,
+        "p90": 1.030676709,
+        "max": 2.8101817909999998
+      }
+    },
+    "enhanced": {
+      "structured/visionDurationSeconds": {
+        "count": 30,
+        "min": 0.731871042,
+        "median": 1.0369943335,
+        "p90": 1.953538375,
+        "max": 3.227820834
+      },
+      "legacyReplay/visionDurationSeconds": {
+        "count": 30,
+        "min": 0.639267708,
+        "median": 0.89366575,
+        "p90": 1.094098,
+        "max": 1.433539833
+      },
+      "delta/visionDurationSeconds": {
+        "count": 30,
+        "min": -0.13060450099999998,
+        "median": 0.11641572899999991,
+        "p90": 0.6550419590000002,
+        "max": 2.274525084
+      },
+      "structured/totalDurationSeconds": {
+        "count": 30,
+        "min": 0.86316525,
+        "median": 1.1781998539999998,
+        "p90": 2.283459625,
+        "max": 3.635631584
+      },
+      "legacyReplay/totalDurationSeconds": {
+        "count": 30,
+        "min": 0.789602375,
+        "median": 1.046490146,
+        "p90": 1.231687416,
+        "max": 1.595762792
+      },
+      "delta/totalDurationSeconds": {
+        "count": 30,
+        "min": -0.153986999,
+        "median": 0.12892106199999998,
+        "p90": 0.7459223750000001,
+        "max": 2.467025833
+      }
+    }
+  },
+  "legacyTimingControl": [
+    {
+      "image": "IMG_7419.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 1.379544042,
+      "visionDurationSeconds": 1.215746916
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.825094333,
+      "visionDurationSeconds": 0.720653625
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 0.987118041,
+      "visionDurationSeconds": 0.838351166
+    },
+    {
+      "image": "IMG_7421.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.763229125,
+      "visionDurationSeconds": 0.6804295
+    },
+    {
+      "image": "IMG_7421.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.847731167,
+      "visionDurationSeconds": 0.73778925
+    },
+    {
+      "image": "IMG_7421.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 0.789602375,
+      "visionDurationSeconds": 0.639267708
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.872550875,
+      "visionDurationSeconds": 0.793871875
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.866519709,
+      "visionDurationSeconds": 0.769182875
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 0.884290417,
+      "visionDurationSeconds": 0.7615785
+    },
+    {
+      "image": "IMG_7423.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.989405167,
+      "visionDurationSeconds": 0.907991209
+    },
+    {
+      "image": "IMG_7423.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.973662375,
+      "visionDurationSeconds": 0.861016291
+    },
+    {
+      "image": "IMG_7423.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.056345542,
+      "visionDurationSeconds": 0.901338125
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.988073458,
+      "visionDurationSeconds": 0.902249917
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 1.168192625,
+      "visionDurationSeconds": 0.984778458
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.189043209,
+      "visionDurationSeconds": 1.025614875
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 1.154231666,
+      "visionDurationSeconds": 1.058958541
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 1.115264834,
+      "visionDurationSeconds": 1.001825459
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.101996583,
+      "visionDurationSeconds": 0.945246125
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.875936709,
+      "visionDurationSeconds": 0.80041025
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.864586916,
+      "visionDurationSeconds": 0.755817416
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.040296875,
+      "visionDurationSeconds": 0.894973791
+    },
+    {
+      "image": "IMG_7430.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 1.1189055,
+      "visionDurationSeconds": 1.037285792
+    },
+    {
+      "image": "IMG_7430.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 1.005042167,
+      "visionDurationSeconds": 0.894376666
+    },
+    {
+      "image": "IMG_7430.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.084272583,
+      "visionDurationSeconds": 0.95329575
+    },
+    {
+      "image": "IMG_7431.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 1.110871667,
+      "visionDurationSeconds": 1.035867917
+    },
+    {
+      "image": "IMG_7431.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 1.1479115,
+      "visionDurationSeconds": 1.06104225
+    },
+    {
+      "image": "IMG_7431.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.185850375,
+      "visionDurationSeconds": 1.056806875
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 1.120318708,
+      "visionDurationSeconds": 1.04847675
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 1.264282291,
+      "visionDurationSeconds": 1.154112583
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.58035975,
+      "visionDurationSeconds": 1.433539833
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.985606333,
+      "visionDurationSeconds": 0.907116042
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.953878167,
+      "visionDurationSeconds": 0.829846709
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.231687416,
+      "visionDurationSeconds": 1.094098
+    },
+    {
+      "image": "IMG_7434.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 1.200794667,
+      "visionDurationSeconds": 0.985378916
+    },
+    {
+      "image": "IMG_7434.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 1.153104292,
+      "visionDurationSeconds": 1.010670458
+    },
+    {
+      "image": "IMG_7434.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.595762792,
+      "visionDurationSeconds": 1.389609708
+    },
+    {
+      "image": "IMG_7435.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 1.384955542,
+      "visionDurationSeconds": 1.291186042
+    },
+    {
+      "image": "IMG_7435.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 1.352743583,
+      "visionDurationSeconds": 1.233119167
+    },
+    {
+      "image": "IMG_7435.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.145385,
+      "visionDurationSeconds": 0.998664666
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.873429417,
+      "visionDurationSeconds": 0.787753041
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.96669675,
+      "visionDurationSeconds": 0.84743425
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 0.921882958,
+      "visionDurationSeconds": 0.74061725
+    },
+    {
+      "image": "IMG_7437.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 1.280032458,
+      "visionDurationSeconds": 1.178974917
+    },
+    {
+      "image": "IMG_7437.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.923614583,
+      "visionDurationSeconds": 0.806711791
+    },
+    {
+      "image": "IMG_7437.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.156119583,
+      "visionDurationSeconds": 0.914583333
+    },
+    {
+      "image": "IMG_7441.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.861290667,
+      "visionDurationSeconds": 0.766143959
+    },
+    {
+      "image": "IMG_7441.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.789944666,
+      "visionDurationSeconds": 0.686593833
+    },
+    {
+      "image": "IMG_7441.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 0.879703791,
+      "visionDurationSeconds": 0.741373375
+    },
+    {
+      "image": "IMG_7442.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.857672792,
+      "visionDurationSeconds": 0.785102208
+    },
+    {
+      "image": "IMG_7442.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 1.041282834,
+      "visionDurationSeconds": 0.876437875
+    },
+    {
+      "image": "IMG_7442.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.083740584,
+      "visionDurationSeconds": 0.933024625
+    },
+    {
+      "image": "IMG_7444.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.834570584,
+      "visionDurationSeconds": 0.758598791
+    },
+    {
+      "image": "IMG_7444.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.921338542,
+      "visionDurationSeconds": 0.824791584
+    },
+    {
+      "image": "IMG_7444.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 0.905061625,
+      "visionDurationSeconds": 0.766690792
+    },
+    {
+      "image": "IMG_7446.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.999567709,
+      "visionDurationSeconds": 0.9055875
+    },
+    {
+      "image": "IMG_7446.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.95201675,
+      "visionDurationSeconds": 0.843020375
+    },
+    {
+      "image": "IMG_7446.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 0.952342167,
+      "visionDurationSeconds": 0.794811375
+    },
+    {
+      "image": "IMG_7447.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.764331417,
+      "visionDurationSeconds": 0.6938465
+    },
+    {
+      "image": "IMG_7447.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.853635291,
+      "visionDurationSeconds": 0.764875
+    },
+    {
+      "image": "IMG_7447.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 0.86425325,
+      "visionDurationSeconds": 0.742571917
+    },
+    {
+      "image": "IMG_7448.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.891637209,
+      "visionDurationSeconds": 0.831592959
+    },
+    {
+      "image": "IMG_7448.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 1.066580667,
+      "visionDurationSeconds": 0.966040333
+    },
+    {
+      "image": "IMG_7448.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.186943708,
+      "visionDurationSeconds": 1.03209425
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 1.242392125,
+      "visionDurationSeconds": 1.156356209
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 1.126475333,
+      "visionDurationSeconds": 1.025817917
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.307669375,
+      "visionDurationSeconds": 1.163592708
+    },
+    {
+      "image": "IMG_7450.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.884394917,
+      "visionDurationSeconds": 0.807633292
+    },
+    {
+      "image": "IMG_7450.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.907920417,
+      "visionDurationSeconds": 0.813000291
+    },
+    {
+      "image": "IMG_7450.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.007385625,
+      "visionDurationSeconds": 0.823309375
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.800538084,
+      "visionDurationSeconds": 0.728466084
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.84521825,
+      "visionDurationSeconds": 0.740380416
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 0.895191917,
+      "visionDurationSeconds": 0.774538708
+    },
+    {
+      "image": "IMG_7453.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.90127175,
+      "visionDurationSeconds": 0.826132667
+    },
+    {
+      "image": "IMG_7453.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.904219959,
+      "visionDurationSeconds": 0.797003541
+    },
+    {
+      "image": "IMG_7453.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 0.970517125,
+      "visionDurationSeconds": 0.808670541
+    },
+    {
+      "image": "IMG_7454.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.913625417,
+      "visionDurationSeconds": 0.845900417
+    },
+    {
+      "image": "IMG_7454.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.855448667,
+      "visionDurationSeconds": 0.77364
+    },
+    {
+      "image": "IMG_7454.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 0.859469792,
+      "visionDurationSeconds": 0.736651958
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.887767625,
+      "visionDurationSeconds": 0.805328459
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.862008667,
+      "visionDurationSeconds": 0.767336917
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 0.92564925,
+      "visionDurationSeconds": 0.794682875
+    },
+    {
+      "image": "IMG_7456.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 1.113545416,
+      "visionDurationSeconds": 0.89890325
+    },
+    {
+      "image": "IMG_7456.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.95032975,
+      "visionDurationSeconds": 0.840654792
+    },
+    {
+      "image": "IMG_7456.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.101364666,
+      "visionDurationSeconds": 0.925946959
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 1.025320125,
+      "visionDurationSeconds": 0.933303708
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 1.059875833,
+      "visionDurationSeconds": 0.975544416
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.052683417,
+      "visionDurationSeconds": 0.892357709
+    },
+    {
+      "image": "IMG_7460.JPG",
+      "mode": "original",
+      "totalDurationSeconds": 0.843414208,
+      "visionDurationSeconds": 0.765518458
+    },
+    {
+      "image": "IMG_7460.JPG",
+      "mode": "grayscale",
+      "totalDurationSeconds": 0.906268541,
+      "visionDurationSeconds": 0.808158042
+    },
+    {
+      "image": "IMG_7460.JPG",
+      "mode": "enhanced",
+      "totalDurationSeconds": 1.01898775,
+      "visionDurationSeconds": 0.876123625
+    }
+  ],
+  "alternativeRecovery": [],
+  "punctuationDifferences": [
+    {
+      "image": "IMG_7419.JPG",
+      "mode": "original",
+      "index": 6,
+      "box": {
+        "height": 0.5326625279017858,
+        "width": 0.03668527693975543,
+        "x": 0.4856323808132994,
+        "y": 0.26060149875402816
+      },
+      "adjacentWords": [
+        "uyarisi",
+        "eser"
+      ],
+      "ocrBetween": " ",
+      "referenceBetween": ": ",
+      "lost": {
+        ":": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "mode": "original",
+      "index": 7,
+      "box": {
+        "height": 0.6274045235770089,
+        "width": 0.09266301109677266,
+        "x": 0.5555327645035535,
+        "y": 0.20147849505003645
+      },
+      "adjacentWords": [
+        "urunu",
+        "yagsiz"
+      ],
+      "ocrBetween": ", ",
+      "referenceBetween": "), ",
+      "lost": {
+        ")": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "mode": "original",
+      "index": 8,
+      "box": {
+        "height": 0.39492161342075893,
+        "width": 0.07039102463495162,
+        "x": 0.5541890802212716,
+        "y": 0.4341765635255892
+      },
+      "adjacentWords": [
+        "laktilat",
+        "renklendirici"
+      ],
+      "ocrBetween": ") ",
+      "referenceBetween": "), ",
+      "lost": {
+        ",": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "mode": "grayscale",
+      "index": 7,
+      "box": {
+        "height": 0.5974912806919642,
+        "width": 0.08828146798270098,
+        "x": 0.5105230545272529,
+        "y": 0.2315894391773894
+      },
+      "adjacentWords": [
+        "uyarisi",
+        "eser"
+      ],
+      "ocrBetween": ", ",
+      "referenceBetween": ": ",
+      "lost": {
+        ":": 1
+      },
+      "added": {
+        ",": 1
+      }
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "mode": "enhanced",
+      "index": 8,
+      "box": {
+        "height": 0.6274045235770089,
+        "width": 0.09266301109677266,
+        "x": 0.5555327645035535,
+        "y": 0.20147849505003645
+      },
+      "adjacentWords": [
+        "urunu",
+        "yagsiz"
+      ],
+      "ocrBetween": ", ",
+      "referenceBetween": "), ",
+      "lost": {
+        ")": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "mode": "grayscale",
+      "index": 1,
+      "box": {
+        "height": 0.6903361293247767,
+        "width": 0.0476261211576916,
+        "x": 0.5046457647714407,
+        "y": 0.12469886103802785
+      },
+      "adjacentWords": [
+        "tir",
+        "alerjen"
+      ],
+      "ocrBetween": " ",
+      "referenceBetween": ". ",
+      "lost": {
+        ".": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "mode": "original",
+      "index": 1,
+      "box": {
+        "height": 0.02678753580365867,
+        "width": 0.42655258905319937,
+        "x": 0.18616597556241665,
+        "y": 0.5312013316934632
+      },
+      "adjacentWords": [
+        "cikolata",
+        "seker"
+      ],
+      "ocrBetween": " [",
+      "referenceBetween": " (",
+      "lost": {
+        "(": 1
+      },
+      "added": {
+        "[": 1
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "original",
+      "index": 27,
+      "box": {
+        "height": 0.04900053115118119,
+        "width": 0.3657053920200893,
+        "x": 0.3462309856002959,
+        "y": 0.575801583450975
+      },
+      "adjacentWords": [
+        "yagi",
+        "himalaya"
+      ],
+      "ocrBetween": " ",
+      "referenceBetween": ", ",
+      "lost": {
+        ",": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "grayscale",
+      "index": 27,
+      "box": {
+        "height": 0.049932748703729546,
+        "width": 0.3655685642787388,
+        "x": 0.3463439258000461,
+        "y": 0.5749394246413924
+      },
+      "adjacentWords": [
+        "yagi",
+        "himalaya"
+      ],
+      "ocrBetween": " ",
+      "referenceBetween": ", ",
+      "lost": {
+        ",": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "enhanced",
+      "index": 28,
+      "box": {
+        "height": 0.04909949893043153,
+        "width": 0.3657047816685268,
+        "x": 0.3462295504375249,
+        "y": 0.5757109928182718
+      },
+      "adjacentWords": [
+        "yagi",
+        "himalaya"
+      ],
+      "ocrBetween": " ",
+      "referenceBetween": ", ",
+      "lost": {
+        ",": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7446.JPG",
+      "mode": "original",
+      "index": 3,
+      "box": {
+        "height": 0.025874384471348377,
+        "width": 0.37643676757812494,
+        "x": 0.24137931573885205,
+        "y": 0.6271428575155024
+      },
+      "adjacentWords": [
+        "unu",
+        "80"
+      ],
+      "ocrBetween": " (*",
+      "referenceBetween": " (%",
+      "lost": {
+        "%": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7446.JPG",
+      "mode": "grayscale",
+      "index": 3,
+      "box": {
+        "height": 0.02784075328281932,
+        "width": 0.37678222656249993,
+        "x": 0.24115066806744934,
+        "y": 0.6270152927780093
+      },
+      "adjacentWords": [
+        "irmigi",
+        "8"
+      ],
+      "ocrBetween": " (*",
+      "referenceBetween": " (%",
+      "lost": {
+        "%": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7446.JPG",
+      "mode": "enhanced",
+      "index": 3,
+      "box": {
+        "height": 0.02158867018563415,
+        "width": 0.37643676757812494,
+        "x": 0.24137931452271918,
+        "y": 0.6314285711342196
+      },
+      "adjacentWords": [
+        "irmigi",
+        "8"
+      ],
+      "ocrBetween": " (*",
+      "referenceBetween": " (%",
+      "lost": {
+        "%": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7447.JPG",
+      "mode": "enhanced",
+      "index": 4,
+      "box": {
+        "height": 0.0718615913391113,
+        "width": 0.5860294015066965,
+        "x": 0.07459559016147133,
+        "y": 0.48416999825968987
+      },
+      "adjacentWords": [
+        "icindekiler",
+        "su"
+      ],
+      "ocrBetween": " ",
+      "referenceBetween": ": ",
+      "lost": {
+        ":": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "grayscale",
+      "index": 12,
+      "box": {
+        "height": 0.020598069599696567,
+        "width": 0.2532941836402531,
+        "x": 0.26697000470325244,
+        "y": 0.4759856371749416
+      },
+      "adjacentWords": [
+        "leblebi",
+        "47"
+      ],
+      "ocrBetween": " (",
+      "referenceBetween": " (%",
+      "lost": {
+        "%": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "mode": "original",
+      "index": 6,
+      "box": {
+        "height": 0.05666790735153926,
+        "width": 0.5096961321149553,
+        "x": 0.14380948963657944,
+        "y": 0.46827810740567144
+      },
+      "adjacentWords": [
+        "vericiler",
+        "kayisi"
+      ],
+      "ocrBetween": " (",
+      "referenceBetween": " [",
+      "lost": {
+        "[": 1
+      },
+      "added": {
+        "(": 1
+      }
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "mode": "grayscale",
+      "index": 2,
+      "box": {
+        "height": 0.025878489358084455,
+        "width": 0.2737069048200335,
+        "x": 0.14870689228908807,
+        "y": 0.5861904761444158
+      },
+      "adjacentWords": [
+        "bademli",
+        "ve"
+      ],
+      "ocrBetween": "-",
+      "referenceBetween": " ",
+      "lost": {},
+      "added": {
+        "-": 1
+      }
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "mode": "grayscale",
+      "index": 7,
+      "box": {
+        "height": 0.05099243164062506,
+        "width": 0.4989423915318081,
+        "x": 0.14384776750669126,
+        "y": 0.4701934395087103
+      },
+      "adjacentWords": [
+        "vericiler",
+        "kayisi"
+      ],
+      "ocrBetween": " ",
+      "referenceBetween": " [",
+      "lost": {
+        "[": 1
+      },
+      "added": {}
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "mode": "grayscale",
+      "index": 11,
+      "box": {
+        "height": 0.05536930629185266,
+        "width": 0.6043883405412948,
+        "x": 0.1395826128430205,
+        "y": 0.41608527141997054
+      },
+      "adjacentWords": [
+        "icerir",
+        "iz"
+      ],
+      "ocrBetween": ", ",
+      "referenceBetween": ". ",
+      "lost": {
+        ".": 1
+      },
+      "added": {
+        ",": 1
+      }
+    }
+  ],
+  "readingOrderSignals": [
+    {
+      "image": "IMG_7419.JPG",
+      "mode": "original",
+      "previous": {
+        "alternatives": [],
+        "box": {
+          "height": 0.015086206708635586,
+          "width": 0.02011494227818078,
+          "x": 0.563218390786197,
+          "y": 0.025862069167233992
+        },
+        "index": 16,
+        "primary": {
+          "confidence": 1,
+          "text": "28"
+        }
+      },
+      "next": {
+        "alternatives": [],
+        "box": {
+          "height": 0.09482758658272883,
+          "width": 0.025862079802013604,
+          "x": 0.5603448220242806,
+          "y": 0.11853448324804439
+        },
+        "index": 17,
+        "primary": {
+          "confidence": 0.3,
+          "text": "EneffikkJkcal"
+        }
+      }
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "mode": "original",
+      "previous": {
+        "alternatives": [],
+        "box": {
+          "height": 0.29949125017438627,
+          "width": 0.0513628133138021,
+          "x": 0.4445905179736963,
+          "y": 0.14563330315378542
+        },
+        "index": 9,
+        "primary": {
+          "confidence": 0.5,
+          "text": "en warning; thex contain traces of sesame and nuts. ER Gătem au cacao"
+        }
+      },
+      "next": {
+        "alternatives": [],
+        "box": {
+          "height": 0.04525862012590676,
+          "width": 0.020114945911225812,
+          "x": 0.44827586023404226,
+          "y": 0.5991379320706673
+        },
+        "index": 10,
+        "primary": {
+          "confidence": 0.5,
+          "text": "te acide de"
+        }
+      }
+    },
+    {
+      "image": "IMG_7427.JPG",
+      "mode": "enhanced",
+      "previous": {
+        "alternatives": [],
+        "box": {
+          "height": 0.3905758666992186,
+          "width": 0.07791485014415922,
+          "x": 0.418978723565112,
+          "y": 0.18189409880206575
+        },
+        "index": 14,
+        "primary": {
+          "confidence": 0.3,
+          "text": "ie), Srop de sucre inveri, poudre de calbo maigre (4,6%), humedant (glycéro), amidon, lactostrun a"
+        }
+      },
+      "next": {
+        "alternatives": [],
+        "box": {
+          "height": 0.04525862012590676,
+          "width": 0.02298851013183595,
+          "x": 0.44540229651454183,
+          "y": 0.5991379318820897
+        },
+        "index": 15,
+        "primary": {
+          "confidence": 0.3,
+          "text": "te aid de"
+        }
+      }
+    },
+    {
+      "image": "IMG_7435.JPG",
+      "mode": "enhanced",
+      "previous": {
+        "alternatives": [],
+        "box": {
+          "height": 0.021713532039097427,
+          "width": 0.1824161638532366,
+          "x": 0.17174819474847103,
+          "y": 0.3108681298441449
+        },
+        "index": 18,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Tel: +90 (282) 427 09 79"
+        }
+      },
+      "next": {
+        "alternatives": [],
+        "box": {
+          "height": 0.023514125006539377,
+          "width": 0.31139337448846727,
+          "x": 0.23805832975996302,
+          "y": 0.5071222544764797
+        },
+        "index": 19,
+        "primary": {
+          "confidence": 0.5,
+          "text": "üketim tarihi (S.T.1) ve parti ho (P) ambala"
+        }
+      }
+    }
+  ],
+  "crossModeRegionDifferences": [
+    {
+      "image": "IMG_7419.JPG",
+      "readableMode": "original",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.5286252267020091,
+          "width": 0.04011889866420193,
+          "x": 0.5359315059056995,
+          "y": 0.2647991627265498
+        },
+        "index": 4,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Kabartıcılar (Amonyum Hidrojen Karbonat, Sodyum Hidrojen Karbonat),"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.1409092058454242,
+            "width": 0.03201460520426436,
+            "x": 0.543381841502081,
+            "y": 0.6526741201965889
+          },
+          "index": 5,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Kabartıcılar (Amor"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.38632354736328134,
+            "width": 0.03797478812081467,
+            "x": 0.5352982918408764,
+            "y": 0.2647803323694222
+          },
+          "index": 6,
+          "primary": {
+            "confidence": 0.5,
+            "text": "yum Hidrojen Karbonat, Sodyum Hidrojen Karbonat),"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.4574820382254464,
+          "width": 0.04018681844075522,
+          "x": 0.5089531531453642,
+          "y": 0.3359573155655271
+        },
+        "index": 5,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Tuz, Aroma Verici, Un İşlem Maddesi (Sodyum Metabisülfit)"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.5394704328264509,
+            "width": 0.07006890069870725,
+            "x": 0.4820109908838877,
+            "y": 0.26033772232594854
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.3,
+            "text": "Tlerten Uyanesic ber ilarida Yum (od, Subant, Fhiilir, Yer Festi."
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "readableMode": "original",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.4574820382254464,
+          "width": 0.04018681844075522,
+          "x": 0.5089531531453642,
+          "y": 0.3359573155655271
+        },
+        "index": 5,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Tuz, Aroma Verici, Un İşlem Maddesi (Sodyum Metabisülfit)"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.45740831647600444,
+            "width": 0.03963094438825332,
+            "x": 0.5094803344175651,
+            "y": 0.33597354028644033
+          },
+          "index": 7,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Tuz, Aroma Verici, Unişlem Maddesi (Sodyum Metabisülfit)."
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.5326625279017858,
+          "width": 0.03668527693975543,
+          "x": 0.4856323808132994,
+          "y": 0.26060149875402816
+        },
+        "index": 6,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Alerjen Uyarısı Eser miktarda Yumurta, Susam, Fındık, Yer Fıstıği,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.5394704328264509,
+            "width": 0.07006890069870725,
+            "x": 0.4820109908838877,
+            "y": 0.26033772232594854
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.3,
+            "text": "Tlerten Uyanesic ber ilarida Yum (od, Subant, Fhiilir, Yer Festi."
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "readableMode": "original",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.5326625279017858,
+          "width": 0.03668527693975543,
+          "x": 0.4856323808132994,
+          "y": 0.26060149875402816
+        },
+        "index": 6,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Alerjen Uyarısı Eser miktarda Yumurta, Susam, Fındık, Yer Fıstıği,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.5368590872628348,
+            "width": 0.03417233421688992,
+            "x": 0.4865302988609541,
+            "y": 0.2563578963910559
+          },
+          "index": 8,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Alerjen Uyarısı: Eser miktarda Yumurta, Susam, Fındık, Yer Fistığ,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.35991378784179695,
+          "width": 0.03160924094063894,
+          "x": 0.4626436562138039,
+          "y": 0.43318966140237725
+        },
+        "index": 7,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Antep Fistıği, Badem ve Soya Ürünü içerebilir."
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.533968505859375,
+            "width": 0.07989783150809143,
+            "x": 0.4238276151442452,
+            "y": 0.26430040613199135
+          },
+          "index": 4,
+          "primary": {
+            "confidence": 0.3,
+            "text": "Pavsiye Eailen Tletim TaVITET) ve Paril Nosiü paketh tizerindedile-"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "readableMode": "original",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.35991378784179695,
+          "width": 0.03160924094063894,
+          "x": 0.4626436562138039,
+          "y": 0.43318966140237725
+        },
+        "index": 7,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Antep Fistıği, Badem ve Soya Ürünü içerebilir."
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.3602180698939732,
+            "width": 0.0342273566836403,
+            "x": 0.46025391712504543,
+            "y": 0.4330446903674354
+          },
+          "index": 9,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Antep Fistıgh, Badem ve Soya Urünü içerebilir."
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.5286698695591517,
+          "width": 0.04206454504103896,
+          "x": 0.5347951772330168,
+          "y": 0.266917859800083
+        },
+        "index": 2,
+        "primary": {
+          "confidence": 1,
+          "text": "Kabartıcılar (Amonyum Hidrojen Karbonat, Sodyum Hidrojen Karbonat),"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.1409092058454242,
+            "width": 0.03201460520426436,
+            "x": 0.543381841502081,
+            "y": 0.6526741201965889
+          },
+          "index": 5,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Kabartıcılar (Amor"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.38632354736328134,
+            "width": 0.03797478812081467,
+            "x": 0.5352982918408764,
+            "y": 0.2647803323694222
+          },
+          "index": 6,
+          "primary": {
+            "confidence": 0.5,
+            "text": "yum Hidrojen Karbonat, Sodyum Hidrojen Karbonat),"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.30691419328962055,
+          "width": 0.034070507231212854,
+          "x": 0.5956244260803695,
+          "y": 0.4866461071218625
+        },
+        "index": 1,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Içindekiler: Bugday Unu (Gluten içerir"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.5363388497488839,
+            "width": 0.07555097307477676,
+            "x": 0.5599103622684102,
+            "y": 0.2620539828362636
+          },
+          "index": 2,
+          "primary": {
+            "confidence": 0.3,
+            "text": "Tayndlelkil Pamul, kynoa), Yauen uper hekker i (ke)l Fead dia Surdry,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.30691419328962055,
+          "width": 0.034070507231212854,
+          "x": 0.5956244260803695,
+          "y": 0.4866461071218625
+        },
+        "index": 1,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Içindekiler: Bugday Unu (Gluten içerir"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.5435516793387277,
+            "width": 0.0860375903901599,
+            "x": 0.5585818343624436,
+            "y": 0.2553113519766105
+          },
+          "index": 1,
+          "primary": {
+            "confidence": 0.3,
+            "text": "İçindekilere Buğday Unu (Cluten içemt), sesrtl (ael) Frukdga purubur"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.5974912806919642,
+          "width": 0.08828146798270098,
+          "x": 0.5105230545272529,
+          "y": 0.2315894391773894
+        },
+        "index": 7,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Alerjen Uyarısı, Eser miktarda Susam, Findık, Yer Fıstığı, Antep Fıstığı, Badem ve Soya Ürünü içerebilir."
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.6274045235770089,
+            "width": 0.09266301109677266,
+            "x": 0.5555327645035535,
+            "y": 0.20147849505003645
+          },
+          "index": 7,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Suyu Tozu iSüt Ürünü, Yağsız Süt Tözu, Buğday Kepeği, Tuz, Aroma Vericiler (Çikolata, Tereyağı, Vanilya),"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.39492161342075893,
+            "width": 0.07039102463495162,
+            "x": 0.5541890802212716,
+            "y": 0.4341765635255892
+          },
+          "index": 8,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Emülgatör (Sodyum Stearol-2-Laktilat) Renklendirici (Sade Karamel)."
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.5994681658063616,
+            "width": 0.08848511468796505,
+            "x": 0.5105230519925414,
+            "y": 0.23158943651921193
+          },
+          "index": 9,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Alerjen Uyarısı, Ecer miktarda Susam, Findık, Yer Fıstığı, Antep Fıstığı, Badem ve Soya Ürünü içerebilir."
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.4081167602539063,
+            "width": 0.07463091895693819,
+            "x": 0.5037578863603039,
+            "y": 0.42108462040883865
+          },
+          "index": 10,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Tavsiye Edilen Tüketiin Tarihi (1 AT) ve Parti No'su paketin üzerindedir."
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.3646071079799107,
+            "width": 0.06841895330519904,
+            "x": 0.4848556902536561,
+            "y": 0.47078619028612934
+          },
+          "index": 11,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Serin, kuru, kokusuz ve güneş gönneyen yerde muhafaza ediniz."
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.5974912806919642,
+          "width": 0.08828146798270098,
+          "x": 0.5105230545272529,
+          "y": 0.2315894391773894
+        },
+        "index": 7,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Alerjen Uyarısı, Eser miktarda Susam, Findık, Yer Fıstığı, Antep Fıstığı, Badem ve Soya Ürünü içerebilir."
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.6274045235770089,
+            "width": 0.09266301109677266,
+            "x": 0.5555327645035535,
+            "y": 0.20147849505003645
+          },
+          "index": 8,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Suyu Tozu iSüt Ürünü, Yağsız Süt Tözu, Buğday Kepeği, Tuz, Aroma Vericiler (Çikolata, Tereyağı, Vanilya),"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.39492161342075893,
+            "width": 0.07039102463495162,
+            "x": 0.5541890802212716,
+            "y": 0.4341765635255892
+          },
+          "index": 9,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Emülgatör (Sodyum Stearol-2-Laktilat), Renklendirici (Sade Karamel)."
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.5994687325613839,
+            "width": 0.0888393729073661,
+            "x": 0.5103959168680391,
+            "y": 0.23158657190436704
+          },
+          "index": 10,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Alerjen Uyarısı: Ecer miktarda Susam, Fındık, Yer Fıstığı, Antep Fıstığı, Badem ve Soya Ürünü içerebilir."
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.4081167602539063,
+            "width": 0.07463091895693819,
+            "x": 0.5037578863603039,
+            "y": 0.42108462040883865
+          },
+          "index": 11,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Tavsiye Edilen Tüketin Tarihi (1 ATT) ve Parti No'su paketin üzerindedir."
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.36674412318638394,
+            "width": 0.06868139721098399,
+            "x": 0.4845932479091358,
+            "y": 0.4686491737796371
+          },
+          "index": 12,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Serin, kuru, kokusuz ve güneş gönneyen yerde muhafaza ediniz."
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.0172783252171107,
+          "width": 0.3448275902157738,
+          "x": 0.35919540019971496,
+          "y": 0.413793103176198
+        },
+        "index": 18,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Mono ve Digliseritlerinin Mono ve Diasetil Tartarik Asit Esterleri),"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.015123152732849143,
+            "width": 0.3419540259951637,
+            "x": 0.3620689639592742,
+            "y": 0.41594827596665107
+          },
+          "index": 16,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Mono ve Dialiseritlerinin Mono ve Diasetil Tartarik Asit Esterleri),"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "readableMode": "original",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.0172783252171107,
+          "width": 0.3448275902157738,
+          "x": 0.35919540019971496,
+          "y": 0.413793103176198
+        },
+        "index": 18,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Mono ve Digliseritlerinin Mono ve Diasetil Tartarik Asit Esterleri),"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.0172783252171107,
+            "width": 0.3448275902157738,
+            "x": 0.35919540019971496,
+            "y": 0.413793103176198
+          },
+          "index": 17,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Mono ve Digliseritlerinin Mono ve Diasetil Tartarik Asit Estereri),"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.024351119995117188,
+          "width": 0.34826930454799104,
+          "x": 0.35888465301174804,
+          "y": 0.47413880852208645
+        },
+        "index": 12,
+        "primary": {
+          "confidence": 0.5,
+          "text": "(Gluten içerir), Bitkisel Yağ (Palm, Ayçiçek, Pamuk, Kanola), Tam"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.026280345916748105,
+            "width": 0.3485150437127976,
+            "x": 0.358776861149129,
+            "y": 0.47329474701573016
+          },
+          "index": 14,
+          "primary": {
+            "confidence": 0.3,
+            "text": "(Gluteniçerir), Bikisel Yağ (Palm, Aygiçek, Pamuk, Kanola), Tam"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.04668150765555246,
+            "width": 0.3338651239304316,
+            "x": 0.36313266708200725,
+            "y": 0.44262597851890273
+          },
+          "index": 15,
+          "primary": {
+            "confidence": 0.3,
+            "text": "Cie i atla, irae unbou Kkdantodlr (Amonyun"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.024351119995117188,
+          "width": 0.34826930454799104,
+          "x": 0.35888465301174804,
+          "y": 0.47413880852208645
+        },
+        "index": 12,
+        "primary": {
+          "confidence": 0.5,
+          "text": "(Gluten içerir), Bitkisel Yağ (Palm, Ayçiçek, Pamuk, Kanola), Tam"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.0431613404410226,
+            "width": 0.3443237014043899,
+            "x": 0.35801476392041315,
+            "y": 0.4826765164293406
+          },
+          "index": 12,
+          "primary": {
+            "confidence": 0.3,
+            "text": "TRATIŞTIR ÇUBUK KRAKER - çindekiler Buğday Unu"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.026665235246930763,
+            "width": 0.34855887276785713,
+            "x": 0.3587528307198541,
+            "y": 0.473152440884003
+          },
+          "index": 13,
+          "primary": {
+            "confidence": 0.3,
+            "text": "(Gluteniçerir), Bitkisel Yağ (Palm, Aygiçek, Pamuk, Kanola), Tam"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02114906038556774,
+          "width": 0.34250764392671135,
+          "x": 0.35891760733565986,
+          "y": 0.4603705393251164
+        },
+        "index": 14,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Yağlı Süt Tozu, Tuz, Fruktoz Şurubu, Kabartıcılar (Amonyum"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.026280345916748105,
+            "width": 0.3485150437127976,
+            "x": 0.358776861149129,
+            "y": 0.47329474701573016
+          },
+          "index": 14,
+          "primary": {
+            "confidence": 0.3,
+            "text": "(Gluteniçerir), Bikisel Yağ (Palm, Aygiçek, Pamuk, Kanola), Tam"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.04668150765555246,
+            "width": 0.3338651239304316,
+            "x": 0.36313266708200725,
+            "y": 0.44262597851890273
+          },
+          "index": 15,
+          "primary": {
+            "confidence": 0.3,
+            "text": "Cie i atla, irae unbou Kkdantodlr (Amonyun"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02114906038556774,
+          "width": 0.34250764392671135,
+          "x": 0.35891760733565986,
+          "y": 0.4603705393251164
+        },
+        "index": 14,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Yağlı Süt Tozu, Tuz, Fruktoz Şurubu, Kabartıcılar (Amonyum"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.04106691087995262,
+            "width": 0.3469840494791666,
+            "x": 0.35806443948618727,
+            "y": 0.44305599377586324
+          },
+          "index": 13,
+          "primary": {
+            "confidence": 0.3,
+            "text": "Weidly şi atrna, riur ndry kal kadlar (Amatum\""
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7425.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.6728393118722098,
+          "width": 0.040298656281970824,
+          "x": 0.5106932212580471,
+          "y": 0.12910930421736277
+        },
+        "index": 3,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Hidrojen Karbonat), Aroma Vericiler. Sütlü çikolatada kakao kuru maddesi en az %25'tir. Alerjen Bilgisi: Eser miktarda Susam, Yer Fıstığı, Antep Fıstığı,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.7053008161272322,
+            "width": 0.0445397040957497,
+            "x": 0.5266502504628635,
+            "y": 0.12900609155539577
+          },
+          "index": 2,
+          "primary": {
+            "confidence": 0.5,
+            "text": "itkei, Yağsız Süttozu, Fındık Püresi, Emülgatörler (Ayçiçek Lesitin, Poligliserol Polirisinoleat), Yumurta Akı Tozu, Iuz, Kabartıcılar (Amonyum Hidrojen Karbonat,"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.6795220075334821,
+            "width": 0.04739283607119604,
+            "x": 0.5049370782194527,
+            "y": 0.12469884913511642
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Hidrojen Karbonat), Aroma Vericiler. Sütlü çikolatada kakao kuru maddesien az %25tir. Alerjen Bilgisi: Eser miktarda Susam, Yer Fistiğı, Antep Fistrğı,"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.6708388410295758,
+            "width": 0.04566759381975444,
+            "x": 0.4840541577581075,
+            "y": 0.12468356960575067
+          },
+          "index": 4,
+          "primary": {
+            "confidence": 0.5,
+            "text": "«Soya Ürünüiçerebilir. Muhafaza Koşullarr: Doğrudan güneş ışığına maruz bırakmayınız. Serin ve rutubetsiz yerde muhafaza ediniz. Enerji ve Besin"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7430.JPG",
+      "readableMode": "original",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02493197577340267,
+          "width": 0.6582974679129464,
+          "x": 0.106205826670694,
+          "y": 0.5665587870859963
+        },
+        "index": 3,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Alerjen Bilgisi: Eser miktarda Süt Ürünü, Gluten, Yumurta, Susam, Fındık, Yer Fıstığı, Antep"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.02707615171160005,
+            "width": 0.658312000093006,
+            "x": 0.10620581668079619,
+            "y": 0.5665587879113776
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Alerjen Bilgisi: Eser miktarda Süt Orünüi, Gluten, Yumurta, Susam, Fındık, Yer Fistığı, Antep"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7430.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02493197577340267,
+          "width": 0.6582974679129464,
+          "x": 0.106205826670694,
+          "y": 0.5665587870859963
+        },
+        "index": 3,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Alerjen Bilgisi: Eser miktarda Süt Ürünü, Gluten, Yumurta, Susam, Fındık, Yer Fıstığı, Antep"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.02707615171160005,
+            "width": 0.658312000093006,
+            "x": 0.10620581668079619,
+            "y": 0.5665587879113776
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Alerjen Bilgisi: Eser miktarda Süt Orünüi, Gluten, Yumurta, Susam, Fındık, Yer Fistığı, Antep"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.027239600590297175,
+          "width": 0.4435667782738095,
+          "x": 0.1833301032768394,
+          "y": 0.5146678738108076
+        },
+        "index": 2,
+        "primary": {
+          "confidence": 0.5,
+          "text": "(süt ürünü), tam yağlı süt tozu, süt yağı, emülgatör (ayçiçek lesitini). Toplam kakao"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.027570187704903715,
+            "width": 0.4265614827473958,
+            "x": 0.186130888417211,
+            "y": 0.530047611016992
+          },
+          "index": 1,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Içindekiler: Sütlü Çikolata (Şeker, kakao yağı, kakao kitlesi, peyniraltı suyu tozu"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.022016989844185875,
+            "width": 0.411725347609747,
+            "x": 0.20067911214483816,
+            "y": 0.5193807550864501
+          },
+          "index": 2,
+          "primary": {
+            "confidence": 0.5,
+            "text": "türünü), tam yağlı süt tozu, süt yağı, emülgatör (ayciçek lesitini). Toplam kak"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.019187807355608322,
+            "width": 0.40575137183779775,
+            "x": 0.19800922236804921,
+            "y": 0.5074606411753495
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.5,
+            "text": "ru maddesi en az %36), fındık (%15). Alerien Bilaisi: Fındık ve süt ürünü ice"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "readableMode": "original",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.027239600590297175,
+          "width": 0.4435667782738095,
+          "x": 0.1833301032768394,
+          "y": 0.5146678738108076
+        },
+        "index": 2,
+        "primary": {
+          "confidence": 0.5,
+          "text": "(süt ürünü), tam yağlı süt tozu, süt yağı, emülgatör (ayçiçek lesitini). Toplam kakao"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.03159923825945177,
+            "width": 0.432727777390253,
+            "x": 0.18292196704621283,
+            "y": 0.5291041627443026
+          },
+          "index": 1,
+          "primary": {
+            "confidence": 0.5,
+            "text": "İçindekiler: Sütlü Çikolata (Şeker, kakao yağı, kakao kitlesi, peyniraltı suyu tozu"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.025060822623116596,
+            "width": 0.43206458682105653,
+            "x": 0.1891065039808593,
+            "y": 0.5166672534997692
+          },
+          "index": 2,
+          "primary": {
+            "confidence": 0.5,
+            "text": "süt ürünü), tam yağlı süt tozu, süt yağı, emülgatör (ayçiçek lesitini). Toplam kaka"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.024751915250505796,
+            "width": 0.4261634172712053,
+            "x": 0.18636811845857806,
+            "y": 0.5034281690432199
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.5,
+            "text": "kuru maddesi en az %36), fındık (%15). Alerjen Bilgisi: Fındık ve süt ürünü içeriı"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.025242993491036536,
+          "width": 0.43770313081287204,
+          "x": 0.1805558094089904,
+          "y": 0.5029781671829845
+        },
+        "index": 3,
+        "primary": {
+          "confidence": 0.5,
+          "text": "kuru maddesi en az %36), fındık (%15). Alerjen Bilgisi: Fındık ve süt ürünü içerir."
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.022016989844185875,
+            "width": 0.411725347609747,
+            "x": 0.20067911214483816,
+            "y": 0.5193807550864501
+          },
+          "index": 2,
+          "primary": {
+            "confidence": 0.5,
+            "text": "türünü), tam yağlı süt tozu, süt yağı, emülgatör (ayciçek lesitini). Toplam kak"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.019187807355608322,
+            "width": 0.40575137183779775,
+            "x": 0.19800922236804921,
+            "y": 0.5074606411753495
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.5,
+            "text": "ru maddesi en az %36), fındık (%15). Alerien Bilaisi: Fındık ve süt ürünü ice"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.029452964237758117,
+            "width": 0.5355447242373512,
+            "x": 0.18047454083268077,
+            "y": 0.4844863643083358
+          },
+          "index": 4,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Eser miktarda Gluten, Yumurta, Susam, Yer Fıstığı, Antep Fıstığı, Badem ve Soya Ürünü içerebilir.-"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "readableMode": "original",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.025242993491036536,
+          "width": 0.43770313081287204,
+          "x": 0.1805558094089904,
+          "y": 0.5029781671829845
+        },
+        "index": 3,
+        "primary": {
+          "confidence": 0.5,
+          "text": "kuru maddesi en az %36), fındık (%15). Alerjen Bilgisi: Fındık ve süt ürünü içerir."
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.025060822623116596,
+            "width": 0.43206458682105653,
+            "x": 0.1891065039808593,
+            "y": 0.5166672534997692
+          },
+          "index": 2,
+          "primary": {
+            "confidence": 0.5,
+            "text": "süt ürünü), tam yağlı süt tozu, süt yağı, emülgatör (ayçiçek lesitini). Toplam kaka"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.024751915250505796,
+            "width": 0.4261634172712053,
+            "x": 0.18636811845857806,
+            "y": 0.5034281690432199
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.5,
+            "text": "kuru maddesi en az %36), fındık (%15). Alerjen Bilgisi: Fındık ve süt ürünü içeriı"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.027903691700526756,
+            "width": 0.5382886904761904,
+            "x": 0.18051815545257677,
+            "y": 0.4851952155172604
+          },
+          "index": 4,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Eser miktarda Gluten, Yumurta, Susam, Yer Fıstığı, Antep Fıstığı, Badem ve Soya Ürünü içerebillr.-"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "readableMode": "original",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.028931973321097204,
+          "width": 0.5412337239583334,
+          "x": 0.18054167881316577,
+          "y": 0.4847772643372771
+        },
+        "index": 4,
+        "primary": {
+          "confidence": 0.3,
+          "text": "Eser miktarda Gluten, Yumurta, Susam, Yer Fıstığı, Antep Fıstığı, Badem ve Soya Ürünü içerebilir.-"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.024751915250505796,
+            "width": 0.4261634172712053,
+            "x": 0.18636811845857806,
+            "y": 0.5034281690432199
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.5,
+            "text": "kuru maddesi en az %36), fındık (%15). Alerjen Bilgisi: Fındık ve süt ürünü içeriı"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.027903691700526756,
+            "width": 0.5382886904761904,
+            "x": 0.18051815545257677,
+            "y": 0.4851952155172604
+          },
+          "index": 4,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Eser miktarda Gluten, Yumurta, Susam, Yer Fıstığı, Antep Fıstığı, Badem ve Soya Ürünü içerebillr.-"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.029452964237758117,
+          "width": 0.5355447242373512,
+          "x": 0.18047454083268077,
+          "y": 0.4844863643083358
+        },
+        "index": 4,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Eser miktarda Gluten, Yumurta, Susam, Yer Fıstığı, Antep Fıstığı, Badem ve Soya Ürünü içerebilir.-"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.024751915250505796,
+            "width": 0.4261634172712053,
+            "x": 0.18636811845857806,
+            "y": 0.5034281690432199
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.5,
+            "text": "kuru maddesi en az %36), fındık (%15). Alerjen Bilgisi: Fındık ve süt ürünü içeriı"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.027903691700526756,
+            "width": 0.5382886904761904,
+            "x": 0.18051815545257677,
+            "y": 0.4851952155172604
+          },
+          "index": 4,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Eser miktarda Gluten, Yumurta, Susam, Yer Fıstığı, Antep Fıstığı, Badem ve Soya Ürünü içerebillr.-"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.021785714285714297,
+          "width": 0.21264367966424852,
+          "x": 0.22413793012996913,
+          "y": 0.45678571400327794
+        },
+        "index": 15,
+        "primary": {
+          "confidence": 0.3,
+          "text": "kakao kitlesi), yağı azaltılmış kakao tozu,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.019642857142857073,
+            "width": 0.20977011544363838,
+            "x": 0.22701149387812236,
+            "y": 0.4589285714450092
+          },
+          "index": 13,
+          "primary": {
+            "confidence": 0.3,
+            "text": "kakao kitlesi), yäğı azaltılmış kakao tozı,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "readableMode": "original",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.021785714285714297,
+          "width": 0.21264367966424852,
+          "x": 0.22413793012996913,
+          "y": 0.45678571400327794
+        },
+        "index": 15,
+        "primary": {
+          "confidence": 0.3,
+          "text": "kakao kitlesi), yağı azaltılmış kakao tozu,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.02392857142857141,
+            "width": 0.21264367966424852,
+            "x": 0.2241379297081056,
+            "y": 0.45678571458205053
+          },
+          "index": 14,
+          "primary": {
+            "confidence": 0.3,
+            "text": "kakao kilesi), yağı azaltılımış kakao tozu,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02156403882162916,
+          "width": 0.21839080810546874,
+          "x": 0.227011492453274,
+          "y": 0.4762931038016196
+        },
+        "index": 12,
+        "primary": {
+          "confidence": 0.3,
+          "text": "mışır nişastası, cikolata tozu (*% 3) (şeker,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.017266009875706256,
+            "width": 0.21264367966424852,
+            "x": 0.22701149343735216,
+            "y": 0.4784482756121232
+          },
+          "index": 14,
+          "primary": {
+            "confidence": 0.5,
+            "text": "mısır nişastası, cikolata tozu (% 3) $eker"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02156403882162916,
+          "width": 0.21839080810546874,
+          "x": 0.227011492453274,
+          "y": 0.4762931038016196
+        },
+        "index": 12,
+        "primary": {
+          "confidence": 0.3,
+          "text": "mışır nişastası, cikolata tozu (*% 3) (şeker,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.017266009875706256,
+            "width": 0.2126436796642485,
+            "x": 0.2270114934348961,
+            "y": 0.47844827561335124
+          },
+          "index": 13,
+          "primary": {
+            "confidence": 0.5,
+            "text": "mısır nişastası, cikolata tozu (% 3) $eker"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.022166844095502625,
+          "width": 0.2365090506417411,
+          "x": 0.229424304629278,
+          "y": 0.41945082649669185
+        },
+        "index": 15,
+        "primary": {
+          "confidence": 0.5,
+          "text": "(karragenan, guar gam). Eser miktarda gluten,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.021237913540431363,
+            "width": 0.236381109328497,
+            "x": 0.22947478056094414,
+            "y": 0.4204661998835607
+          },
+          "index": 17,
+          "primary": {
+            "confidence": 0.5,
+            "text": "(karragenan, quar gam). Eser miktarda gluten,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.022166844095502625,
+          "width": 0.2365090506417411,
+          "x": 0.229424304629278,
+          "y": 0.41945082649669185
+        },
+        "index": 15,
+        "primary": {
+          "confidence": 0.5,
+          "text": "(karragenan, guar gam). Eser miktarda gluten,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.022697384016854394,
+            "width": 0.23652954101562498,
+            "x": 0.22940380747921377,
+            "y": 0.41945082608180606
+          },
+          "index": 16,
+          "primary": {
+            "confidence": 0.5,
+            "text": "(karragenan, quar gam). Eserr miktarda gluten,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02052509171622141,
+          "width": 0.23336466471354167,
+          "x": 0.2266880094084316,
+          "y": 0.40231139783617176
+        },
+        "index": 17,
+        "primary": {
+          "confidence": 0.5,
+          "text": "yer fıstığı, fındık, ceviz, badem, kaju fıstığı,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.01749999999999996,
+            "width": 0.23275861467633926,
+            "x": 0.22701149712583105,
+            "y": 0.4028571430335427
+          },
+          "index": 18,
+          "primary": {
+            "confidence": 0.5,
+            "text": "yer fıstığı, fındık, ceviz, badem, kaju rıstıgı,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02052509171622141,
+          "width": 0.23336466471354167,
+          "x": 0.2266880094084316,
+          "y": 0.40231139783617176
+        },
+        "index": 17,
+        "primary": {
+          "confidence": 0.5,
+          "text": "yer fıstığı, fındık, ceviz, badem, kaju fıstığı,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.025858500344412616,
+            "width": 0.23339984712146575,
+            "x": 0.22667898880675472,
+            "y": 0.3992061650748132
+          },
+          "index": 16,
+          "primary": {
+            "confidence": 0.3,
+            "text": "yer riıstığı, tındık, ceviz, badem, kaju fistıgı,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7448.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02505792209080293,
+          "width": 0.2130042957124256,
+          "x": 0.2008814078239217,
+          "y": 0.34612545606735157
+        },
+        "index": 9,
+        "primary": {
+          "confidence": 0.5,
+          "text": "EDTA), acı biber ekstraktı."
+        }
+      },
+      "overlappingObservations": []
+    },
+    {
+      "image": "IMG_7448.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.025986341748918895,
+          "width": 0.21319495791480655,
+          "x": 0.200786076725777,
+          "y": 0.3456612455894865
+        },
+        "index": 9,
+        "primary": {
+          "confidence": 0.5,
+          "text": "EDTA), acı biber ekstraktı."
+        }
+      },
+      "overlappingObservations": []
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "readableMode": "original",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.05209296090262272,
+          "width": 0.6781312779017857,
+          "x": 0.07899041255305714,
+          "y": 0.4117490221906063
+        },
+        "index": 18,
+        "primary": {
+          "confidence": 1,
+          "text": "İz miktarda yumurta, hardal, soya, badem, kereviz, fındık,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.05217562539236886,
+            "width": 0.6782672409784226,
+            "x": 0.07885445984197662,
+            "y": 0.41167322861855427
+          },
+          "index": 18,
+          "primary": {
+            "confidence": 0.5,
+            "text": "İz miktarda yumurta, hardal, soya, badem, kereviz, fıdık,"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.0390940761566162,
+            "width": 0.3820262799944196,
+            "x": 0.07914121930818813,
+            "y": 0.39699243306281473
+          },
+          "index": 19,
+          "primary": {
+            "confidence": 0.5,
+            "text": "antep fıstığı ve susam içerebilir."
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.04854111807686945,
+          "width": 0.6806509835379464,
+          "x": 0.07909527599547184,
+          "y": 0.41318911432001215
+        },
+        "index": 19,
+        "primary": {
+          "confidence": 0.5,
+          "text": "İz miktarda yumurta, hardal, soya, badem, kereviz, fındık,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.05217562539236886,
+            "width": 0.6782672409784226,
+            "x": 0.07885445984197662,
+            "y": 0.41167322861855427
+          },
+          "index": 18,
+          "primary": {
+            "confidence": 0.5,
+            "text": "İz miktarda yumurta, hardal, soya, badem, kereviz, fıdık,"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.0390940761566162,
+            "width": 0.3820262799944196,
+            "x": 0.07914121930818813,
+            "y": 0.39699243306281473
+          },
+          "index": 19,
+          "primary": {
+            "confidence": 0.5,
+            "text": "antep fıstığı ve susam içerebilir."
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7450.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.03763012477329797,
+          "width": 0.49842767624627976,
+          "x": 0.13431467888585152,
+          "y": 0.4138093679782052
+        },
+        "index": 4,
+        "primary": {
+          "confidence": 0.5,
+          "text": "arttıricı (guar gum),enzim(alfa amilaz,lipaz ve ksilanaz),"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.03863019670758938,
+            "width": 0.49872483026413694,
+            "x": 0.1343157788256316,
+            "y": 0.41291148516318965
+          },
+          "index": 4,
+          "primary": {
+            "confidence": 0.5,
+            "text": "arttırcı (guar gum),enzim(alfa amilaz,lipaz ve ksilanaz),"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7450.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.04396469388689317,
+          "width": 0.5197206333705356,
+          "x": 0.11966488103854664,
+          "y": 0.467445243955391
+        },
+        "index": 2,
+        "primary": {
+          "confidence": 0.5,
+          "text": "emülgatör(sodyumstearol-2-laktilat,yağ asitlerinin mono"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.04706462860107419,
+            "width": 0.5230901808965774,
+            "x": 0.1137020613716365,
+            "y": 0.4936845714802186
+          },
+          "index": 1,
+          "primary": {
+            "confidence": 0.5,
+            "text": "unu(gluten)(%23), maya,gluten,buğday ekşisi(gluten), tuz"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.045367091042654795,
+            "width": 0.5198069545200893,
+            "x": 0.11967461088316018,
+            "y": 0.4661087509557801
+          },
+          "index": 2,
+          "primary": {
+            "confidence": 0.5,
+            "text": "emülgatör(sodyum stearol-2-laktilat,yağ asitlerinin mono"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7450.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.04396469388689317,
+          "width": 0.5197206333705356,
+          "x": 0.11966488103854664,
+          "y": 0.467445243955391
+        },
+        "index": 2,
+        "primary": {
+          "confidence": 0.5,
+          "text": "emülgatör(sodyumstearol-2-laktilat,yağ asitlerinin mono"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.04774078369140633,
+            "width": 0.5256440080915179,
+            "x": 0.11387241300786324,
+            "y": 0.49331896650594964
+          },
+          "index": 1,
+          "primary": {
+            "confidence": 0.5,
+            "text": "unu(gluten)(%23), maya,gluten,buğday ekşisi(gluten), tuz"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.04444678851536343,
+            "width": 0.5197387114025297,
+            "x": 0.1196753802927173,
+            "y": 0.467030103342152
+          },
+          "index": 2,
+          "primary": {
+            "confidence": 0.5,
+            "text": "emülgatör(sodyum stearol-2-laktilat,yağ asitlerinin mono"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7450.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.0376341901506696,
+          "width": 0.49855236235119044,
+          "x": 0.1343146932629033,
+          "y": 0.4138093686839599
+        },
+        "index": 4,
+        "primary": {
+          "confidence": 0.5,
+          "text": "arttıricı (guar gum),enzim(alfa amilaz,lipaz ve ksilanaz,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.03863019670758938,
+            "width": 0.49872483026413694,
+            "x": 0.1343157788256316,
+            "y": 0.41291148516318965
+          },
+          "index": 4,
+          "primary": {
+            "confidence": 0.5,
+            "text": "arttırcı (guar gum),enzim(alfa amilaz,lipaz ve ksilanaz),"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.0339783314296177,
+          "width": 0.44954246884300597,
+          "x": 0.2149248231206775,
+          "y": 0.4899779326811766
+        },
+        "index": 2,
+        "primary": {
+          "confidence": 0.5,
+          "text": "İçindekiler: Su, bitkisel yağ (ayçiçek), modifiye mısır nişastası,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.031249814714704338,
+            "width": 0.4491980852399553,
+            "x": 0.215063085001875,
+            "y": 0.4912375469591076
+          },
+          "index": 2,
+          "primary": {
+            "confidence": 0.5,
+            "text": "(çindekiler: Su, bitkisel yağ (ayçiçek), modifiye mısır nişastası,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.03230919974190849,
+          "width": 0.5041756184895834,
+          "x": 0.1919334815390329,
+          "y": 0.46953605613906624
+        },
+        "index": 3,
+        "primary": {
+          "confidence": 0.5,
+          "text": "şeker, tuz, pastörize yumurta sarısı, sirke, krema tozu (süt ürünü),"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.03613146918160581,
+            "width": 0.504290538969494,
+            "x": 0.19181854353763964,
+            "y": 0.46571378585140655
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.5,
+            "text": "şeke, tuz, pastörize yumurta sarısı, sirke, krema tozu (süt ürünü),"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.03388888495309006,
+          "width": 0.45242053803943455,
+          "x": 0.21486787633053966,
+          "y": 0.4900706355257539
+        },
+        "index": 2,
+        "primary": {
+          "confidence": 0.5,
+          "text": "İçindekiler: Su, bitkisel yağ (ayçiçek), modifiye mısır nişastası,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.031249814714704338,
+            "width": 0.4491980852399553,
+            "x": 0.215063085001875,
+            "y": 0.4912375469591076
+          },
+          "index": 2,
+          "primary": {
+            "confidence": 0.5,
+            "text": "(çindekiler: Su, bitkisel yağ (ayçiçek), modifiye mısır nişastası,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.031257336480276954,
+          "width": 0.5038457961309524,
+          "x": 0.19204982102937904,
+          "y": 0.4696179507125363
+        },
+        "index": 3,
+        "primary": {
+          "confidence": 0.5,
+          "text": "şeker, tuz, pastörize yumurta sarısı, sirke, krema tozu (süt ürünü),"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.03613146918160581,
+            "width": 0.504290538969494,
+            "x": 0.19181854353763964,
+            "y": 0.46571378585140655
+          },
+          "index": 3,
+          "primary": {
+            "confidence": 0.5,
+            "text": "şeke, tuz, pastörize yumurta sarısı, sirke, krema tozu (süt ürünü),"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.036856081826346254,
+            "width": 0.4928857421874999,
+            "x": 0.19471557999930292,
+            "y": 0.4442622557178926
+          },
+          "index": 4,
+          "primary": {
+            "confidence": 0.5,
+            "text": "peynir tozu (süt ürünü), asitlik düzenleyici (fosforik asit, sitrik asit),"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7453.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.027304308755057183,
+          "width": 0.3090252104259673,
+          "x": 0.28071553563940044,
+          "y": 0.39342391138280786
+        },
+        "index": 9,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Ürünleri ile Hardal ve Urünlerini içerebilır."
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.026779046739850654,
+            "width": 0.30898675827752964,
+            "x": 0.28074530073681203,
+            "y": 0.39386393549653675
+          },
+          "index": 9,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Ürünleri ile Hardal ye Ürünlerini içerebilir."
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7453.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02824833461216525,
+          "width": 0.3344613211495535,
+          "x": 0.2695095485869232,
+          "y": 0.4456544315012386
+        },
+        "index": 6,
+        "primary": {
+          "confidence": 0.3,
+          "text": "Eser miktarda Yer Fistiğı, Antep Fıstığı, Ceviz"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.027975128718784825,
+            "width": 0.3343273053850447,
+            "x": 0.26958889726900076,
+            "y": 0.44604237309912975
+          },
+          "index": 6,
+          "primary": {
+            "confidence": 0.3,
+            "text": "Eser miltarda Yer Fistığı, Antep Fistiğı, Cevir,"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.030806456974574403,
+            "width": 0.40040193103608634,
+            "x": 0.23799156015058878,
+            "y": 0.4284566143135221
+          },
+          "index": 7,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Kaju Fistiğı, Badem, Gluten, Kükürt Dioksit ve Sülfitler,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7453.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.026424576895577534,
+          "width": 0.33415951683407735,
+          "x": 0.26966683805009345,
+          "y": 0.4462874524141395
+        },
+        "index": 6,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Eser miktarda Yer Fistığı, Antep Fıstığı, Ceviz,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.027975128718784825,
+            "width": 0.3343273053850447,
+            "x": 0.26958889726900076,
+            "y": 0.44604237309912975
+          },
+          "index": 6,
+          "primary": {
+            "confidence": 0.3,
+            "text": "Eser miltarda Yer Fistığı, Antep Fistiğı, Cevir,"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.030806456974574403,
+            "width": 0.40040193103608634,
+            "x": 0.23799156015058878,
+            "y": 0.4284566143135221
+          },
+          "index": 7,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Kaju Fistiğı, Badem, Gluten, Kükürt Dioksit ve Sülfitler,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7453.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.027226039341517905,
+          "width": 0.3090214320591518,
+          "x": 0.2807193221978438,
+          "y": 0.393502179449686
+        },
+        "index": 9,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Ürünleri ile Hardal ve Ürünlerini içerebilir."
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.026779046739850654,
+            "width": 0.30898675827752964,
+            "x": 0.28074530073681203,
+            "y": 0.39386393549653675
+          },
+          "index": 9,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Ürünleri ile Hardal ye Ürünlerini içerebilir."
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7454.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.034475310189383324,
+          "width": 0.31217279343377974,
+          "x": 0.26617341591185345,
+          "y": 0.2740943416208621
+        },
+        "index": 15,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Findık, Ceviz, Kaju Fıstığı içerebilir."
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.03467619487217499,
+            "width": 0.3122595796130952,
+            "x": 0.26611718251250965,
+            "y": 0.27391716075384187
+          },
+          "index": 12,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Findık, Ceviz, Kaju Fistığr içerebilir."
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7454.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.033330524989536925,
+          "width": 0.3122035144624256,
+          "x": 0.266173249839787,
+          "y": 0.2752628297417806
+        },
+        "index": 11,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Findık, Ceviz, Kaju Fıstığı içerebilir."
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.03467619487217499,
+            "width": 0.3122595796130952,
+            "x": 0.26611718251250965,
+            "y": 0.27391716075384187
+          },
+          "index": 12,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Findık, Ceviz, Kaju Fistığr içerebilir."
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02358459472656249,
+          "width": 0.24225030808221726,
+          "x": 0.2639740733792899,
+          "y": 0.37818130431123687
+        },
+        "index": 15,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Eser miktarda Yer Fıstığı, Kaju Fistıgı,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.017278325217110813,
+            "width": 0.23850574311755957,
+            "x": 0.26436781803836873,
+            "y": 0.38142857163306576
+          },
+          "index": 16,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Eser miktarda Yer Fıstıgı, kaju rıstigı"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02170689582824714,
+          "width": 0.23895493280319946,
+          "x": 0.2669909907344489,
+          "y": 0.34067707421168114
+        },
+        "index": 17,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Kükürt Dioksit ve Sülfitler, Kereviz,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.021643522807530013,
+            "width": 0.23320906866164431,
+            "x": 0.26699098821303485,
+            "y": 0.34067707394344926
+          },
+          "index": 18,
+          "primary": {
+            "confidence": 0.3,
+            "text": "Kükürt Dioksit ye Sülfitler, Kerevi,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "readableMode": "original",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02374384198869972,
+          "width": 0.2270115007672991,
+          "x": 0.2672413759094539,
+          "y": 0.3189285718667768
+        },
+        "index": 18,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Gluten, Süt ve Urünleri ile Soya ve."
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.026071428571428523,
+            "width": 0.22988505045572916,
+            "x": 0.26724138267625297,
+            "y": 0.3189285714919189
+          },
+          "index": 19,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Gluten, Süt ve Ürünleri le Soya vea"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "enhanced",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.021600984845842608,
+          "width": 0.2270115007672991,
+          "x": 0.2672413759094539,
+          "y": 0.32107142863240223
+        },
+        "index": 19,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Gluten, Süt ve Urünleri ile Soya ve"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.026071428571428523,
+            "width": 0.22988505045572916,
+            "x": 0.26724138267625297,
+            "y": 0.3189285714919189
+          },
+          "index": 19,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Gluten, Süt ve Ürünleri le Soya vea"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02585311889648445,
+          "width": 0.2452750360398066,
+          "x": 0.26389849569188917,
+          "y": 0.37812462821973136
+        },
+        "index": 16,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Eser miktarda Yer Fıstığı, Kaju Fıstığı,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.017278325217110813,
+            "width": 0.23850574311755957,
+            "x": 0.26436781803836873,
+            "y": 0.38142857163306576
+          },
+          "index": 16,
+          "primary": {
+            "confidence": 0.5,
+            "text": "Eser miktarda Yer Fıstıgı, kaju rıstigı"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.02167346545628135,
+          "width": 0.2389492507207961,
+          "x": 0.26699397244170064,
+          "y": 0.3407059677014229
+        },
+        "index": 18,
+        "primary": {
+          "confidence": 0.5,
+          "text": "Kükürt Dioksit ve Sülfitler, Kereviz, -"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.021643522807530013,
+            "width": 0.23320906866164431,
+            "x": 0.26699098821303485,
+            "y": 0.34067707394344926
+          },
+          "index": 18,
+          "primary": {
+            "confidence": 0.3,
+            "text": "Kükürt Dioksit ye Sülfitler, Kerevi,"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "readableMode": "grayscale",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.05099243164062506,
+          "width": 0.4989423915318081,
+          "x": 0.14384776750669126,
+          "y": 0.4701934395087103
+        },
+        "index": 7,
+        "primary": {
+          "confidence": 0.5,
+          "text": "arttıricilar (ksantan gam, guar gam), aroma vericiler kayısı, vanilin (şeker, vanilin,"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.04837770189557755,
+            "width": 0.5182358660016742,
+            "x": 0.1483179608938572,
+            "y": 0.49886265953457065
+          },
+          "index": 4,
+          "primary": {
+            "confidence": 0.5,
+            "text": "asitlerinin mono ve digliseritleri)], kabartıcılar (sodyum a it pirofosfat, sodsum hidrojer"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.05666790735153926,
+            "width": 0.5096961321149553,
+            "x": 0.14380948963657944,
+            "y": 0.46827810740567144
+          },
+          "index": 6,
+          "primary": {
+            "confidence": 0.5,
+            "text": "arttricilar (ksantan gam, guar gam), aroma vericiler (kayısı, vanilin (şeker, vanilin, y"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "original",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.05666790735153915,
+          "width": 0.5075458635602679,
+          "x": 0.14380948240749164,
+          "y": 0.46837485894639197
+        },
+        "index": 7,
+        "primary": {
+          "confidence": 0.5,
+          "text": "arttiricilar (ksantan gam, guar gam), aroma vericiler [kayısı, vanilin (seker, vanilin,\""
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.04837770189557755,
+            "width": 0.5182358660016742,
+            "x": 0.1483179608938572,
+            "y": 0.49886265953457065
+          },
+          "index": 4,
+          "primary": {
+            "confidence": 0.5,
+            "text": "asitlerinin mono ve digliseritleri)], kabartıcılar (sodyum a it pirofosfat, sodsum hidrojer"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.05666790735153926,
+            "width": 0.5096961321149553,
+            "x": 0.14380948963657944,
+            "y": 0.46827810740567144
+          },
+          "index": 6,
+          "primary": {
+            "confidence": 0.5,
+            "text": "arttricilar (ksantan gam, guar gam), aroma vericiler (kayısı, vanilin (şeker, vanilin, y"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7460.JPG",
+      "readableMode": "original",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.0411504309517996,
+          "width": 0.3907908993675595,
+          "x": 0.3229766308015408,
+          "y": 0.46685694269677147
+        },
+        "index": 7,
+        "primary": {
+          "confidence": 0.5,
+          "text": "İçindekiler: Basmati pirinç (%65),pirinç, kaya tuzu (%1)"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.04149306433541433,
+            "width": 0.39650146484375,
+            "x": 0.3172660588795095,
+            "y": 0.46685694335600036
+          },
+          "index": 5,
+          "primary": {
+            "confidence": 0.5,
+            "text": "İçindekiler: Basıati pirinç (%65),pirinç, kaya tuzu (%1)"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.04091024398803711,
+            "width": 0.4109364246186756,
+            "x": 0.32310683366922494,
+            "y": 0.45211714032481
+          },
+          "index": 6,
+          "primary": {
+            "confidence": 0.5,
+            "text": "EN- Ingredients: Basmati Rice,rice and Rock Salt (1%)"
+          }
+        }
+      ]
+    },
+    {
+      "image": "IMG_7460.JPG",
+      "readableMode": "enhanced",
+      "comparisonMode": "grayscale",
+      "referenceSupportedLine": {
+        "alternatives": [],
+        "box": {
+          "height": 0.043701722281319855,
+          "width": 0.39660679408482147,
+          "x": 0.31722357521728206,
+          "y": 0.46599003362864644
+        },
+        "index": 6,
+        "primary": {
+          "confidence": 0.5,
+          "text": "İçindekiler: Basmati pirinç (%65),pirinç, kaya tuzu (%1)"
+        }
+      },
+      "overlappingObservations": [
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.04149306433541433,
+            "width": 0.39650146484375,
+            "x": 0.3172660588795095,
+            "y": 0.46685694335600036
+          },
+          "index": 5,
+          "primary": {
+            "confidence": 0.5,
+            "text": "İçindekiler: Basıati pirinç (%65),pirinç, kaya tuzu (%1)"
+          }
+        },
+        {
+          "alternatives": [],
+          "box": {
+            "height": 0.04091024398803711,
+            "width": 0.4109364246186756,
+            "x": 0.32310683366922494,
+            "y": 0.45211714032481
+          },
+          "index": 6,
+          "primary": {
+            "confidence": 0.5,
+            "text": "EN- Ingredients: Basmati Rice,rice and Rock Salt (1%)"
+          }
+        }
+      ]
+    }
+  ],
+  "boxesOutsideUnitBounds": [
+    {
+      "image": "IMG_7419.JPG",
+      "mode": "original",
+      "index": 27,
+      "box": {
+        "height": 0.23807462419782355,
+        "width": 0.0892034912109375,
+        "x": 0.10344410578410058,
+        "y": -0.0006740824702864412
+      }
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "mode": "grayscale",
+      "index": 20,
+      "box": {
+        "height": 0.2379010227748325,
+        "width": 0.08918473016648065,
+        "x": 0.10369434079632231,
+        "y": -0.0006600133774359307
+      }
+    },
+    {
+      "image": "IMG_7419.JPG",
+      "mode": "enhanced",
+      "index": 33,
+      "box": {
+        "height": 0.23807462419782355,
+        "width": 0.0892034912109375,
+        "x": 0.10344410578410058,
+        "y": -0.0006740824702864412
+      }
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "mode": "original",
+      "index": 0,
+      "box": {
+        "height": 0.10262820652553006,
+        "width": 0.07256410871233254,
+        "x": 0.9373931602911652,
+        "y": 0.03948717945827884
+      }
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "mode": "grayscale",
+      "index": 12,
+      "box": {
+        "height": 0.10262820652553006,
+        "width": 0.07256410871233254,
+        "x": 0.9373931602911652,
+        "y": 0.03948717945827884
+      }
+    },
+    {
+      "image": "IMG_7422.JPG",
+      "mode": "enhanced",
+      "index": 0,
+      "box": {
+        "height": 0.10259336199079239,
+        "width": 0.0721300106956847,
+        "x": 0.937528815320792,
+        "y": 0.03954010806601638
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "original",
+      "index": 4,
+      "box": {
+        "height": 0.01404402119772774,
+        "width": 0.09567702520461309,
+        "x": -0.00042797534097062563,
+        "y": 0.22902056654260716
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "original",
+      "index": 6,
+      "box": {
+        "height": 0.01723786354064938,
+        "width": 0.1302478899274554,
+        "x": -0.0005297148449704856,
+        "y": 0.1718600580218116
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "original",
+      "index": 7,
+      "box": {
+        "height": 0.018622625895908906,
+        "width": 0.13062173025948662,
+        "x": -0.0007381024784922916,
+        "y": 0.15679551048621043
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "original",
+      "index": 8,
+      "box": {
+        "height": 0.019950227737426718,
+        "width": 0.13676413399832588,
+        "x": -0.000881115428925368,
+        "y": 0.12942941602528535
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "original",
+      "index": 9,
+      "box": {
+        "height": 0.021507135118756904,
+        "width": 0.10606421334402903,
+        "x": -0.0016250501499611943,
+        "y": 0.1117122468004097
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "original",
+      "index": 10,
+      "box": {
+        "height": 0.017990115029471232,
+        "width": 0.12522078741164436,
+        "x": -0.0007743759420560807,
+        "y": 0.10124130545332122
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "original",
+      "index": 11,
+      "box": {
+        "height": 0.013017241614205477,
+        "width": 0.06321839105515252,
+        "x": -2.689555769631538e-10,
+        "y": 0.0775000000058994
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "original",
+      "index": 33,
+      "box": {
+        "height": 0.03316862923758379,
+        "width": 0.19617325555710569,
+        "x": 0.43152509142281575,
+        "y": -0.004205214616583852
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "grayscale",
+      "index": 0,
+      "box": {
+        "height": 0.013029556955610033,
+        "width": 0.05172413780575707,
+        "x": -1.528785276150302e-10,
+        "y": 0.5948275860763099
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "grayscale",
+      "index": 1,
+      "box": {
+        "height": 0.026369168417794242,
+        "width": 0.07217714582170759,
+        "x": -0.003211628858744927,
+        "y": 0.5562880324977224
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "grayscale",
+      "index": 2,
+      "box": {
+        "height": 0.016804146085466654,
+        "width": 0.09897267659505209,
+        "x": -0.0006885557223905689,
+        "y": 0.2275015160174787
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "grayscale",
+      "index": 4,
+      "box": {
+        "height": 0.017118417194911473,
+        "width": 0.13022315615699406,
+        "x": -0.0005140137581036881,
+        "y": 0.17187541546924678
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "grayscale",
+      "index": 5,
+      "box": {
+        "height": 0.018822783742632132,
+        "width": 0.13351046607607886,
+        "x": -0.000738655765961171,
+        "y": 0.15656161624764797
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "grayscale",
+      "index": 6,
+      "box": {
+        "height": 0.016195156914847186,
+        "width": 0.1360282679966518,
+        "x": -0.00044507078487149396,
+        "y": 0.13105106111698828
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "grayscale",
+      "index": 7,
+      "box": {
+        "height": 0.02095719473702562,
+        "width": 0.11143479846772694,
+        "x": -0.001426871951351976,
+        "y": 0.11297562405649908
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "grayscale",
+      "index": 8,
+      "box": {
+        "height": 0.01963436467306956,
+        "width": 0.1339873250325521,
+        "x": -0.0010107063415604838,
+        "y": 0.10040873941136619
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "grayscale",
+      "index": 9,
+      "box": {
+        "height": 0.014096206937517453,
+        "width": 0.06648010980515254,
+        "x": -0.00019407804217316365,
+        "y": 0.07700362069589672
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "grayscale",
+      "index": 37,
+      "box": {
+        "height": 0.03316862923758379,
+        "width": 0.19617325555710569,
+        "x": 0.43152509142281575,
+        "y": -0.004205214616583852
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "enhanced",
+      "index": 0,
+      "box": {
+        "height": 0.027475035531180247,
+        "width": 0.11038904099237351,
+        "x": -0.0017163369659180358,
+        "y": 0.5899028707544497
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "enhanced",
+      "index": 1,
+      "box": {
+        "height": 0.02649594170706615,
+        "width": 0.0703177751813616,
+        "x": -0.0033806613902184032,
+        "y": 0.5562880329307849
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "enhanced",
+      "index": 3,
+      "box": {
+        "height": 0.018217547280447777,
+        "width": 0.09710953485398066,
+        "x": -0.0011832329137039228,
+        "y": 0.2272946242411945
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "enhanced",
+      "index": 5,
+      "box": {
+        "height": 0.01723786354064938,
+        "width": 0.1302478899274554,
+        "x": -0.0005297148449704856,
+        "y": 0.1718600580218116
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "enhanced",
+      "index": 6,
+      "box": {
+        "height": 0.013017241614205477,
+        "width": 0.12931034633091518,
+        "x": -8.078863597152771e-10,
+        "y": 0.159482758437395
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "enhanced",
+      "index": 7,
+      "box": {
+        "height": 0.019386800357273692,
+        "width": 0.1366307867140997,
+        "x": -0.0008191642447024384,
+        "y": 0.1298271964725417
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "enhanced",
+      "index": 8,
+      "box": {
+        "height": 0.02006539889744352,
+        "width": 0.11133571079799107,
+        "x": -0.0013476014975191152,
+        "y": 0.11315398332233595
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "enhanced",
+      "index": 9,
+      "box": {
+        "height": 0.01827074391501282,
+        "width": 0.13083949497767855,
+        "x": -0.0008183476947022784,
+        "y": 0.10148424448488969
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "enhanced",
+      "index": 10,
+      "box": {
+        "height": 0.013017241614205477,
+        "width": 0.06321839105515252,
+        "x": -2.689555769631538e-10,
+        "y": 0.0775000000058994
+      }
+    },
+    {
+      "image": "IMG_7424.JPG",
+      "mode": "enhanced",
+      "index": 37,
+      "box": {
+        "height": 0.03316862923758379,
+        "width": 0.19617325555710569,
+        "x": 0.43152509142281575,
+        "y": -0.004205214616583852
+      }
+    },
+    {
+      "image": "IMG_7431.JPG",
+      "mode": "original",
+      "index": 52,
+      "box": {
+        "height": 0.02269796848297123,
+        "width": 0.616944085984003,
+        "x": 0.13910510681061125,
+        "y": -0.002725408017947517
+      }
+    },
+    {
+      "image": "IMG_7431.JPG",
+      "mode": "enhanced",
+      "index": 50,
+      "box": {
+        "height": 0.022845255987984925,
+        "width": 0.6326550874255952,
+        "x": 0.12339339734072215,
+        "y": -0.0029073749127257464
+      }
+    },
+    {
+      "image": "IMG_7432.JPG",
+      "mode": "enhanced",
+      "index": 48,
+      "box": {
+        "height": 0.022694023677281017,
+        "width": 0.22252858479817708,
+        "x": 0.16303041371482194,
+        "y": -0.004717689756472687
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "original",
+      "index": 3,
+      "box": {
+        "height": 0.02945481618245438,
+        "width": 0.12172326224190849,
+        "x": -0.0005499611253640576,
+        "y": 0.5818906291643191
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "original",
+      "index": 4,
+      "box": {
+        "height": 0.02849257605416433,
+        "width": 0.08384884970528739,
+        "x": -0.001023192654171398,
+        "y": 0.5596195760641811
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "original",
+      "index": 5,
+      "box": {
+        "height": 0.03456042335146958,
+        "width": 0.08037525177001953,
+        "x": -0.0015418542506625142,
+        "y": 0.5319883773049814
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "original",
+      "index": 6,
+      "box": {
+        "height": 0.017241378057570644,
+        "width": 0.019396551677158903,
+        "x": -1.7047599776276457e-10,
+        "y": 0.4971264375804101
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "original",
+      "index": 36,
+      "box": {
+        "height": 0.0707491120837983,
+        "width": 0.07562425885881685,
+        "x": 0.9258323407605534,
+        "y": 0.5725921493462636
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "grayscale",
+      "index": 0,
+      "box": {
+        "height": 0.057903162638346384,
+        "width": 0.24824083600725444,
+        "x": -0.001331317117971947,
+        "y": 0.6784689288168115
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "grayscale",
+      "index": 3,
+      "box": {
+        "height": 0.0335211290631976,
+        "width": 0.12238065447126117,
+        "x": -0.000860369174019421,
+        "y": 0.5790576860969903
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "grayscale",
+      "index": 5,
+      "box": {
+        "height": 0.03503076825823104,
+        "width": 0.08048411778041295,
+        "x": -0.0016961821471738097,
+        "y": 0.5292558199934974
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "grayscale",
+      "index": 34,
+      "box": {
+        "height": 0.07049147832961311,
+        "width": 0.07543103354317804,
+        "x": 0.9260255651532963,
+        "y": 0.5728299640781414
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "enhanced",
+      "index": 3,
+      "box": {
+        "height": 0.028991217840285466,
+        "width": 0.1216790008544922,
+        "x": -0.0005301567470379354,
+        "y": 0.5820700596975187
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "enhanced",
+      "index": 4,
+      "box": {
+        "height": 0.02849257605416433,
+        "width": 0.08384884970528739,
+        "x": -0.001023192654171398,
+        "y": 0.5596195760641811
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "enhanced",
+      "index": 5,
+      "box": {
+        "height": 0.03723863147553941,
+        "width": 0.08121984209333147,
+        "x": -0.002133107350742155,
+        "y": 0.5295202242245503
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "enhanced",
+      "index": 10,
+      "box": {
+        "height": 0.017241378057570644,
+        "width": 0.019396551677158903,
+        "x": -1.7047599776276457e-10,
+        "y": 0.4971264375804101
+      }
+    },
+    {
+      "image": "IMG_7433.JPG",
+      "mode": "enhanced",
+      "index": 36,
+      "box": {
+        "height": 0.07113247099376852,
+        "width": 0.07596099853515614,
+        "x": 0.9257878732531788,
+        "y": 0.5724043657023232
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "original",
+      "index": 0,
+      "box": {
+        "height": 0.020022143636430956,
+        "width": 0.10938994634719122,
+        "x": -9.727217555154409e-05,
+        "y": 0.49968720441226
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "original",
+      "index": 1,
+      "box": {
+        "height": 0.019396551677158924,
+        "width": 0.16666666666666669,
+        "x": -9.111297621140173e-11,
+        "y": 0.482758620736799
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "original",
+      "index": 2,
+      "box": {
+        "height": 0.015357142857142847,
+        "width": 0.17241379510788687,
+        "x": -1.1561602079945304e-09,
+        "y": 0.46535714272967565
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "original",
+      "index": 4,
+      "box": {
+        "height": 0.019669607026236435,
+        "width": 0.17324336460658482,
+        "x": -0.00046549194064744997,
+        "y": 0.42911042959135826
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "original",
+      "index": 5,
+      "box": {
+        "height": 0.02000952584402904,
+        "width": 0.17046173095703124,
+        "x": -0.0004542349746142804,
+        "y": 0.4115365822653573
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "original",
+      "index": 6,
+      "box": {
+        "height": 0.02498899732317239,
+        "width": 0.16807633172898065,
+        "x": -0.0007399150297042178,
+        "y": 0.39081097644714113
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "original",
+      "index": 7,
+      "box": {
+        "height": 0.017266009875706256,
+        "width": 0.08620689755394345,
+        "x": -6.394664015239132e-10,
+        "y": 0.37928571457602744
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "original",
+      "index": 10,
+      "box": {
+        "height": 0.025829252515520373,
+        "width": 0.0753982180640811,
+        "x": -0.001779568719510069,
+        "y": 0.32652502797405125
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "grayscale",
+      "index": 0,
+      "box": {
+        "height": 0.02413166591099325,
+        "width": 0.10935800461542039,
+        "x": -8.130130174525415e-05,
+        "y": 0.4954772705245314
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "grayscale",
+      "index": 1,
+      "box": {
+        "height": 0.019396551677158924,
+        "width": 0.16666666666666669,
+        "x": -9.111297621140173e-11,
+        "y": 0.482758620736799
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "grayscale",
+      "index": 2,
+      "box": {
+        "height": 0.015357142857142847,
+        "width": 0.17241379510788687,
+        "x": -1.1561602079945304e-09,
+        "y": 0.46535714272967565
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "grayscale",
+      "index": 3,
+      "box": {
+        "height": 0.0172783252171107,
+        "width": 0.1695402308872768,
+        "x": -6.67645714375318e-10,
+        "y": 0.41379310318599416
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "grayscale",
+      "index": 4,
+      "box": {
+        "height": 0.022200493131365073,
+        "width": 0.16753262474423364,
+        "x": -0.0004688237614640013,
+        "y": 0.39216118762986263
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "grayscale",
+      "index": 5,
+      "box": {
+        "height": 0.01815902301243366,
+        "width": 0.08652507237025671,
+        "x": -0.00015908796093253976,
+        "y": 0.3788515230267059
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "grayscale",
+      "index": 8,
+      "box": {
+        "height": 0.025404333387102462,
+        "width": 0.07517037527901785,
+        "x": -0.0016656478073065206,
+        "y": 0.32673748889950727
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "enhanced",
+      "index": 0,
+      "box": {
+        "height": 0.02095160075596403,
+        "width": 0.1102433122907366,
+        "x": -0.00044330715291175963,
+        "y": 0.5007950823526701
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "enhanced",
+      "index": 1,
+      "box": {
+        "height": 0.019396551677158924,
+        "width": 0.16666666666666666,
+        "x": -1.4619883716347562e-10,
+        "y": 0.4827586207301592
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "enhanced",
+      "index": 2,
+      "box": {
+        "height": 0.015357142857142847,
+        "width": 0.17241379510788687,
+        "x": -1.1561602079945304e-09,
+        "y": 0.46535714272967565
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "enhanced",
+      "index": 4,
+      "box": {
+        "height": 0.019433497701372482,
+        "width": 0.1724137951078869,
+        "x": -1.1746331145851789e-09,
+        "y": 0.4116379310773688
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "enhanced",
+      "index": 5,
+      "box": {
+        "height": 0.022797334534781277,
+        "width": 0.16804071335565476,
+        "x": -0.0007258566845072372,
+        "y": 0.39287090411010117
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "enhanced",
+      "index": 6,
+      "box": {
+        "height": 0.017266009875706256,
+        "width": 0.08620689755394347,
+        "x": -6.447878184817888e-10,
+        "y": 0.37928571457488713
+      }
+    },
+    {
+      "image": "IMG_7436.JPG",
+      "mode": "enhanced",
+      "index": 9,
+      "box": {
+        "height": 0.025829252515520373,
+        "width": 0.0753982180640811,
+        "x": -0.001779568719510069,
+        "y": 0.32652502797405125
+      }
+    },
+    {
+      "image": "IMG_7441.JPG",
+      "mode": "original",
+      "index": 12,
+      "box": {
+        "height": 0.15288463047572542,
+        "width": 0.05159152258010136,
+        "x": 0.8139699356073316,
+        "y": -0.00013263014658160266
+      }
+    },
+    {
+      "image": "IMG_7441.JPG",
+      "mode": "original",
+      "index": 13,
+      "box": {
+        "height": 0.16807030814034596,
+        "width": 0.05481875646682011,
+        "x": 0.7859858461357752,
+        "y": -9.470403572464647e-09
+      }
+    },
+    {
+      "image": "IMG_7441.JPG",
+      "mode": "original",
+      "index": 14,
+      "box": {
+        "height": 0.17866402762276778,
+        "width": 0.0555929020472935,
+        "x": 0.7630528159924792,
+        "y": -0.00019608912019219993
+      }
+    },
+    {
+      "image": "IMG_7441.JPG",
+      "mode": "grayscale",
+      "index": 11,
+      "box": {
+        "height": 0.15288460867745535,
+        "width": 0.051591513497488806,
+        "x": 0.813969936203845,
+        "y": -0.00013262530721380728
+      }
+    },
+    {
+      "image": "IMG_7441.JPG",
+      "mode": "enhanced",
+      "index": 12,
+      "box": {
+        "height": 0.15288463047572542,
+        "width": 0.05159152258010136,
+        "x": 0.8139699356073316,
+        "y": -0.00013263014658160266
+      }
+    },
+    {
+      "image": "IMG_7442.JPG",
+      "mode": "original",
+      "index": 1,
+      "box": {
+        "height": 0.012931034905569905,
+        "width": 0.020114942278180805,
+        "x": -4.234710360151439e-11,
+        "y": 0.29094827575842197
+      }
+    },
+    {
+      "image": "IMG_7442.JPG",
+      "mode": "original",
+      "index": 3,
+      "box": {
+        "height": 0.011071428571428621,
+        "width": 0.025862068902878534,
+        "x": -1.1235880458841729e-10,
+        "y": 0.0839285712887764
+      }
+    },
+    {
+      "image": "IMG_7442.JPG",
+      "mode": "original",
+      "index": 4,
+      "box": {
+        "height": 0.014622712816510841,
+        "width": 0.055623652140299476,
+        "x": -0.0006846286890886823,
+        "y": 0.06834377836147143
+      }
+    },
+    {
+      "image": "IMG_7442.JPG",
+      "mode": "grayscale",
+      "index": 1,
+      "box": {
+        "height": 0.010775861740112247,
+        "width": 0.020114942278180805,
+        "x": -1.8400745900526956e-11,
+        "y": 0.2909482761034661
+      }
+    },
+    {
+      "image": "IMG_7442.JPG",
+      "mode": "grayscale",
+      "index": 3,
+      "box": {
+        "height": 0.011071428571428621,
+        "width": 0.025862068902878534,
+        "x": -1.1235880458841729e-10,
+        "y": 0.0839285712887764
+      }
+    },
+    {
+      "image": "IMG_7442.JPG",
+      "mode": "grayscale",
+      "index": 4,
+      "box": {
+        "height": 0.012931034905569905,
+        "width": 0.05459770202636719,
+        "x": -6.090887675706351e-10,
+        "y": 0.06896551707038301
+      }
+    },
+    {
+      "image": "IMG_7442.JPG",
+      "mode": "grayscale",
+      "index": 5,
+      "box": {
+        "height": 0.034230442047119114,
+        "width": 0.06968040103004093,
+        "x": -0.005382674230450589,
+        "y": -0.0021131176342810143
+      }
+    },
+    {
+      "image": "IMG_7442.JPG",
+      "mode": "enhanced",
+      "index": 1,
+      "box": {
+        "height": 0.012931034905569905,
+        "width": 0.020114942278180805,
+        "x": -4.234710360151439e-11,
+        "y": 0.29094827575842197
+      }
+    },
+    {
+      "image": "IMG_7442.JPG",
+      "mode": "enhanced",
+      "index": 4,
+      "box": {
+        "height": 0.012931034905569905,
+        "width": 0.05459770202636719,
+        "x": -5.990524224822972e-10,
+        "y": 0.06896551706800613
+      }
+    },
+    {
+      "image": "IMG_7446.JPG",
+      "mode": "original",
+      "index": 44,
+      "box": {
+        "height": 0.03112069402422224,
+        "width": 0.07320071265811012,
+        "x": 0.6674712640891851,
+        "y": -0.006863396625029106
+      }
+    },
+    {
+      "image": "IMG_7446.JPG",
+      "mode": "grayscale",
+      "index": 41,
+      "box": {
+        "height": 0.029525863102504046,
+        "width": 0.0698275902157739,
+        "x": 0.6675287351848765,
+        "y": -0.006896552193889516
+      }
+    },
+    {
+      "image": "IMG_7446.JPG",
+      "mode": "enhanced",
+      "index": 43,
+      "box": {
+        "height": 0.03112069402422224,
+        "width": 0.07320071265811012,
+        "x": 0.6674712640891851,
+        "y": -0.006863396625029106
+      }
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "mode": "original",
+      "index": 21,
+      "box": {
+        "height": 0.03992042269025531,
+        "width": 0.08603005545479903,
+        "x": 0.9160035399532436,
+        "y": 0.5100132630092254
+      }
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "mode": "original",
+      "index": 31,
+      "box": {
+        "height": 0.07056570870535717,
+        "width": 0.22175768171037946,
+        "x": 0.08230353502383515,
+        "y": -0.012103187201981447
+      }
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "mode": "grayscale",
+      "index": 21,
+      "box": {
+        "height": 0.040484082358224094,
+        "width": 0.14496019635881696,
+        "x": 0.8557029258643312,
+        "y": 0.5434681706750248
+      }
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "mode": "grayscale",
+      "index": 22,
+      "box": {
+        "height": 0.041545094081333556,
+        "width": 0.08386383783249618,
+        "x": 0.9184792204494397,
+        "y": 0.5100132617172193
+      }
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "mode": "grayscale",
+      "index": 32,
+      "box": {
+        "height": 0.07105131421770361,
+        "width": 0.2219118390764509,
+        "x": 0.08214937569712637,
+        "y": -0.012588793985724767
+      }
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "mode": "enhanced",
+      "index": 20,
+      "box": {
+        "height": 0.03738900593348915,
+        "width": 0.14344383603050592,
+        "x": 0.8568792834189827,
+        "y": 0.546470326966978
+      }
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "mode": "enhanced",
+      "index": 21,
+      "box": {
+        "height": 0.03988726752144944,
+        "width": 0.0856763857886903,
+        "x": 0.9163572096528733,
+        "y": 0.510013262324887
+      }
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "mode": "enhanced",
+      "index": 31,
+      "box": {
+        "height": 0.07037652151925211,
+        "width": 0.2190016682942708,
+        "x": 0.08496538311784656,
+        "y": -0.01237171598386655
+      }
+    },
+    {
+      "image": "IMG_7449.JPG",
+      "mode": "enhanced",
+      "index": 32,
+      "box": {
+        "height": 0.05172413962227962,
+        "width": 0.08908045450846354,
+        "x": 0.09504863249773977,
+        "y": -0.007294430508162586
+      }
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "mode": "original",
+      "index": 0,
+      "box": {
+        "height": 0.06469785417829232,
+        "width": 0.16128941127232155,
+        "x": 0.8424092418145188,
+        "y": 0.584521163648599
+      }
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "mode": "original",
+      "index": 24,
+      "box": {
+        "height": 0.03773711068289631,
+        "width": 0.3588373384021577,
+        "x": 0.2368509753835566,
+        "y": -0.004363923835917438
+      }
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "mode": "grayscale",
+      "index": 0,
+      "box": {
+        "height": 0.06554849352155423,
+        "width": 0.16548626127697164,
+        "x": 0.8392994511761516,
+        "y": 0.5843441485926051
+      }
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "mode": "grayscale",
+      "index": 24,
+      "box": {
+        "height": 0.03806125368390767,
+        "width": 0.3645697312127976,
+        "x": 0.23415763997411193,
+        "y": -0.004575252458812962
+      }
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "mode": "enhanced",
+      "index": 0,
+      "box": {
+        "height": 0.06686781747000548,
+        "width": 0.16038314092726924,
+        "x": 0.8402298851418902,
+        "y": 0.5816091938322028
+      }
+    },
+    {
+      "image": "IMG_7452.JPG",
+      "mode": "enhanced",
+      "index": 24,
+      "box": {
+        "height": 0.03826044763837555,
+        "width": 0.36155244373139883,
+        "x": 0.23415079199528332,
+        "y": -0.004478144071397239
+      }
+    },
+    {
+      "image": "IMG_7454.JPG",
+      "mode": "original",
+      "index": 0,
+      "box": {
+        "height": 0.11767240251813615,
+        "width": 0.0775862048921131,
+        "x": 0.01896551827682661,
+        "y": 0.8866379392197146
+      }
+    },
+    {
+      "image": "IMG_7454.JPG",
+      "mode": "original",
+      "index": 38,
+      "box": {
+        "height": 0.04196178708757681,
+        "width": 0.06564150129045765,
+        "x": 0.7958838152412274,
+        "y": -0.0048928224004083365
+      }
+    },
+    {
+      "image": "IMG_7454.JPG",
+      "mode": "grayscale",
+      "index": 36,
+      "box": {
+        "height": 0.0840367834908623,
+        "width": 0.17570469447544634,
+        "x": 0.7072750442509059,
+        "y": -0.020027042510777582
+      }
+    },
+    {
+      "image": "IMG_7454.JPG",
+      "mode": "grayscale",
+      "index": 37,
+      "box": {
+        "height": 0.045421712057930996,
+        "width": 0.06988194783528645,
+        "x": 0.7930102505727566,
+        "y": -0.007327584845166379
+      }
+    },
+    {
+      "image": "IMG_7454.JPG",
+      "mode": "enhanced",
+      "index": 0,
+      "box": {
+        "height": 0.11753862653459812,
+        "width": 0.07741856166294643,
+        "x": 0.01894472597458848,
+        "y": 0.8869980509565516
+      }
+    },
+    {
+      "image": "IMG_7454.JPG",
+      "mode": "enhanced",
+      "index": 38,
+      "box": {
+        "height": 0.04580614907400948,
+        "width": 0.07025473458426346,
+        "x": 0.7930102508657421,
+        "y": -0.007712021822788184
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "original",
+      "index": 0,
+      "box": {
+        "height": 0.022794504165649432,
+        "width": 0.1714705403645833,
+        "x": -0.000972799455198353,
+        "y": 0.507897964554773
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "original",
+      "index": 1,
+      "box": {
+        "height": 0.01666766166687006,
+        "width": 0.13311526343936014,
+        "x": -0.0005066586297629832,
+        "y": 0.49924187061010283
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "original",
+      "index": 3,
+      "box": {
+        "height": 0.013788922173636364,
+        "width": 0.07210499354771205,
+        "x": -0.00013295669418969931,
+        "y": 0.47586415962798256
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "original",
+      "index": 5,
+      "box": {
+        "height": 0.013719313485281881,
+        "width": 0.0892779032389323,
+        "x": -9.872247839121921e-05,
+        "y": 0.4392610330137061
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "grayscale",
+      "index": 0,
+      "box": {
+        "height": 0.022679785319737022,
+        "width": 0.1716235060918899,
+        "x": -0.0009728035300734984,
+        "y": 0.5078910817951555
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "grayscale",
+      "index": 1,
+      "box": {
+        "height": 0.017234494345528817,
+        "width": 0.13336822509765625,
+        "x": -0.0006472424782417431,
+        "y": 0.4989706120285323
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "grayscale",
+      "index": 3,
+      "box": {
+        "height": 0.012992610931396475,
+        "width": 0.07183908371698289,
+        "x": -1.7782711362694196e-09,
+        "y": 0.4762931032638098
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "grayscale",
+      "index": 5,
+      "box": {
+        "height": 0.012931034905569794,
+        "width": 0.08908046177455357,
+        "x": -1.7445564654259388e-09,
+        "y": 0.43965517231014617
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "enhanced",
+      "index": 0,
+      "box": {
+        "height": 0.022672902515956328,
+        "width": 0.17146137055896574,
+        "x": -0.0009728032797162557,
+        "y": 0.5078979647425409
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "enhanced",
+      "index": 1,
+      "box": {
+        "height": 0.01666766166687006,
+        "width": 0.13311526343936014,
+        "x": -0.0005066586297629832,
+        "y": 0.49924187061010283
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "enhanced",
+      "index": 3,
+      "box": {
+        "height": 0.013577003479003924,
+        "width": 0.07204091389973959,
+        "x": -0.00010091686920743893,
+        "y": 0.47597011897843866
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "enhanced",
+      "index": 5,
+      "box": {
+        "height": 0.012931034905569794,
+        "width": 0.08908046177455357,
+        "x": -1.7445564654259388e-09,
+        "y": 0.43965517231014617
+      }
+    },
+    {
+      "image": "IMG_7455.JPG",
+      "mode": "enhanced",
+      "index": 29,
+      "box": {
+        "height": 0.0707589667184012,
+        "width": 0.23018047514415924,
+        "x": 0.27881643431002506,
+        "y": -0.0021665355200746195
+      }
+    },
+    {
+      "image": "IMG_7459.JPG",
+      "mode": "original",
+      "index": 0,
+      "box": {
+        "height": 0.022988506498791028,
+        "width": 0.11853448050362725,
+        "x": 0.2844827595281792,
+        "y": 0.977011493924934
+      }
+    }
+  ]
+}

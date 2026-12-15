@@ -211,9 +211,9 @@ for label in [
     let items = inspect(label).flatMap(\.evidence)
     expect(Set(items.filter { $0.classification == .contains }.map(\.term)) == ["yumurta", "badem"],
            "Biscotti OCR: exact positives survive an unreadable final item")
-    expect(Set(items.map(\.term)).isSubset(of: ["yumurta", "badem", "findik"]) &&
+    expect(Set(items.filter { $0.matchKind == .exact }.map(\.term)).isSubset(of: ["yumurta", "badem", "findik"]) &&
            items.filter { $0.term == "findik" }.allSatisfy { $0.classification == .unresolved },
-           "Biscotti OCR: unknown terms stay unmatched and unclear precaution stays unresolved")
+           "Biscotti OCR: corrupted terms never match exactly and unclear precaution stays unresolved")
 }
 
 let recoveredWarning = inspect("yumurta, badem ve kukurt doksit icerir, iz miktarda findik icerebilir.")
@@ -231,4 +231,293 @@ for label in [
            "Biscotti D/E and ambiguous context: \(label)")
 }
 
-print("PASS: original detector and coordinated-context, negative-claim, and Biscotti regression checks")
+for (text, group, term, observed, distance, context): (String, String, String, String, Int, AllergenClassification) in [
+    ("iz miktarda stisam icerebilir.", "sesame", "susam", "stisam", 2, .mayContain),
+    ("kukurt doksit icerir.", "sulfur-dioxide-sulfites", "kukurt dioksit", "kukurt doksit", 1, .contains),
+    ("icindekiler: yer fistig, tuz.", "peanuts", "yer fistigi", "yer fistig", 1, .contains),
+    ("yer fistig icermez.", "peanuts", "yer fistigi", "yer fistig", 1, .negativeClaim)
+] {
+    let items = evidence(inspect(text), group)
+    expect(items.count == 1 && items.first?.term == term &&
+           items.first?.matchedText == observed && items.first?.matchKind == .fuzzy(distance: distance) &&
+           items.first?.classification == .unresolved && items.first?.contextClassification == context,
+           "fuzzy evidence and uncertainty: \(text)")
+    expect(items.first.map { (text as NSString).substring(with: $0.range) } == observed,
+           "fuzzy source range: \(text)")
+}
+
+for text in ["icindekiler: sun, soy, e225.", "icindekiler: fistik, fistig.", "icindekiler: misir irmigi.",
+             "icindekiler: hindistan cevizi.", "yer, fistig icerir.", "yer fistig aromali biskuvi",
+             "stisam. urunu serin yerde saklayiniz.", "icindekiler: yulaf sutu.",
+             "gluten intoleransi olan bireyler icin uygundur.", "icindekiler: sistem, aroma.",
+             "kururt doksit icerir.", "icindekiler: yer fistigxx."] {
+    expect(inspect(text).flatMap(\.evidence).allSatisfy { $0.matchKind == .exact },
+           "exclude ambiguous or out-of-context approximate matches: \(text)")
+}
+
+let fuzzyBiscotti = inspect("yumurta, badem ve kukurt doksit icerir, iz miktarda stisam icerebilir.")
+expect(evidence(fuzzyBiscotti, "eggs").first?.classification == .contains &&
+       evidence(fuzzyBiscotti, "tree-nuts").first?.classification == .contains &&
+       evidence(fuzzyBiscotti, "sesame").first?.contextClassification == .mayContain &&
+       evidence(fuzzyBiscotti, "sulfur-dioxide-sulfites").first?.sulfiteThreshold == .unresolved,
+       "fuzzy candidates preserve independent Biscotti scopes and sulfite threshold")
+
+let sameList = evidence(inspect("icindekiler: yer fistig, yer fistigi."), "peanuts")
+expect(sameList.count == 1 && sameList.first?.matchKind == .exact &&
+       sameList.first?.classification == .contains, "no duplicate evidence inside one ingredient list")
+
+for text in ["yer fistig icerir. yer fistigi icermez.", "yer fistigi icermez. yer fistig icerir."] {
+    let groups = inspect(text)
+    let items = evidence(groups, "peanuts")
+    expect(groups.count == 1 && items.count == 2 && items.first?.matchKind == .exact &&
+           items.first?.classification == .negativeClaim, "exact negative evidence retains priority")
+    expect(items.last?.matchKind == .fuzzy(distance: 1) &&
+           items.last?.classification == .unresolved && items.last?.contextClassification == .contains &&
+           groups.first?.primaryClassification == .negativeClaim &&
+           groups.first?.summary == "İçermediği beyan ediliyor · Çelişkili beyan",
+           "opposing fuzzy evidence is retained in either order without a definite positive")
+}
+
+for text in ["stisam, findk icerebilir.", "stisam ve findk icerebilir."] {
+    let items = inspect(text).flatMap(\.evidence)
+    expect(items.count == 2 && Set(items.map(\.term)) == ["susam", "findik"] &&
+           items.allSatisfy { $0.classification == .unresolved && $0.contextClassification == .mayContain },
+           "joint fuzzy precaution: \(text)")
+    expect(items.allSatisfy { (text as NSString).substring(with: $0.range) == $0.matchedText },
+           "joint fuzzy evidence retains original spans")
+}
+
+for text in ["stisam. findk icerebilir.", "stisam; findk icerebilir."] {
+    let items = inspect(text).flatMap(\.evidence)
+    expect(items.map(\.term) == ["findik"] && items.first?.contextClassification == .mayContain,
+           "joint fuzzy context stops at sentence or clause boundaries")
+}
+
+expect(inspect("stisam, findk ...").isEmpty, "truncated precaution does not yield a classification")
+expect(inspect("stisam, findk ve okunamayan icerebilir.").isEmpty,
+       "unrecognized list item prevents assigning precautionary context")
+
+let exactConflict = inspect("yer fistigi icerir. yer fistigi icermez.").first
+expect(exactConflict?.evidence.count == 2 && exactConflict?.evidence.allSatisfy { $0.matchKind == .exact } == true &&
+       exactConflict?.primaryClassification == .contains && exactConflict?.hasConflictingEvidence == true,
+       "opposing exact claims retain both records")
+
+let inverseConflict = inspect("yer fistigi icerir. yer fistig icermez.").first
+expect(inverseConflict?.evidence.count == 2 && inverseConflict?.primaryClassification == .contains &&
+       inverseConflict?.hasConflictingEvidence == true &&
+       inverseConflict?.evidence.last?.contextClassification == .negativeClaim,
+       "exact positive preserves the opposing approximate negative claim")
+
+let duplicateClaim = evidence(inspect("yer fistigi icerir. yer fistig icerir."), "peanuts")
+expect(duplicateClaim.count == 1 && duplicateClaim.first?.matchKind == .exact,
+       "exact evidence still subsumes the same approximate claim")
+
+let precautionaryCases: [(String, Set<String>)] = [
+    ("eser miktarda sut urunu ve soya urunu icerebilir.", ["sut", "soya"]),
+    ("iz miktarda\nfindik ve badem\nicerebilir.", ["findik", "badem"]),
+    ("susam ve findik icerebilir.", ["susam", "findik"]),
+    ("eser miktarda susam, antep\nfistigi ve soya urunu icerebilir.", ["susam", "antep fistigi", "soya"]),
+    ("bu urun gluten, kaju, kereviz, soya,\nhardal ve susam iceren urunlerle ayni hatta uretilmistir.",
+     ["gluten", "kaju", "kereviz", "soya", "hardal", "susam"]),
+    ("findik ve sut urunu iceren urunlerle\nayni tesiste uretilmistir.", ["findik", "sut"]),
+    ("yumurta icerir eser miktarda susam ve findik icerebilir.", ["susam", "findik"]),
+    ("eser miktarda sut urunu ve susam icerebilir.-", ["sut", "susam"])
+]
+for (text, terms) in precautionaryCases {
+    let items = inspect(text).flatMap(\.evidence)
+    expect(Set(items.filter { $0.classification == .mayContain }.map(\.term)) == terms,
+           "V2 precaution scope: \(text)")
+    expect(items.allSatisfy { (text as NSString).substring(with: $0.range) == $0.matchedText },
+           "V2 source spans: \(text)")
+    expect(items.filter { terms.contains($0.term) }.allSatisfy { $0.classification != .contains },
+           "V2 shared production is not a direct ingredient")
+}
+expect(evidence(inspect("yumurta icerir eser miktarda findik"), "eggs").first?.classification == .contains,
+       "V2 punctuation loss still leaves a complete direct declaration")
+let bilingualBoundary = inspect("eser miktarda susam,\nIngredients: findik icerebilir.")
+expect(evidence(bilingualBoundary, "sesame").first?.classification == .unresolved,
+       "V2 do not carry precaution across English ingredients heading")
+let paragraphBoundary = inspect("iz miktarda susam,\n\nfindik icerebilir.")
+expect(evidence(paragraphBoundary, "sesame").first?.classification == .unresolved,
+       "V2 blank line is not list continuation")
+
+for text in [
+    "eser miktarda susam ve findik", "iz miktarda susam icerebiir",
+    "susam iceren urunlerle ayni hatta",
+    "susam iceren urunlerle ayni tesiste uretilmemistir.",
+    "susam iceren urunlerle ayni hatta uretilmistir mi?",
+    "susam iceren urunlerle ayni ortamda muhafaza etmeyiniz.",
+    "pisirme onerisi: susam ile birlikte servis ediniz.",
+    "diger urun susam iceren urunlerle ayni tesiste uretilmistir.",
+    "contains sesame, may contain nuts."
+] {
+    expect(inspect(text).flatMap(\.evidence).allSatisfy { ![.contains, .mayContain].contains($0.classification) },
+           "V2 incomplete or unrelated declaration: \(text)")
+}
+let fuzzyFacility = evidence(inspect("stisam iceren urunlerle ayni tesiste uretilmistir."), "sesame")
+expect(fuzzyFacility.first?.classification == .unresolved &&
+       fuzzyFacility.first?.contextClassification == .mayContain, "V2 facility fuzzy evidence remains uncertain")
+let facilityConflict = inspect("susam icermez. susam iceren urunlerle ayni hatta uretilmistir.").first
+expect(facilityConflict?.hasConflictingEvidence == true, "V2 retains opposing evidence")
+
+for text in [
+    "icindekiler: ton baligi, bitkisel yag (aycicek), su, tuz.",
+    "icindekiler: bitkisel yag (palm); ton baligi (%3,5), katkı maddesi (e300).",
+    "icindekiler: karisim (bitkisel yag (aycicek), ton baligi (%12,5)); tuz."
+] {
+    expect(evidence(inspect(text), "fish").contains { $0.term == "ton baligi" && $0.classification == .contains },
+           "Phase 2 isolates ingredient blockers: \(text)")
+}
+
+for (source, term, group) in [
+    ("suttozu", "sut tozu", "milk"), ("peyniralti suyu", "peynir alti suyu", "milk"),
+    ("peyniraltisuyu", "peynir alti suyu", "milk"), ("bugdayunu", "bugday unu", "gluten-cereals"),
+    ("yumurta\nsarisi", "yumurta sarisi", "eggs"), ("soya\nlesitini", "soya lesitini", "soybeans")
+] {
+    let text = "icindekiler: bitkisel yag, \(source), tuz."
+    let match = evidence(inspect(text), group).first { $0.term == term }
+    expect(match?.classification == .contains && match?.matchedText == source && match?.matchKind == .wordBoundary,
+           "Phase 2 deterministic boundary variation: \(source)")
+    expect(match.map { (text as NSString).substring(with: $0.range) } == source,
+           "Phase 2 boundary evidence offsets: \(source)")
+}
+expect(evidence(inspect("icindekiler: xbugdayunu, suttozuna."), "gluten-cereals")
+    .allSatisfy { $0.matchKind != .wordBoundary } &&
+       evidence(inspect("icindekiler: xbugdayunu, suttozuna."), "milk")
+    .allSatisfy { $0.matchKind != .wordBoundary }, "Phase 2 variants still require full word boundaries")
+expect(evidence(inspect("icindekiler: soya lesitini."), "soybeans")
+    .contains { $0.term == "soya lesitini" && $0.matchKind == .exact && $0.classification == .contains },
+    "Phase 2 ordinary catalog terms keep their original match kind")
+
+let wrappedIngredients = inspect("icindekiler: su, bitkisel yag (aycicek), modifiye misir\nnisastasi, tuz, pastorize yumurta\nsarisi, yagsiz suttozu.")
+expect(evidence(wrappedIngredients, "eggs").contains { $0.term == "yumurta sarisi" && $0.classification == .contains } &&
+       evidence(wrappedIngredients, "milk").contains { $0.classification == .contains },
+       "Phase 2 ingredient list continues through observable wrapping")
+let nestedIngredients = inspect("icindekiler (toz karisim): bugday unu, iyotlu\ntuz, yag tozu (bitkisel yag (palm), sut proteini), aroma verici (muz; badem).")
+expect(evidence(nestedIngredients, "gluten-cereals").contains { $0.classification == .contains } &&
+       evidence(nestedIngredients, "milk").contains { $0.classification == .contains } &&
+       evidence(nestedIngredients, "tree-nuts").allSatisfy { $0.classification == .unresolved },
+       "Phase 2 qualified heading, nested wrap and flavor semicolon")
+let wrappedParenthesis = inspect("icindekiler: seker, bitkisel yag (palm, tam\nhidrojenize palm), yagsiz suttozu.")
+expect(evidence(wrappedParenthesis, "milk").contains { $0.classification == .contains },
+       "Phase 2 closed parenthesis confirms ingredient continuation")
+let coordinatedContains = inspect("alerjen bilgisi: findik ve sut urunu icerir.")
+expect(evidence(coordinatedContains, "tree-nuts").contains { $0.classification == .contains } &&
+       evidence(coordinatedContains, "milk").contains { $0.classification == .contains },
+       "Phase 2 product suffix in a coordinated direct declaration")
+
+for text in [
+    "icindekiler: hindistan cevizi sutu, kakao yagi, bitkisel yag.",
+    "icindekiler: hindistan cevizi sut, aroma verici (sut).",
+    "balik pisirme onerileri: ton baligi ile servis ediniz.",
+    "sut iceren urunlerle ayni ortamda saklamayiniz.",
+    "icindekiler: su, aroma verici (badem aromasi), sut aromasi.",
+    "icindekiler: susam. pisirme onerisi: ton baligi ile servis ediniz."
+] {
+    expect(inspect(text).filter { $0.groupID != "sesame" }.flatMap(\.evidence)
+        .allSatisfy { $0.classification != .contains && $0.classification != .mayContain },
+        "Phase 2 no positive from a reference or ambiguous source: \(text)")
+}
+let separateIngredient = inspect("icindekiler: badem sutu, sut aromasi, ton baligi, kakao yagi.")
+expect(evidence(separateIngredient, "fish").contains { $0.classification == .contains } &&
+       evidence(separateIngredient, "tree-nuts").contains { $0.memberID == "almond" && $0.classification == .contains } &&
+       evidence(separateIngredient, "milk").allSatisfy { $0.classification != .contains },
+       "Phase 2 blocked items do not remove valid siblings")
+expect(evidence(inspect("icindekiler: kukurt doksit."), "sulfur-dioxide-sulfites")
+    .allSatisfy { $0.classification == .unresolved && $0.sulfiteThreshold == .unresolved },
+    "Phase 2 approximate sulfite cannot verify presence or threshold")
+expect(inspect("icindekiler: bugdayunu. gluten icermez.").first?.hasConflictingEvidence == true,
+       "Phase 2 deterministic boundary evidence participates in conflicts")
+
+for text in ["alarjen uyarsi:gluten icermez.", "narjen uyansi:gluten icermez.",
+             "gluten bulunmaz.", "glutensiz.", "gluten free.", "free from gluten.",
+             "gluten free almond & apricot bisci", "gluten free chocolate & hazelnut cookies",
+             "glutensiz cikolatali kurabiye"] {
+    let claims = evidence(inspect(text), "gluten-cereals").filter { $0.classification == .negativeClaim }
+    expect(claims.count == 1 && claims.first?.memberID == nil, "Phase 3 scoped gluten claim: \(text)")
+}
+for text in ["sut icermez.", "sut bulunmaz."] {
+    expect(evidence(inspect(text), "milk").contains { $0.classification == .negativeClaim },
+           "Phase 3 direct milk claim: \(text)")
+}
+for text in ["laktozsuz sut", "seker icermez.", "gluten iceren urunlerle ayni ortamda saklamayiniz.",
+             "colyakli tuketiciler icin uygundur.", "gluten intoleransi olan bireyler icin uygundur.",
+             "gluten icerme", "gluten bulunma", "sut icermez mi?", "gluten free factory",
+             "free from gluten ingredients supplied separately", "gluten-free facility",
+             "gluten free almond & apricot report",
+             "diger urun: gluten icermez.", "alerjen uyarsi: gluten icermezse tuketiniz.",
+             "gluten icermez, eger baska urunle karistirilmazsa."] {
+    expect(inspect(text).flatMap(\.evidence).allSatisfy { $0.classification != .negativeClaim },
+           "Phase 3 unrelated or incomplete claim: \(text)")
+}
+let lactose = inspect("icindekiler: sut. laktoz icermez.").first { $0.groupID == "milk" }
+expect(lactose?.evidence.contains { $0.memberID == "lactose" && $0.classification == .negativeClaim } == true &&
+       lactose?.primaryClassification == .contains && lactose?.hasConflictingEvidence == false,
+       "Phase 3 lactose absence remains a member claim")
+expect(inspect("laktoz icermez.").first?.primaryClassification == .unresolved,
+       "Phase 3 lactose claim alone does not become milk absence")
+for (text, positive) in [
+    ("sut icermez, eser miktarda sut icerebilir.", AllergenClassification.mayContain),
+    ("sut icerir ve sut icermez.", .contains)
+] {
+    let milk = inspect(text).first { $0.groupID == "milk" }
+    expect(milk?.hasConflictingEvidence == true &&
+           Set(milk?.evidence.map(\.classification) ?? []) == [positive, .negativeClaim],
+           "Phase 3 preserves opposing evidence: \(text)")
+}
+let negativeList = inspect("alerjen uyarsi: sut, gluten ve yumurta bulunmaz.")
+expect(Set(negativeList.filter { $0.primaryClassification == .negativeClaim }.compactMap(\.groupID)) ==
+       ["milk", "gluten-cereals", "eggs"], "Phase 3 coordinated negative declaration")
+expect(evidence(inspect("yer fistig bulunmaz."), "peanuts").contains {
+    $0.classification == .unresolved && $0.contextClassification == .negativeClaim
+}, "Phase 3 fuzzy negative remains unresolved")
+expect(evidence(inspect("icindekiler: sut icerme."), "milk").allSatisfy { $0.classification == .unresolved },
+       "Phase 3 partial negative cannot become a positive ingredient")
+
+let intactWarnings: Set<String> = ["milk", "tree-nuts", "sesame"]
+for text in [
+    "eser miktarda sut, xxxxx, findik ve susam icerebilir.",
+    "iz miktarda xxxxx, sut, findik, qqqqq ve susam icerebilir.",
+    "eser miktarda\nxxxxx, sut, findik ve susam icerebilir.",
+    "eser miktarda sut, xxxxx,.\nfindik ve susam icerebilir.",
+    "eser miktarda sut, xxxxx, findik\nsusam icerebilir."
+] {
+    let result = inspect(text)
+    expect(Set(result.filter { $0.primaryClassification == .mayContain }.compactMap(\.groupID)) == intactWarnings,
+           "Phase 4 exact items in intact precaution: \(text)")
+    expect(result.flatMap(\.evidence).allSatisfy { item in
+        (text as NSString).substring(with: item.range) == item.matchedText
+    }, "Phase 4 original evidence offsets")
+}
+
+for text in [
+    "eser miktarda xxxxx, qqqqq ve zzzzz icerebilir.",
+    "eser miktarda sut, xxxxx, findik ve susam icerebi.",
+    "eser miktarda sut, xxxxx, findik ve icerebilir.",
+    "eser miktarda sut, findik ve icerebilir.",
+    "eser miktarda sut, xxxxx. findik ve susam icerebilir.",
+    "eser miktarda sut, xxxxx,\n\nfindik ve susam icerebilir.",
+    "eser miktarda sut, xxxxx,\ningredients: findik ve susam icerebilir.",
+    "eser miktarda sut, xxxxx, urunu serin yerde saklayiniz, findik ve susam icerebilir.",
+    "eser miktarda sut, xxxxx, corbayi pisiriniz, findik ve susam icerebilir.",
+    "eser miktarda sut, xxxxx, contains peanuts, findik ve susam icerebilir.",
+    "eser miktarda sut, xxxxx, findik ve susam icerebilir mi?"
+] {
+    expect(evidence(inspect(text), "milk").allSatisfy { $0.classification != .mayContain },
+           "Phase 4 no propagation across weak or unrelated context: \(text)")
+}
+let mixedPrecaution = inspect("sut icerir. eser miktarda sut, stisam, findik icerebilir. sut icermez.")
+let mixedMilk = mixedPrecaution.first { $0.groupID == "milk" }
+expect(mixedMilk?.hasConflictingEvidence == true &&
+       Set(mixedMilk?.evidence.map(\.classification) ?? []) == [.contains, .mayContain, .negativeClaim],
+       "Phase 4 preserves three claims and conflict")
+expect(evidence(mixedPrecaution, "sesame").contains {
+    $0.classification == .unresolved && $0.contextClassification == .mayContain
+}, "Phase 4 fuzzy candidate remains uncertain in otherwise reliable list")
+let partialSlot = inspect("eser miktarda badem, findik ve kaju fistigr icerebilir.")
+expect(["almond", "hazelnut"].allSatisfy { member in
+    evidence(partialSlot, "tree-nuts").contains { $0.memberID == member && $0.classification == .mayContain }
+} && evidence(partialSlot, "tree-nuts").allSatisfy { $0.memberID != "cashew" || $0.classification == .unresolved },
+       "Phase 4 an exact fragment in a broken slot cannot inherit the surrounding claim")
+
+print("PASS: exact, fuzzy, Basmati, Biscotti, and Context Analysis V2 Phases 1–4 regressions")
