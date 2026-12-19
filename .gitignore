@@ -1,0 +1,14 @@
+# Local OCR evidence and replay artifacts for the v0.3.0 checkpoint.
+# Keep exact names so reports, metric tables, fixtures and scripts stay visible.
+/Evaluation/combined-baseline-v3-2026-12-19-simulator-raw.json
+/Evaluation/combined-baseline-v3-2026-12-19-replay.json
+/Evaluation/combined-baseline-v3-2026-12-19.json
+/Evaluation/combined-baseline-v3-2026-12-19-errors.csv
+/Evaluation/context-v3-phase1-2026-12-17.json
+/Evaluation/context-v3-phase1-comparison.csv
+/Evaluation/context-v3-phase1-error-analysis.csv
+/Evaluation/expanded-baseline-v1-2026-12-17.json
+/Evaluation/expanded-baseline-v1-errors.csv
+/Evaluation/ocr-v2-phase2-2026-12-15.json
+/Evaluation/ocr-v2-phase3-2026-12-15.json
+/Evaluation/ocr-v2-phase3-pilot-2026-12-15.json

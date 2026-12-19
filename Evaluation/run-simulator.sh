@@ -18,6 +18,7 @@ if [[ "${4:-}" == "--all" ]]; then
     files=()
     while IFS= read -r image; do files+=("$image"); done <<< "$manifest"
 fi
+if [[ "${6:-}" == "--regional-pilot" ]]; then files=(IMG_7421.JPG IMG_7424.JPG IMG_7448.JPG IMG_7459.JPG); fi
 stage="$(mktemp -d /tmp/alerjen-simulator.XXXXXX)"
 app="$stage/AllergenEvaluation.app"
 mkdir "$app"
@@ -26,18 +27,25 @@ for image in "${files[@]}"; do
 done
 cp Evaluation/SimulatorInfo.plist "$app/Info.plist"
 cp AlerjenTespitSistemi/Data/allergens.json "$app/"
+if [[ "${6:-}" == "--regional-pilot" ]]; then
+    cp Evaluation/ocr-v2-phase3-reference-2026-12-15.json "$app/regional-references.json"
+fi
 sdk="$(xcrun --sdk iphonesimulator --show-sdk-path)"
 xcrun --sdk iphonesimulator swiftc -target "$(uname -m)-apple-ios26.4-simulator" \
     -sdk "$sdk" -module-cache-path "$stage/module-cache" -swift-version 5 -default-isolation MainActor \
     -enable-upcoming-feature MemberImportVisibility -D DEBUG \
     AlerjenTespitSistemi/Models/{Allergen,AllergenDetection,OCRResult}.swift \
     AlerjenTespitSistemi/Services/{ImagePrep,OCR,TextPrep,AllergenStore,AllergenDetector}.swift \
-    Evaluation/SimulatorRunner.swift -o "$app/AllergenEvaluation"
+    Evaluation/{OCRReadingOrder,OCRRegion,RegionalOCR,RegionalEvidenceGuard,SimulatorRunner}.swift -o "$app/AllergenEvaluation"
 bundle=com.iremkaya.AllergenEvaluation
 token="$(uuidgen)"
 xcrun simctl install "$device" "$app"
 container="$(xcrun simctl get_app_container "$device" "$bundle" data)"
-xcrun simctl launch --terminate-running-process "$device" "$bundle" "$token" "${files[@]}"
+extra=()
+case "${6:-}" in
+    --reading-order|--regional-pilot|--regional-auto) extra=("$6") ;;
+esac
+xcrun simctl launch --terminate-running-process "$device" "$bundle" "$token" ${extra[@]+"${extra[@]}"} "${files[@]}"
 result="$container/Documents/baseline-$token.json"
 for ((attempt=0; attempt<240; attempt++)); do
     if [[ -f "$result" ]]; then

@@ -30,6 +30,7 @@ struct AllergenDetector {
     private static let traceJoiner = #"(?:,|\bve(?:ya)?)\s*$"#
     private static let traceNoise = #"(?<=,|\bve)\.(?=[ \t]*\n)"#
     private static let productSuffix = #"\s+(?:urun(?:u|leri|lerini)|turev(?:i|leri|lerini))\b"#
+    private static let precautionProductSuffix = #"(?:[ \t]+ve(?:\.(?=[ \t]*\n))?)?"# + productSuffix
     private static let shortItem = #"\p{L}+(?:\s+\p{L}+)?"#
     // These observed spellings change only word boundaries in catalog terms.
     private static let boundaryVariants = [
@@ -255,6 +256,14 @@ struct AllergenDetector {
         }
         let leftRange = NSRange(preceding.startIndex..., in: preceding)
         let rightRange = NSRange(right.startIndex..., in: right)
+        if let last = matcher.matches(in: preceding, range: leftRange).last {
+            let trailing = (preceding as NSString).substring(from: NSMaxRange(last.range))
+            let continuation = trailing + "\n" + right
+            if !Self.matches("^" + Self.precautionProductSuffix + #"\s*(?=,|\b(?:ve|ile|icerebilir)\b)"#,
+                             in: continuation).isEmpty {
+                return true
+            }
+        }
         guard let last = matcher.matches(in: preceding, range: leftRange).last,
               NSMaxRange(last.range) == leftRange.length,
               let first = matcher.firstMatch(in: right, range: rightRange),
@@ -486,10 +495,22 @@ struct AllergenDetector {
         for (index, range) in positions.enumerated().reversed() {
             let nextStart = index + 1 < positions.count ? positions[index + 1].location : end
             let gap = source.substring(with: NSRange(location: NSMaxRange(range), length: nextStart - NSMaxRange(range)))
-            let suffixLength = isPrecaution || positivePredicates.contains(word) || isNegative
-                ? matches("^" + productSuffix, in: gap).first?.range.length ?? 0 : 0
+            var replacement = range == hit.range ? target : marker
+            let suffixLength: Int
+            if word == "icerebilir", !matches(trace, in: beforePredicate).isEmpty {
+                let joinedSuffix = "^" + precautionProductSuffix + #"\s+ile\s*$"#
+                if index + 1 < positions.count, let suffix = matches(joinedSuffix, in: gap).first {
+                    suffixLength = suffix.range.length
+                    replacement += ","
+                } else {
+                    suffixLength = matches("^" + precautionProductSuffix, in: gap).first?.range.length ?? 0
+                }
+            } else {
+                suffixLength = isPrecaution || positivePredicates.contains(word) || isNegative
+                    ? matches("^" + productSuffix, in: gap).first?.range.length ?? 0 : 0
+            }
             list.replaceCharacters(in: NSRange(location: range.location - start, length: range.length + suffixLength),
-                                   with: range == hit.range ? target : marker)
+                                   with: replacement)
         }
         let markedList = list as String
         if word == "icerebilir", !matches(traceJoiner, in: markedList).isEmpty { return nil }

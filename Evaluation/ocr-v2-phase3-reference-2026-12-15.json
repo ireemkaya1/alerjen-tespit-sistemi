@@ -1,0 +1,73 @@
+{
+  "coordinateSpace": "upright normalized, top-left origin, manually checked from source JPEG and Phase 1 observation geometry",
+  "regions": [
+    {
+      "id": "chipotle-ingredient-tail",
+      "image": "IMG_7448.JPG",
+      "region": {
+        "x": 0.198,
+        "y": 0.628,
+        "width": 0.221,
+        "height": 0.025
+      },
+      "reference": "EDTA), acı biber ekstraktı.",
+      "padding": 12,
+      "note": "One physical line immediately above the Turkish allergen heading. Two directional Phase 1 gaps refer to this same region. Missing in grayscale."
+    },
+    {
+      "id": "biscotti-precaution-predicate",
+      "image": "IMG_7459.JPG",
+      "region": {
+        "x": 0.139,
+        "y": 0.555,
+        "width": 0.059,
+        "height": 0.024
+      },
+      "reference": "içerebilir.",
+      "padding": 8,
+      "note": "Short second Turkish warning line at left. The longer line above slopes down to the right, so its axis-aligned box is not a reliable substitute for this region. Exclude the cropped English column."
+    },
+    {
+      "id": "cracker-trace-line",
+      "image": "IMG_7424.JPG",
+      "region": {
+        "x": 0.36,
+        "y": 0.599,
+        "width": 0.351,
+        "height": 0.02
+      },
+      "reference": "Yumurta, Susam, Fındık, Yer Fıstığı, Antep Fıstığı,",
+      "padding": 12,
+      "note": "The start overlaps package glare. The egg word is visually readable and erroneous in the three full-image modes."
+    },
+    {
+      "id": "biscuit-low-text",
+      "image": "IMG_7421.JPG",
+      "region": {
+        "x": 0.62,
+        "y": 0.414,
+        "width": 0.053,
+        "height": 0.379
+      },
+      "reference": null,
+      "padding": 22,
+      "note": "Sideways Turkish trace text on reflective packaging. Exact full crop transcription remains unverified. Use only observation counts and human-readable excerpts for this ROI."
+    }
+  ],
+  "automaticVisualChecks": [
+    {
+      "image": "IMG_7430.JPG",
+      "mode": "enhanced",
+      "target": "Turkish allergen warning, first printed line",
+      "reference": "Alerjen Bilgisi: Eser miktarda Süt Ürünü, Gluten, Yumurta, Susam, Fındık, Yer Fıstığı, Antep",
+      "note": "Verified after the run. Not a proposal input or trial-selection criterion."
+    },
+    {
+      "image": "IMG_7448.JPG",
+      "mode": "grayscale",
+      "target": "Turkish ingredient block, final printed line",
+      "reference": "EDTA), acı biber ekstraktı.",
+      "note": "Same visually verified pilot region. Automatic run used peers only."
+    }
+  ]
+}

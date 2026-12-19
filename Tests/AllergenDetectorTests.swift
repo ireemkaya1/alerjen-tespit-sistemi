@@ -521,3 +521,36 @@ expect(["almond", "hazelnut"].allSatisfy { member in
        "Phase 4 an exact fragment in a broken slot cannot inherit the surrounding claim")
 
 print("PASS: exact, fuzzy, Basmati, Biscotti, and Context Analysis V2 Phases 1–4 regressions")
+
+// A product or derivative suffix may wrap inside an explicit precautionary list.
+for text in [
+    "iz miktarda susam, sut ve sut\nturevleri icerebilir.",
+    "eser miktarda gluten, sut\nurunleri, soya ve susam icerebilir.",
+    "eser miktarda badem, sut ve urunleri ile soya ve.\nurunlerini icerebilir."
+] {
+    let result = inspect(text)
+    expect(evidence(result, "milk").contains { $0.classification == .mayContain },
+           "V3 wrapped product suffix retains milk precaution: \(text)")
+    expect(result.flatMap(\.evidence).allSatisfy {
+        (text as NSString).substring(with: $0.range) == $0.matchedText
+    }, "V3 preserves evidence ranges")
+}
+expect(evidence(inspect("iz miktarda susam, sut ve sut\nturevleri icerebilir."), "sesame")
+    .contains { $0.classification == .mayContain }, "V3 retains neighboring exact term")
+for text in [
+    "eser miktarda susam, sut. urunleri icerebilir.",
+    "eser miktarda susam, sut\n\nurunleri icerebilir.",
+    "eser miktarda susam, sut\nurunleri ile icerebilir.",
+    "eser miktarda susam, sut\nurunleri icerebi.",
+    "eser miktarda susam, sut\nurunleri ile birlikte servis ediniz.",
+    "eser miktarda susam, sut\nservis onerisi: urunleri icerebilir.",
+    "eser miktarda susam, sut\nurunleri icerebilir mi?"
+] {
+    expect(evidence(inspect(text), "milk").allSatisfy { $0.classification == .unresolved },
+           "V3 no scope across incomplete or unrelated continuation: \(text)")
+}
+let wrappedFuzzy = evidence(inspect("eser miktarda stisam, badem ve sut\nurunleri icerebilir."), "sesame")
+expect(!wrappedFuzzy.isEmpty && wrappedFuzzy.allSatisfy {
+    $0.classification == .unresolved && $0.contextClassification == .mayContain
+}, "V3 never promotes fuzzy evidence")
+print("PASS: Context Analysis V3 wrapped product suffix regressions")

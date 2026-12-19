@@ -1,0 +1,45 @@
+{
+  "method": "Dört özgün JPEG'in görsel incelemesi. Kimlikler Faz 1 Vision gözlem dizisindeki sıfır tabanlı indekslerdir. Diziler yalnız konumu doğrulanabilen seçilmiş satırları kapsar. Aynı fiziksel satıra ait bölük gözlemler aynı dizide yer alır. Sütunların birbirine göre tek bir okuma sırası varsayılmadı.",
+  "images": {
+    "IMG_7427.JPG": {
+      "printedLayout": "Dik okunacak şekilde çevrildiğinde besin tablosu metin panelinin yanındadır. Panelde Türkçe, İngilizce, Fransızca ve Arapça baskılar ayrı dil alanlarıdır. Türkçe uyarı Türkçe içerik metninin sonunda. İngilizce uyarıdan sonra Fransızca başlık aynı fiziksel satırda başlıyor.",
+      "unverified": "Parlama ve kat izi nedeniyle Fransızca ve Arapça transkripsiyon, besin tablosunun sol uç etiketleri ve diller arası eksiksiz CER/WER. Gri Tonlama'da Türkçe içerik alanına güvenle bağlanan OCR gözlemi yok.",
+      "blocksByMode": {
+        "original": {"trIngredients": [[1,2],[3,4]], "enIngredients": [[5],[6,7]], "nutrition": [[0]]},
+        "grayscale": {},
+        "enhanced": {"trIngredients": [[3],[4,5],[6]], "enIngredients": [[7],[8,9]], "nutrition": [[0]]}
+      }
+    },
+    "IMG_7435.JPG": {
+      "printedLayout": "Türkçe, İngilizce ve Arapça içerik satırları başlığın altında. Alt bölümde saklama ve üretici solda, besin tablosu sağda. Türkçe içerikte sol başlık sağdaki Kalsiyum Klorür parçasından önce okunur.",
+      "unverified": "Yansıma ile örtüşen orta OCR parçası ve Arapça satırların tüm sözcükleri. Türkçe içindekiler baskısı görselde maddeler halinde okunabilirken OCR metninde orta kısım tespit edilmedi.",
+      "blocksByMode": {
+        "original": {"trIngredients": [[3,2]], "enIngredients": [[4,5,6]], "storage": [[12],[14]], "nutrition": [[13],[15]], "manufacturer": [[17]]},
+        "grayscale": {"trIngredients": [[4,3]], "enIngredients": [[5,6,7]], "storage": [[11],[12]], "nutrition": [[13],[14],[15],[16]], "manufacturer": [[17]]},
+        "enhanced": {"trIngredients": [[3,2]], "enIngredients": [[4,5,6]], "storage": [[9],[10]], "manufacturer": [[12],[13],[14],[15],[16],[17]]}
+      }
+    },
+    "IMG_7448.JPG": {
+      "printedLayout": "Tek ana etiket kolonunda başlık, içerik listesi, iki satırlı uyarı, besin değerleri ve işletmeci bilgisi. EDTA ile başlayıp bitkisel ekstraktla biten satır görselde içerik listesinin son satırı.",
+      "unverified": "Etiket dışındaki küçük veya kadraj dışında kalan metinler.",
+      "blocksByMode": {
+        "original": {"ingredients": [[1],[2],[3],[4],[5],[6],[7],[8],[9]], "warning": [[10],[11]], "nutrition": [[12],[13],[14],[15]]},
+        "grayscale": {"ingredients": [[2],[3],[4],[5],[6],[7],[8],[9],[]], "warning": [[10],[11]], "nutrition": [[12],[13],[14],[15]]},
+        "enhanced": {"ingredients": [[1],[2],[3],[4],[5],[6],[7],[8],[9]], "warning": [[10],[11]], "nutrition": [[12],[13],[14],[15]]}
+      },
+      "transcriptions": {
+        "ingredients": "İçindekiler: Su, bitkisel yağ (ayçiçek), modifiye mısır nişastası, biber salçası, sirke, şeker, tuz, pastörize yumurta sarısı, baharat karışımı (soğan tozu, sarımsak tozu, maydanoz), yağsız süttozu, chipotle biberi (%0,16), limon suyu konsantresi, aroma verici (tütsü), koruyucular (potasyum sorbat, sodyum benzoat), renklendiriciler (beta karoten, paprika ekstraktı), kıvam artırıcı (ksantan gam), asitlik düzenleyici (laktik asit), antioksidan (kalsiyum disodyum EDTA), acı biber ekstraktı.",
+        "warning": "Alerjen Uyarısı: Bu ürün gluten, kaju, kereviz, soya, hardal ve susam içeren ürünlerle aynı hatta üretilmiştir."
+      }
+    },
+    "IMG_7459.JPG": {
+      "printedLayout": "Sol Türkçe ve sağ İngilizce kolonlar ayrı. Türkçe alerjen uyarısının ikinci fiziksel satırında yalnız 'içerebilir.' yer alıyor. Bunun altında uygunluk, ardından kullanım ve saklama başlığı ile maddeler bulunuyor.",
+      "unverified": "İngilizce kolon sağ kenardan kesilmiş ve yansımalı. Türkçe içerik listesindeki yansımalı sözcükler ve uyarı satırının yansıma altındaki kısmı tam metin puanlamasına alınmadı. Türkçe 'içerebilir.' satırı görselde doğrulandı, üç modun hiçbirinde ona bağlanan ayrı OCR gözlemi yok.",
+      "blocksByMode": {
+        "original": {"trWarning": [[9],[]], "trSuitability": [[10]], "trStorage": [[11],[12],[13],[14],[15]], "enColumn": [[16],[17],[18],[19]]},
+        "grayscale": {"trWarning": [[11],[]], "trSuitability": [[12]], "trStorage": [[13],[14],[15],[16],[17]], "enColumn": [[18],[19],[20],[21]]},
+        "enhanced": {"trWarning": [[11],[]], "trSuitability": [[12]], "trStorage": [[13],[14],[15],[16],[17]], "enColumn": [[18],[19],[20]]}
+      }
+    }
+  }
+}
