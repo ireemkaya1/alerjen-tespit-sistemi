@@ -36,34 +36,40 @@ struct ContentView: View {
     @State private var isLoading = false
     @State private var prepError: String?
     @State private var isPreparing = false
-    @State private var rawText = ""
-    @State private var normalizedText = ""
-    @State private var ocrError: String?
-    @State private var isReading = false
+    @State private var recognition = RiskAssessmentLifecycle()
     @State private var imageID = UUID()
     @State private var ocrTask: Task<Void, Never>?
     @State private var prepTask: Task<Void, Never>?
     @State private var activeResult: TextResult?
-    @State private var detections: [AllergenDetection] = []
-    @State private var detectionError = false
-    @State private var mlSuggestions: [String: ContextMLSuggestion] = [:]
-    @State private var mlError = false
+    @State private var showsAllergyProfile = false
+    @State private var profileStatus: Result<AllergyProfile?, Error>?
 
     private static let detector = Result {
         try AllergenDetector(catalog: AllergenStore.load().catalog)
     }
 
+    private static let profileCatalog = Result {
+        try AllergenStore.load()
+    }
+
+    private static let riskService = try? RiskAssessmentService(catalog: profileCatalog.get().catalog)
+    private static let catalogGroups: [String: Allergen] = {
+        guard let store = try? profileCatalog.get() else { return [:] }
+        return Dictionary(uniqueKeysWithValues: store.allergens.map { ($0.id, $0) })
+    }()
+
     private static let contextML = Result {
         try ContextMLService.bundled()
     }
 
-    private func updateMLSuggestions() {
-        mlSuggestions = [:]
-        mlError = false
+    private var detections: [AllergenDetection] { recognition.outcome?.inspection?.detections ?? [] }
+    private var rawText: String { recognition.outcome?.inspection?.rawText ?? "" }
+    private var normalizedText: String { recognition.outcome?.inspection?.normalizedText ?? "" }
 
+    private func mlAnalysis(for detections: [AllergenDetection]) -> (suggestions: [String: ContextMLSuggestion], failed: Bool) {
         guard detections.contains(where: {
             $0.primaryClassification == .unresolved
-        }) else { return }
+        }) else { return ([:], false) }
 
         do {
             let service = try Self.contextML.get()
@@ -77,10 +83,9 @@ struct ContentView: View {
                 }
             }
 
-            mlSuggestions = suggestions
+            return (suggestions, false)
         } catch {
-            mlSuggestions = [:]
-            mlError = true
+            return ([:], true)
         }
     }
 
@@ -100,10 +105,25 @@ struct ContentView: View {
                             .foregroundStyle(.secondary)
                     }
 
+                    Button {
+                        showsAllergyProfile = true
+                    } label: {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Label("Alerji Profili", systemImage: "person.crop.circle")
+                                .font(.headline)
+                            Text(allergyProfileStatusText)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                    }
+                    .buttonStyle(.bordered)
+                    .accessibilityElement(children: .combine)
+
                     imageView
 
                     if selectedImage != nil {
-                        Picker("Görüntü işleme", selection: $mode) {
+                        Picker("Görüntü işleme", selection: imageModeSelection) {
                             ForEach(ImageMode.allCases) { mode in
                                 Text(mode.title).tag(mode)
                             }
@@ -125,7 +145,7 @@ struct ContentView: View {
                             .multilineTextAlignment(.center)
                     }
 
-                    PhotosPicker(selection: $selectedItem, matching: .images) {
+                    PhotosPicker(selection: photoSelection, matching: .images) {
                         Label(
                             selectedImage == nil ? "Fotoğraf Seç" : "Başka Fotoğraf Seç",
                             systemImage: "photo.on.rectangle"
@@ -139,7 +159,7 @@ struct ContentView: View {
 
                     if selectedImage != nil {
                         Button(action: readText) {
-                            if isReading {
+                            if recognition.isReading {
                                 ProgressView()
                                     .frame(maxWidth: .infinity)
                             } else {
@@ -150,14 +170,17 @@ struct ContentView: View {
                         }
                         .buttonStyle(.bordered)
                         .controlSize(.large)
-                        .disabled(isLoading || isPreparing || isReading || previewImage == nil)
+                        .disabled(isLoading || isPreparing || recognition.isReading || previewImage == nil)
                     }
 
-                    if let ocrError {
-                        Text(ocrError)
-                            .font(.footnote)
-                            .foregroundStyle(.red)
-                            .multilineTextAlignment(.center)
+                    if let outcome = recognition.outcome {
+                        RiskAssessmentView(
+                            inputState: outcome.inputState,
+                            personalization: outcome.personalize(profile: profileStatus, using: Self.riskService),
+                            catalogNames: Self.catalogGroups.mapValues(\.name),
+                            openProfile: { showsAllergyProfile = true },
+                            openEvidence: { activeResult = .allergen($0) }
+                        )
                     }
 
                     if !rawText.isEmpty {
@@ -177,10 +200,7 @@ struct ContentView: View {
         .task(id: selectedItem) {
             await loadImage()
         }
-        .onChange(of: mode) {
-            clearRecognition()
-            prepareImage()
-        }
+        .task { refreshProfileStatus() }
         .sheet(item: $activeResult) { result in
             if case .allergen(let id) = result {
                 if let detection = detections.first(where: { $0.id == id }) {
@@ -190,6 +210,50 @@ struct ContentView: View {
                 resultSheet(result)
             }
         }
+        .sheet(isPresented: $showsAllergyProfile, onDismiss: refreshProfileStatus) {
+            AllergyProfileView(catalog: Self.profileCatalog)
+        }
+    }
+
+    private var photoSelection: Binding<PhotosPickerItem?> {
+        Binding(get: { selectedItem }, set: { item in
+            guard item != selectedItem else { return }
+            resetImageState()
+            selectedItem = item
+            isLoading = item != nil
+            errorMessage = nil
+        })
+    }
+
+    private var imageModeSelection: Binding<ImageMode> {
+        Binding(get: { mode }, set: { newMode in
+            guard newMode != mode else { return }
+            clearRecognition()
+            mode = newMode
+            prepareImage()
+        })
+    }
+
+    private var allergyProfileStatusText: String {
+        switch profileStatus {
+        case nil:
+            "Profil durumu yükleniyor…"
+        case .success(nil):
+            "Henüz profil oluşturulmadı."
+        case .success(.some(let profile)):
+            profile.allergenGroupIDs.isEmpty
+                ? "Profil kayıtlı, alerjen grubu seçilmemiş."
+                : "Profil kayıtlı · \(profile.allergenGroupIDs.count) grup seçili"
+        case .failure:
+            "Profil durumu okunamadı."
+        }
+    }
+
+    private func refreshProfileStatus() {
+        profileStatus = Result {
+            let catalog = try Self.profileCatalog.get().catalog
+            return try AllergyProfileStore(catalog: catalog).load()
+        }
     }
 
     private var allergenResults: some View {
@@ -198,7 +262,7 @@ struct ContentView: View {
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
 
-            if detectionError {
+            if recognition.outcome?.inspection?.detectionFailed == true {
                 Text("Alerjen incelemesi başlatılamadı.")
                     .foregroundStyle(.secondary)
             } else if detections.isEmpty {
@@ -206,7 +270,7 @@ struct ContentView: View {
                     .foregroundStyle(.secondary)
             }
 
-            if mlError {
+            if recognition.outcome?.inspection?.mlFailed == true {
                 Text("Yardımcı ML analizi kullanılamadı. Kural tabanlı sonuçlar gösteriliyor.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -242,6 +306,15 @@ struct ContentView: View {
             List(detection.evidence) { evidence in
                 VStack(alignment: .leading, spacing: 6) {
                     Text(evidence.classification.title).font(.headline)
+                    if let memberID = evidence.memberID {
+                        let group = detection.groupID.flatMap { Self.catalogGroups[$0] }
+                        let memberName = group?.members.first { $0.id == memberID }?.name ?? memberID
+                        Text("Üye / bileşen: \(memberName)")
+                            .foregroundStyle(.secondary)
+                    } else if evidence.classification == .negativeClaim {
+                        Text("Grup düzeyinde beyan")
+                            .foregroundStyle(.secondary)
+                    }
                     Text("Eşleşen terim: \(evidence.term)")
                     Text(evidence.context).textSelection(.enabled)
                     Text(evidence.reason).foregroundStyle(.secondary)
@@ -251,7 +324,7 @@ struct ContentView: View {
                 }
             }
             .safeAreaInset(edge: .top) {
-                if let suggestion = mlSuggestions[detection.id] {
+                if let suggestion = recognition.outcome?.inspection?.mlSuggestions[detection.id] {
                     VStack(alignment: .leading, spacing: 6) {
                         Label("ML yardımcı analizi", systemImage: "brain")
                             .font(.headline)
@@ -371,15 +444,12 @@ struct ContentView: View {
 
     @MainActor
     private func loadImage() async {
-        guard let selectedItem else { return }
+        guard !Task.isCancelled, let selectedItem else { return }
 
-        resetImageState()
         let currentID = imageID
-        isLoading = true
-        errorMessage = nil
 
         defer {
-            if currentID == imageID {
+            if !Task.isCancelled, currentID == imageID {
                 isLoading = false
             }
         }
@@ -388,7 +458,7 @@ struct ContentView: View {
             guard let data = try await selectedItem.loadTransferable(type: Data.self),
                 let image = UIImage(data: data)
             else {
-                guard currentID == imageID else { return }
+                guard !Task.isCancelled, currentID == imageID else { return }
                 errorMessage = "Fotoğraf yüklenemedi. Lütfen başka bir fotoğraf seçiniz."
                 return
             }
@@ -399,7 +469,7 @@ struct ContentView: View {
         } catch is CancellationError {
             return
         } catch {
-            guard currentID == imageID else { return }
+            guard !Task.isCancelled, currentID == imageID else { return }
             errorMessage = "Fotoğraf yüklenirken bir hata oluştu. Lütfen tekrar deneyiniz."
         }
     }
@@ -410,45 +480,38 @@ struct ContentView: View {
 
         ocrTask?.cancel()
 
-        let currentID = imageID
+        let request = recognition.begin()
         let currentMode = mode
-        isReading = true
-        rawText = ""
-        normalizedText = ""
-        detections = []
-        mlSuggestions = [:]
-        mlError = false
-        detectionError = false
         activeResult = nil
-        ocrError = nil
 
         ocrTask = Task {
             do {
                 let text = try await OCR.recognize(selectedImage, mode: currentMode)
-                guard !Task.isCancelled, currentID == imageID else { return }
+                try Task.checkCancellation()
+                guard recognition.isCurrent(request) else { return }
 
                 if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    ocrError = "Fotoğrafta okunabilir metin bulunamadı."
+                    recognition.complete(.emptyOCR, for: request)
                 } else {
-                    rawText = text
-                    normalizedText = TextPrep.normalize(text)
-                    switch Self.detector {
-                    case .success(let detector):
-                        detections = detector.detect(in: normalizedText)
-                        updateMLSuggestions()
-                    case .failure:
-                        detectionError = true
-                    }
+                    let normalized = TextPrep.normalize(text)
+                    let detector = try? Self.detector.get()
+                    let detections = detector?.detect(in: normalized) ?? []
+                    let ml = mlAnalysis(for: detections)
+                    let inspection = RiskAssessmentLifecycle.Inspection(
+                        rawText: text, normalizedText: normalized, detections: detections,
+                        detectionFailed: detector == nil, mlSuggestions: ml.suggestions, mlFailed: ml.failed
+                    )
+                    recognition.complete(.inspected(inspection), for: request)
                 }
             } catch is CancellationError {
-                return
+                recognition.cancel(request)
             } catch {
-                guard currentID == imageID else { return }
-                ocrError = "Metin okunurken bir hata oluştu. Lütfen tekrar deneyiniz."
+                if Task.isCancelled {
+                    recognition.cancel(request)
+                } else {
+                    recognition.complete(.ocrFailed, for: request)
+                }
             }
-
-            guard currentID == imageID else { return }
-            isReading = false
         }
     }
 
@@ -456,16 +519,8 @@ struct ContentView: View {
     private func clearRecognition() {
         ocrTask?.cancel()
         ocrTask = nil
-        imageID = UUID()
-        rawText = ""
-        normalizedText = ""
-        detections = []
-        mlSuggestions = [:]
-        mlError = false
-        detectionError = false
+        recognition.invalidate()
         activeResult = nil
-        ocrError = nil
-        isReading = false
     }
 
     @MainActor
@@ -494,7 +549,7 @@ struct ContentView: View {
             } catch is CancellationError {
                 return
             } catch {
-                guard currentID == imageID, currentMode == mode else { return }
+                guard !Task.isCancelled, currentID == imageID, currentMode == mode else { return }
                 prepError = "Görüntü hazırlanırken bir hata oluştu. Lütfen tekrar deneyiniz."
             }
 
@@ -506,6 +561,7 @@ struct ContentView: View {
     @MainActor
     private func resetImageState() {
         clearRecognition()
+        imageID = UUID()
         prepTask?.cancel()
         prepTask = nil
         selectedImage = nil
