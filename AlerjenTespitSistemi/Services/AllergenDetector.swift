@@ -360,6 +360,16 @@ struct AllergenDetector {
             }
             return (unresolved, .mention, "Gluten yokluğu ifadesinin ürüne ait açık bir beyan olduğu doğrulanamadı.", nil)
         }
+        // V3 Phase 2 candidate: exact, bounded claim forms only.
+        // Do not infer a missing ingredient heading or expand uncertain OCR matches.
+        if entry.groupID != "sulfur-dioxide-sulfites", !entry.needsContext,
+           Self.isBoundedPresenceClaim(hit, in: source) {
+            return (.contains, .explicitStatement, "Terim açık ve sınırlı bulunur beyanına bağlı.", nil)
+        }
+        if entry.groupID != "sulfur-dioxide-sulfites", !entry.needsContext,
+           Self.isBoundedEnglishPrecaution(hit, hits: hits, in: source) {
+            return (.mayContain, .explicitStatement, "Terim açık İngilizce ihtiyati beyana bağlı.", nil)
+        }
         let claim = Self.linkedClaim(for: hit, hits: hits, predicates: predicates, in: source)
         if entry.groupID == "sulfur-dioxide-sulfites" {
             let threshold = Self.sulfiteThreshold(in: local)
@@ -396,6 +406,50 @@ struct AllergenDetector {
             return (.contains, .ingredientList, "Terim, belirlenen içindekiler bölümünde bileşen olarak geçiyor.", nil)
         }
         return (unresolved, .mention, "Terimin bileşen veya açık bir alerjen beyanı olduğu doğrulanamadı.", nil)
+    }
+
+    private static func isBoundedPresenceClaim(_ hit: Hit, in source: NSString) -> Bool {
+        let prefix = source.substring(to: hit.range.location).trimmingCharacters(in: .whitespaces)
+        let suffix = source.substring(from: NSMaxRange(hit.range))
+        // A full standalone declaration; do not accept bare mentions, questions,
+        // conditions, aroma descriptions or surrounding product references.
+        return ["sadece", "bu urunde", "bu urunde sadece"].contains(prefix) &&
+            !matches(#"^\s+bulunur\s*$"#, in: suffix).isEmpty &&
+            !source.substring(with: hit.range).contains("\n") &&
+            !needsExceptionReview(hit.entry, in: source as String)
+    }
+
+    private static func isBoundedEnglishPrecaution(_ hit: Hit, hits: [Hit], in source: NSString) -> Bool {
+        let text = source as String
+        guard !text.contains("\n"),
+              let prefix = matches(#"^\s*may contain traces of\s+"#, in: text).first,
+              hit.range.location >= NSMaxRange(prefix.range) else { return false }
+        let start = NSMaxRange(prefix.range)
+        // Only exact, complete catalogue slots: no unknown fragments or unverified plural aliases.
+        let separators = matches(#",\s*(?:and\s+|or\s+)?|\s+(?:and|or)\s+"#, in: text)
+            .filter { $0.range.location >= start }
+        var slotStart = start
+        var slots: [NSRange] = []
+        for separator in separators {
+            slots.append(NSRange(location: slotStart, length: separator.range.location - slotStart))
+            slotStart = NSMaxRange(separator.range)
+        }
+        slots.append(NSRange(location: slotStart, length: source.length - slotStart))
+        guard !slots.isEmpty else { return false }
+        return slots.allSatisfy { slot in
+            let slotText = source.substring(with: slot)
+            let value = slotText.trimmingCharacters(in: .whitespaces)
+            guard !value.isEmpty else { return false }
+            return hits.contains { item in
+                item.entry.groupID != nil && !item.entry.needsContext &&
+                item.range.location >= slot.location && NSMaxRange(item.range) <= NSMaxRange(slot) &&
+                source.substring(with: item.range) == value &&
+                !needsExceptionReview(item.entry, in: value)
+            }
+        } && slots.contains { slot in
+            hit.range.location >= slot.location && NSMaxRange(hit.range) <= NSMaxRange(slot) &&
+            source.substring(with: hit.range) == source.substring(with: slot).trimmingCharacters(in: .whitespaces)
+        }
     }
 
     private static func isGlutenFreeDeclaration(_ hit: Hit, in source: NSString) -> Bool {

@@ -554,3 +554,41 @@ expect(!wrappedFuzzy.isEmpty && wrappedFuzzy.allSatisfy {
     $0.classification == .unresolved && $0.contextClassification == .mayContain
 }, "V3 never promotes fuzzy evidence")
 print("PASS: Context Analysis V3 wrapped product suffix regressions")
+
+
+// V3 Phase 2: explicit standalone claims with deliberately narrow scope.
+for text in ["Sadece yumurta bulunur.", "Bu üründe yumurta bulunur.", "Bu üründe sadece yumurta bulunur."] {
+    expect(evidence(inspect(text), "eggs").contains {
+        $0.classification == .contains && $0.contextClassification == nil
+    }, "V3 Phase 2 bounded presence: \(text)")
+}
+for text in [
+    "Sadece yumurta bulunur mu?", "Sadece yumurta bulunur?",
+    "Başka ürünlerde sadece yumurta bulunur.", "Sadece yumurta bulunursa tüketmeyiniz.",
+    "Eser miktarda yumurta bulunur.", "Sadece yumurta aroması bulunur.",
+    "Bu üründe yumurta bulunur ancak bu örnek başka ürüne aittir."
+] {
+    expect(!evidence(inspect(text), "eggs").contains { $0.classification == .contains },
+        "V3 Phase 2 no positive scope leakage: \(text)")
+}
+expect(!evidence(inspect("Sadece fıstık bulunur."), nil).contains { $0.classification == .contains },
+       "V3 Phase 2 ambiguous nut")
+let englishPrecaution = inspect("May contain traces of milk, egg and wheat.")
+for group in ["milk", "eggs", "gluten-cereals"] {
+    expect(evidence(englishPrecaution, group).contains { $0.classification == .mayContain },
+           "V3 Phase 2 complete English list: \(group)")
+}
+for text in [
+    "May contain traces of milk, unknown and egg.",
+    "May contain traces of milk free products.",
+    "May contain traces of milk?",
+    "May contain traces of milk if used with another product.",
+    "Other products may contain traces of milk.",
+    "May contain traces of milk, not egg.",
+    "May contain traces of milk and",
+    "May contain traces of milk and egg flavor."
+] {
+    expect(!evidence(inspect(text), "milk").contains { $0.classification == .mayContain },
+           "V3 Phase 2 incomplete or conditional English list: \(text)")
+}
+print("PASS: Context Analysis V3 Phase 2 candidate controls")
