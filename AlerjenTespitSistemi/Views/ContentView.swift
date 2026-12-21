@@ -46,9 +46,42 @@ struct ContentView: View {
     @State private var activeResult: TextResult?
     @State private var detections: [AllergenDetection] = []
     @State private var detectionError = false
+    @State private var mlSuggestions: [String: ContextMLSuggestion] = [:]
+    @State private var mlError = false
 
     private static let detector = Result {
         try AllergenDetector(catalog: AllergenStore.load().catalog)
+    }
+
+    private static let contextML = Result {
+        try ContextMLService.bundled()
+    }
+
+    private func updateMLSuggestions() {
+        mlSuggestions = [:]
+        mlError = false
+
+        guard detections.contains(where: {
+            $0.primaryClassification == .unresolved
+        }) else { return }
+
+        do {
+            let service = try Self.contextML.get()
+            var suggestions: [String: ContextMLSuggestion] = [:]
+
+            for detection in detections {
+                if let suggestion = try service.suggestion(
+                    for: detection
+                ) {
+                    suggestions[detection.id] = suggestion
+                }
+            }
+
+            mlSuggestions = suggestions
+        } catch {
+            mlSuggestions = [:]
+            mlError = true
+        }
     }
 
     var body: some View {
@@ -173,6 +206,12 @@ struct ContentView: View {
                     .foregroundStyle(.secondary)
             }
 
+            if mlError {
+                Text("Yardımcı ML analizi kullanılamadı. Kural tabanlı sonuçlar gösteriliyor.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+
             ForEach(detections) { detection in
                 Button {
                     activeResult = .allergen(detection.id)
@@ -209,6 +248,23 @@ struct ContentView: View {
                     if evidence.sulfiteThreshold == .unresolved {
                         Text("Mevzuat eşiği: Belirsiz").foregroundStyle(.secondary)
                     }
+                }
+            }
+            .safeAreaInset(edge: .top) {
+                if let suggestion = mlSuggestions[detection.id] {
+                    VStack(alignment: .leading, spacing: 6) {
+                        Label("ML yardımcı analizi", systemImage: "brain")
+                            .font(.headline)
+
+                        Text("Olası bağlam: " + suggestion.classification.title)
+
+                        Text("Bu tahmin doğrulanmamıştır. Kural tabanlı sonuç belirsiz olarak korunur.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    .background(.regularMaterial)
                 }
             }
             .navigationTitle(detection.name)
@@ -360,6 +416,8 @@ struct ContentView: View {
         rawText = ""
         normalizedText = ""
         detections = []
+        mlSuggestions = [:]
+        mlError = false
         detectionError = false
         activeResult = nil
         ocrError = nil
@@ -377,6 +435,7 @@ struct ContentView: View {
                     switch Self.detector {
                     case .success(let detector):
                         detections = detector.detect(in: normalizedText)
+                        updateMLSuggestions()
                     case .failure:
                         detectionError = true
                     }
@@ -401,6 +460,8 @@ struct ContentView: View {
         rawText = ""
         normalizedText = ""
         detections = []
+        mlSuggestions = [:]
+        mlError = false
         detectionError = false
         activeResult = nil
         ocrError = nil
