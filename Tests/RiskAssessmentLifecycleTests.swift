@@ -14,8 +14,9 @@ struct RiskAssessmentLifecycleTests {
         var lifecycle = RiskAssessmentLifecycle()
 
         expect(lifecycle.outcome == nil && !lifecycle.isReading, "initial scan has no results")
-        let first = lifecycle.begin()
+        let first = begin(&lifecycle)
         expect(lifecycle.outcome == nil && lifecycle.isReading, "results hidden during OCR")
+        expect(lifecycle.begin() == nil && lifecycle.isCurrent(first), "double tap does not replace the active run")
         lifecycle.complete(.inspected(firstInspection), for: first)
         expect(assessment(in: lifecycle, profile: milk, service: service)?.selectedGroups.map(\.status) == [.contains],
                "completed scan uses current profile")
@@ -37,12 +38,16 @@ struct RiskAssessmentLifecycleTests {
         }
 
         // A retry hides old data immediately and refuses stale completions regardless of their outcome.
-        let oldRequest = lifecycle.begin()
+        let oldRequest = begin(&lifecycle)
         expect(lifecycle.outcome == nil && lifecycle.isReading, "retry hides earlier scan while OCR runs")
-        let latestRequest = lifecycle.begin()
+        lifecycle.invalidate()
+        expect(!lifecycle.isReading && lifecycle.isBusy && !lifecycle.isCurrent(oldRequest), "cancel hides results immediately")
+        expect(lifecycle.begin() == nil, "no parallel OCR while cancelled work is returning")
         lifecycle.complete(.inspected(firstInspection), for: oldRequest)
-        lifecycle.cancel(oldRequest)
-        expect(lifecycle.outcome == nil && lifecycle.isCurrent(latestRequest), "stale completion and cancellation leave current scan alone")
+        expect(lifecycle.outcome == nil && !lifecycle.isBusy, "cancelled OCR completion discards evidence and unlocks analysis")
+        let latestRequest = begin(&lifecycle)
+        lifecycle.complete(nil, for: oldRequest)
+        expect(lifecycle.isCurrent(latestRequest), "stale cancellation leaves the current run alone")
         lifecycle.complete(.inspected(secondInspection), for: latestRequest)
         lifecycle.complete(.ocrFailed, for: oldRequest)
         expect(lifecycle.outcome?.inspection?.rawText == secondInspection.rawText && !lifecycle.isReading,
@@ -51,14 +56,13 @@ struct RiskAssessmentLifecycleTests {
         // A different photo and a mode change both invalidate via the same operation.
         lifecycle.invalidate()
         expect(lifecycle.outcome == nil && !lifecycle.isReading, "new photo clears the completed scan")
-        let priorMode = lifecycle.begin()
+        let priorMode = begin(&lifecycle)
         lifecycle.invalidate()
         lifecycle.complete(.inspected(firstInspection), for: priorMode)
         expect(lifecycle.outcome == nil && !lifecycle.isReading, "late results from the previous mode are ignored")
 
-        let cancelled = lifecycle.begin()
-        lifecycle.cancel(cancelled)
-        lifecycle.complete(.inspected(firstInspection), for: cancelled)
+        let cancelled = begin(&lifecycle)
+        lifecycle.complete(nil, for: cancelled)
         expect(lifecycle.outcome == nil && !lifecycle.isReading, "cancelled scan cannot publish results")
 
         let failedDetection = RiskAssessmentLifecycle.Inspection(
@@ -70,7 +74,7 @@ struct RiskAssessmentLifecycleTests {
             (.emptyOCR, .emptyOCR),
             (.inspected(failedDetection), .detectionFailed)
         ] {
-            let request = lifecycle.begin()
+            let request = begin(&lifecycle)
             lifecycle.complete(outcome, for: request)
             let result = assessment(in: lifecycle, profile: milk, service: service)
             expect(result?.inputState == expectedState && result?.selectedGroups.map(\.status) == [.unavailable],
@@ -80,6 +84,11 @@ struct RiskAssessmentLifecycleTests {
                "detector failure still permits OCR debugging")
 
         print("PASS: risk result invalidation, concurrent OCR, empty/failed input and live profile updates")
+    }
+
+    private static func begin(_ lifecycle: inout RiskAssessmentLifecycle) -> UUID {
+        guard let request = lifecycle.begin() else { preconditionFailure("Expected analysis to be available") }
+        return request
     }
 
     private static func assessment(in lifecycle: RiskAssessmentLifecycle, profile: AllergyProfile?,

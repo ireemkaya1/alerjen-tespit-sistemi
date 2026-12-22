@@ -7,6 +7,7 @@
 
 import SwiftUI
 import PhotosUI
+import UIKit
 
 private enum TextResult: Identifiable, Hashable {
     case raw
@@ -28,6 +29,24 @@ private enum TextResult: Identifiable, Hashable {
 }
 
 struct ContentView: View {
+    private enum CameraIssue {
+        case unavailable, denied, restricted, captureFailed
+
+        var message: String {
+            switch self {
+            case .unavailable:
+                "Kamera bu cihazda kullanılamıyor veya şu anda erişilemiyor. Galeriden fotoğraf seçebilirsiniz."
+            case .denied:
+                "Fotoğraf çekmek için Ayarlar’dan kamera iznini açın. Galeriden de fotoğraf seçebilirsiniz."
+            case .restricted:
+                "Cihaz ayarları kamera kullanımını kısıtlıyor. Galeriden fotoğraf seçebilirsiniz."
+            case .captureFailed:
+                "Çekilen fotoğraf alınamadı. Tekrar deneyebilir veya galeriden fotoğraf seçebilirsiniz."
+            }
+        }
+    }
+
+    @Environment(\.openURL) private var openURL
     @State private var selectedItem: PhotosPickerItem?
     @State private var selectedImage: UIImage?
     @State private var previewImage: UIImage?
@@ -43,6 +62,10 @@ struct ContentView: View {
     @State private var activeResult: TextResult?
     @State private var showsAllergyProfile = false
     @State private var profileStatus: Result<AllergyProfile?, Error>?
+    @State private var isRequestingCamera = false
+    @State private var showsCamera = false
+    @State private var cameraIssue: CameraIssue?
+    @State private var cameraResult: CameraCaptureView.Outcome?
 
     private static let detector = Result {
         try AllergenDetector(catalog: AllergenStore.load().catalog)
@@ -145,7 +168,8 @@ struct ContentView: View {
                             .multilineTextAlignment(.center)
                     }
 
-                    PhotosPicker(selection: photoSelection, matching: .images) {
+                    PhotosPicker(selection: photoSelection, matching: .images,
+                                 preferredItemEncoding: .current) {
                         Label(
                             selectedImage == nil ? "Fotoğraf Seç" : "Başka Fotoğraf Seç",
                             systemImage: "photo.on.rectangle"
@@ -155,12 +179,20 @@ struct ContentView: View {
                     }
                     .buttonStyle(.borderedProminent)
                     .controlSize(.large)
-                    .disabled(isLoading)
+                    .disabled(isLoading || isRequestingCamera)
+
+                    Button(action: openCamera) {
+                        Label("Kamerayla Fotoğraf Çek", systemImage: "camera")
+                            .frame(maxWidth: .infinity)
+                    }
+                    .buttonStyle(.bordered)
+                    .controlSize(.large)
+                    .disabled(isLoading || isRequestingCamera)
 
                     if selectedImage != nil {
                         Button(action: readText) {
-                            if recognition.isReading {
-                                ProgressView()
+                            if recognition.isBusy {
+                                ProgressView(recognition.isReading ? "Metin okunuyor…" : "Analiz durduruluyor…")
                                     .frame(maxWidth: .infinity)
                             } else {
                                 Label("Metni Oku", systemImage: "text.viewfinder")
@@ -170,7 +202,10 @@ struct ContentView: View {
                         }
                         .buttonStyle(.bordered)
                         .controlSize(.large)
-                        .disabled(isLoading || isPreparing || recognition.isReading || previewImage == nil)
+                        .disabled(isLoading || isPreparing || recognition.isBusy || previewImage == nil)
+                        if recognition.isReading {
+                            Button("Analizi İptal Et", role: .cancel, action: clearRecognition)
+                        }
                     }
 
                     if let outcome = recognition.outcome {
@@ -213,6 +248,63 @@ struct ContentView: View {
         .sheet(isPresented: $showsAllergyProfile, onDismiss: refreshProfileStatus) {
             AllergyProfileView(catalog: Self.profileCatalog)
         }
+        .fullScreenCover(isPresented: $showsCamera, onDismiss: applyCameraResult) {
+            CameraCaptureView { result in
+                cameraResult = result
+                showsCamera = false
+            }
+            .ignoresSafeArea()
+        }
+        .alert("Kamera", isPresented: Binding(
+            get: { cameraIssue != nil },
+            set: { if !$0 { cameraIssue = nil } }
+        ), presenting: cameraIssue) { issue in
+            if case .denied = issue {
+                Button("Ayarları Aç") {
+                    if let url = URL(string: UIApplication.openSettingsURLString) {
+                        openURL(url)
+                    }
+                }
+            }
+            Button("Kapat", role: .cancel) {}
+        } message: { issue in
+            Text(issue.message)
+        }
+    }
+
+    private func openCamera() {
+        guard !isLoading, !isRequestingCamera, !showsCamera else { return }
+        isRequestingCamera = true
+        Task {
+            defer { isRequestingCamera = false }
+            switch await CameraCaptureView.accessService.prepare() {
+            case .ready: showsCamera = true
+            case .unavailable: cameraIssue = .unavailable
+            case .denied: cameraIssue = .denied
+            case .restricted: cameraIssue = .restricted
+            }
+        }
+    }
+
+    private func applyCameraResult() {
+        defer { cameraResult = nil }
+        switch cameraResult {
+        case .captured(let image):
+            resetImageState()
+            selectedItem = nil
+            isLoading = false
+            errorMessage = nil
+            useImage(image)
+        case .failed:
+            cameraIssue = .captureFailed
+        case .cancelled, nil:
+            break
+        }
+    }
+
+    private func useImage(_ image: UIImage) {
+        selectedImage = image
+        prepareImage()
     }
 
     private var photoSelection: Binding<PhotosPickerItem?> {
@@ -464,8 +556,7 @@ struct ContentView: View {
             }
 
             guard !Task.isCancelled, currentID == imageID else { return }
-            selectedImage = image
-            prepareImage()
+            useImage(image)
         } catch is CancellationError {
             return
         } catch {
@@ -476,19 +567,21 @@ struct ContentView: View {
 
     @MainActor
     private func readText() {
-        guard let selectedImage else { return }
-
-        ocrTask?.cancel()
-
-        let request = recognition.begin()
+        // Use the original selected image, never the rendered or filtered preview.
+        guard !isLoading, !isPreparing, previewImage != nil, let selectedImage,
+              let request = recognition.begin() else { return }
         let currentMode = mode
         activeResult = nil
 
         ocrTask = Task {
+            defer { ocrTask = nil }
             do {
                 let text = try await OCR.recognize(selectedImage, mode: currentMode)
                 try Task.checkCancellation()
-                guard recognition.isCurrent(request) else { return }
+                guard recognition.isCurrent(request) else {
+                    recognition.complete(nil, for: request)
+                    return
+                }
 
                 if text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
                     recognition.complete(.emptyOCR, for: request)
@@ -504,13 +597,9 @@ struct ContentView: View {
                     recognition.complete(.inspected(inspection), for: request)
                 }
             } catch is CancellationError {
-                recognition.cancel(request)
+                recognition.complete(nil, for: request)
             } catch {
-                if Task.isCancelled {
-                    recognition.cancel(request)
-                } else {
-                    recognition.complete(.ocrFailed, for: request)
-                }
+                recognition.complete(Task.isCancelled ? nil : .ocrFailed, for: request)
             }
         }
     }
@@ -518,7 +607,6 @@ struct ContentView: View {
     @MainActor
     private func clearRecognition() {
         ocrTask?.cancel()
-        ocrTask = nil
         recognition.invalidate()
         activeResult = nil
     }
@@ -540,6 +628,11 @@ struct ContentView: View {
         isPreparing = true
 
         prepTask = Task {
+            defer {
+                if !Task.isCancelled, currentID == imageID, currentMode == mode {
+                    isPreparing = false
+                }
+            }
             do {
                 let image = try await ImagePrep.process(selectedImage, mode: currentMode)
                 guard !Task.isCancelled, currentID == imageID, currentMode == mode else {
@@ -553,8 +646,6 @@ struct ContentView: View {
                 prepError = "Görüntü hazırlanırken bir hata oluştu. Lütfen tekrar deneyiniz."
             }
 
-            guard currentID == imageID, currentMode == mode else { return }
-            isPreparing = false
         }
     }
 

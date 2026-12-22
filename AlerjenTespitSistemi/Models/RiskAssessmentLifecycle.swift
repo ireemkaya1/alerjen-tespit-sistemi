@@ -50,35 +50,51 @@ struct RiskAssessmentLifecycle {
         }
     }
 
+    private enum Activity {
+        case reading(UUID)
+        case cancelling(UUID)
+    }
+
     private(set) var outcome: Outcome?
-    private var currentRequest: UUID?
+    private var activity: Activity?
 
-    var isReading: Bool { currentRequest != nil }
+    var isReading: Bool {
+        if case .reading = activity { return true }
+        return false
+    }
 
-    mutating func begin() -> UUID {
+    var isBusy: Bool { activity != nil }
+
+    mutating func begin() -> UUID? {
+        guard !isBusy else { return nil }
         let request = UUID()
         outcome = nil
-        currentRequest = request
+        activity = .reading(request)
         return request
     }
 
     func isCurrent(_ request: UUID) -> Bool {
-        currentRequest == request
+        guard case .reading(let current) = activity else { return false }
+        return current == request
     }
 
-    mutating func complete(_ outcome: Outcome, for request: UUID) {
-        guard isCurrent(request) else { return }
-        currentRequest = nil
-        self.outcome = outcome
-    }
-
-    mutating func cancel(_ request: UUID) {
-        guard isCurrent(request) else { return }
-        invalidate()
+    mutating func complete(_ outcome: Outcome?, for request: UUID) {
+        switch activity {
+        case .reading(let current) where current == request:
+            activity = nil
+            self.outcome = outcome
+        case .cancelling(let current) where current == request:
+            // Keep the work slot occupied until the cancelled OCR has actually returned.
+            activity = nil
+        default:
+            break
+        }
     }
 
     mutating func invalidate() {
-        currentRequest = nil
+        if case .reading(let current) = activity {
+            activity = .cancelling(current)
+        }
         outcome = nil
     }
 }
